@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' show Size, TextField;
 import 'package:geo_quiz/app/app.dart';
 import 'package:geo_quiz/core/data/country.dart';
 import 'package:geo_quiz/core/data/world_map.dart';
@@ -38,5 +39,28 @@ void main() {
     expect(find.text('1 / 46'), findsOneWidget);
     await tester.tapAt(tester.getCenter(find.byType(MapView)));
     await tester.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('name-them-all fills countries as they are typed', (tester) async {
+    // Tall window so the whole Maps tab, including its second mode row, is built.
+    tester.view.physicalSize = const Size(1200, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final countries = await tester.runAsync(Country.loadAll);
+    final worldMap = await tester.runAsync(WorldMap.load);
+    await tester.pumpWidget(GeoQuizApp(countries: countries!, worldMap: worldMap!));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Maps').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Africa'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Name them all'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'DRC');
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('1'), findsOneWidget);
+    await tester.tap(find.text('Give up'));
+    await tester.pumpAndSettle();
+    expect(find.text('Try again'), findsOneWidget);
   });
 }

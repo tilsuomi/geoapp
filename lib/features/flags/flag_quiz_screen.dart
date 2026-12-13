@@ -134,9 +134,9 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
                                   ),
                           ),
                           child: _session.isDone
-                              ? ResultsView(
+                              ? ResultsView.of(
+                                  _session,
                                   key: const ValueKey('results'),
-                                  session: _session,
                                   onRetry: () => setState(_start),
                                   onDone: () => context.pop(),
                                 )

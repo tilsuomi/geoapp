@@ -6,6 +6,7 @@ import '../features/flags/flags_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/maps/map_quiz_screen.dart';
 import '../features/maps/maps_screen.dart';
+import '../features/maps/name_all_screen.dart';
 import '../quiz/mode_spec.dart';
 import 'shell.dart';
 import 'theme/motion.dart';
@@ -28,9 +29,10 @@ GoRouter buildRouter() => GoRouter(
             final continent = state.uri.queryParameters['continent'];
             return _springPage(
               state,
-              switch (mode.tab) {
-                QuizTab.maps => MapQuizScreen(continent: continent),
-                QuizTab.flags => FlagQuizScreen(mode: mode, continent: continent),
+              switch (mode) {
+                QuizMode.mapFind => MapQuizScreen(continent: continent),
+                QuizMode.mapTypeAll => NameAllScreen(continent: continent),
+                QuizMode.flagChoice || QuizMode.flagTyped => FlagQuizScreen(mode: mode, continent: continent),
               },
             );
           },

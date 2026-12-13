@@ -13,6 +13,7 @@ import '../../quiz/mode_spec.dart';
 import '../../quiz/question.dart';
 import '../../quiz/quiz_session.dart';
 import '../../ui/pressable.dart';
+import '../../ui/round_button.dart';
 import '../flags/flag_quiz_screen.dart' show formatDuration;
 import '../results/results_view.dart';
 import 'map_view.dart';
@@ -119,8 +120,8 @@ class _MapQuizScreenState extends State<MapQuizScreen> with SingleTickerProvider
               constraints: const BoxConstraints(maxWidth: 640),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: Space.l),
-                child: ResultsView(
-                  session: _session,
+                child: ResultsView.of(
+                  _session,
                   onRetry: () => setState(_start),
                   onDone: () => context.pop(),
                 ),
@@ -172,7 +173,7 @@ class _MapQuizScreenState extends State<MapQuizScreen> with SingleTickerProvider
               Positioned(
                 right: Space.l,
                 bottom: MediaQuery.paddingOf(context).bottom + Space.l,
-                child: _RoundButton(
+                child: RoundButton(
                   icon: Icons.center_focus_weak_rounded,
                   label: 'Reset view',
                   onTap: () => _mapKey.currentState?.fit(),
@@ -268,34 +269,6 @@ class _PromptBarState extends State<_PromptBar> {
             ],
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _RoundButton extends StatelessWidget {
-  const _RoundButton({required this.icon, required this.label, required this.onTap});
-
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = Palette.of(context);
-    return Pressable(
-      onTap: onTap,
-      semanticLabel: label,
-      pressedScale: 0.92,
-      child: Container(
-        width: 48,
-        height: 48,
-        decoration: BoxDecoration(
-          color: p.surface,
-          shape: BoxShape.circle,
-          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.10), blurRadius: 16, offset: const Offset(0, 4))],
-        ),
-        child: Icon(icon, size: 22, color: p.label),
       ),
     );
   }

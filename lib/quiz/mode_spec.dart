@@ -6,6 +6,11 @@ enum QuizMode {
     title: 'Find on map',
     subtitle: 'Tap each country as it is named',
   ),
+  mapTypeAll(
+    tab: QuizTab.maps,
+    title: 'Name them all',
+    subtitle: 'Type every country from memory',
+  ),
   flagChoice(
     tab: QuizTab.flags,
     title: 'Multiple choice',

@@ -2,7 +2,7 @@
 
 A geography learning and quiz app for iOS, macOS and Windows, built with Flutter.
 
-Current state: Phase 2 of the build plan (`docs/PLAN.md`). In: flags quiz (multiple choice and typed, by continent) with a study grid, and the find-on-map quiz for the world or any continent. Next: typing every country from memory, then capitals.
+Current state: Phase 3 of the build plan (`docs/PLAN.md`). In: flags quiz (multiple choice and typed, by continent) with a study grid; find-on-map and name-them-all map quizzes for the world or any continent. Next: capitals.
 
 ## Run
 

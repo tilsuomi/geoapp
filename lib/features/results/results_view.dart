@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme/tokens.dart';
+import '../../core/data/country.dart';
 import '../../quiz/quiz_session.dart';
 import '../../ui/flag_image.dart';
 import '../../ui/pressable.dart';
@@ -8,16 +9,37 @@ import '../flags/flag_quiz_screen.dart' show formatDuration;
 
 /// End of a quiz: the score, big, then what was missed.
 class ResultsView extends StatelessWidget {
-  const ResultsView({super.key, required this.session, required this.onRetry, required this.onDone});
+  const ResultsView({
+    super.key,
+    required this.score,
+    required this.total,
+    required this.elapsed,
+    required this.missed,
+    required this.onRetry,
+    required this.onDone,
+  });
 
-  final QuizSession session;
+  ResultsView.of(QuizSession session, {Key? key, required VoidCallback onRetry, required VoidCallback onDone})
+      : this(
+          key: key,
+          score: session.correctCount,
+          total: session.questions.length,
+          elapsed: session.elapsed,
+          missed: [for (final q in session.missed) q.target],
+          onRetry: onRetry,
+          onDone: onDone,
+        );
+
+  final int score;
+  final int total;
+  final Duration elapsed;
+  final List<Country> missed;
   final VoidCallback onRetry;
   final VoidCallback onDone;
 
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
-    final missed = session.missed;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -29,12 +51,12 @@ class ResultsView extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.baseline,
                 textBaseline: TextBaseline.alphabetic,
                 children: [
-                  Text('${session.correctCount}', style: TextStyles.score.copyWith(color: p.label)),
-                  Text(' / ${session.questions.length}', style: TextStyles.title2.copyWith(color: p.tertiaryLabel)),
+                  Text('$score', style: TextStyles.score.copyWith(color: p.label)),
+                  Text(' / $total', style: TextStyles.title2.copyWith(color: p.tertiaryLabel)),
                 ],
               ),
               const SizedBox(height: Space.s),
-              Text('Finished in ${formatDuration(session.elapsed)}', style: TextStyles.callout.copyWith(color: p.secondaryLabel)),
+              Text('Finished in ${formatDuration(elapsed)}', style: TextStyles.callout.copyWith(color: p.secondaryLabel)),
               const SizedBox(height: Space.xxl),
               if (missed.isNotEmpty) ...[
                 Text('To review', style: TextStyles.footnote.copyWith(color: p.secondaryLabel, fontWeight: FontWeight.w600)),
@@ -43,15 +65,15 @@ class ResultsView extends StatelessWidget {
                   decoration: BoxDecoration(color: p.surface, borderRadius: BorderRadius.circular(Radii.row)),
                   child: Column(
                     children: [
-                      for (final (i, q) in missed.indexed) ...[
+                      for (final (i, c) in missed.indexed) ...[
                         if (i > 0) Divider(height: 0.5, thickness: 0.5, indent: 72, color: p.separator),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.m),
                           child: Row(
                             children: [
-                              SizedBox(width: 44, child: Center(child: FlagImage(q.target, height: 28, width: 44, radius: 3))),
+                              SizedBox(width: 44, child: Center(child: FlagImage(c, height: 28, width: 44, radius: 3))),
                               const SizedBox(width: Space.m),
-                              Expanded(child: Text(q.target.name, style: TextStyles.body.copyWith(color: p.label))),
+                              Expanded(child: Text(c.name, style: TextStyles.body.copyWith(color: p.label))),
                             ],
                           ),
                         ),
