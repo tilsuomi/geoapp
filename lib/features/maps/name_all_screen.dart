@@ -16,12 +16,13 @@ import '../flags/flag_quiz_screen.dart' show formatDuration;
 import '../results/results_view.dart';
 import 'map_view.dart';
 
-/// Type every country in a region from memory; each fills in on the map the
-/// moment its full name (or an accepted abbreviation) is typed.
+/// Type every country (or capital) in a region from memory; each fills in on
+/// the map the moment its full name (or an accepted abbreviation) is typed.
 class NameAllScreen extends StatefulWidget {
-  const NameAllScreen({super.key, required this.continent});
+  const NameAllScreen({super.key, required this.continent, this.capitals = false});
 
   final String? continent;
+  final bool capitals;
 
   @override
   State<NameAllScreen> createState() => _NameAllScreenState();
@@ -29,7 +30,9 @@ class NameAllScreen extends StatefulWidget {
 
 class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProviderStateMixin {
   late final AppScope _scope = context.getInheritedWidgetOfExactType<AppScope>()!;
-  late final AnswerMatcher<String> _matcher = AnswerMatcher({for (final c in _scope.countries) c.id: c.aliases});
+  late final AnswerMatcher<String> _matcher = AnswerMatcher({
+    for (final c in _scope.countries) c.id: widget.capitals ? c.capitalAliases : c.aliases,
+  });
   late NameAllSession _session;
   late final _fade = AnimationController(vsync: this, duration: const Duration(milliseconds: 320));
   final _input = TextEditingController();
@@ -49,7 +52,7 @@ class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProvider
     _start();
     _tick = Timer.periodic(const Duration(seconds: 1), (_) => setState(() {}));
     WidgetsBinding.instance.addPostFrameCallback(
-      (_) => _scope.lastPlayed.value = (mode: QuizMode.mapTypeAll, continent: widget.continent),
+      (_) => _scope.lastPlayed.value = (mode: widget.capitals ? QuizMode.capitalTypeAll : QuizMode.mapTypeAll, continent: widget.continent),
     );
   }
 
@@ -77,7 +80,8 @@ class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProvider
   void _onChanged(String text, {bool force = false}) {
     _pause?.cancel();
     final r = _session.check(text, force: force);
-    final name = r.id == null ? null : _scope.countries.firstWhere((c) => c.id == r.id).name;
+    final country = r.id == null ? null : _scope.countries.firstWhere((c) => c.id == r.id);
+    final name = widget.capitals ? country?.capital : country?.name;
     setState(() {
       switch (r.outcome) {
         case NameOutcome.accepted:
@@ -85,7 +89,7 @@ class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProvider
           _fresh = {r.id!};
           _fade.forward(from: 0);
           _input.clear();
-          _setHint(name, error: false);
+          _setHint(widget.capitals ? '$name, ${country!.name}' : name, error: false);
         case NameOutcome.waiting:
           _setHint(null, error: false);
           _pause = Timer(const Duration(milliseconds: 600), () {
@@ -96,7 +100,7 @@ class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProvider
         case NameOutcome.notInRegion:
           _setHint('$name is not in $_regionName', error: true);
         case NameOutcome.none:
-          _setHint(force && text.trim().isNotEmpty ? 'Not a country name' : null, error: true);
+          _setHint(force && text.trim().isNotEmpty ? widget.capitals ? 'Not a capital' : 'Not a country name' : null, error: true);
       }
     });
   }
@@ -127,6 +131,7 @@ class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProvider
                   total: _session.region.length,
                   elapsed: _session.elapsed,
                   missed: _session.missed,
+                  showCapitals: widget.capitals,
                   onRetry: () => setState(_start),
                   onDone: () => context.pop(),
                 ),
@@ -153,6 +158,7 @@ class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProvider
                         map: map,
                         focus: widget.continent == null ? map.worldFrame : map.frame(ids),
                         active: ids,
+                        capitals: widget.capitals,
                         fills: {for (final id in _session.named) id: p.accent.withValues(alpha: 0.85)},
                         fresh: _fresh,
                         fade: _fade,
@@ -168,7 +174,7 @@ class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProvider
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 560),
                         child: _TopBar(
-                          title: 'Name every country in ${widget.continent ?? 'the world'}',
+                          title: 'Name every ${widget.capitals ? 'capital' : 'country'} in $_regionName',
                           named: _session.named.length,
                           total: _session.region.length,
                           elapsed: _session.elapsed,
@@ -191,6 +197,7 @@ class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProvider
               ),
             ),
             _InputBar(
+              placeholder: widget.capitals ? 'Type a capital' : 'Type a country',
               controller: _input,
               focusNode: _focus,
               hint: _hint,
@@ -279,6 +286,7 @@ class _TopBar extends StatelessWidget {
 
 class _InputBar extends StatelessWidget {
   const _InputBar({
+    required this.placeholder,
     required this.controller,
     required this.focusNode,
     required this.hint,
@@ -287,6 +295,7 @@ class _InputBar extends StatelessWidget {
     required this.onSubmitted,
   });
 
+  final String placeholder;
   final TextEditingController controller;
   final FocusNode focusNode;
   final String? hint;
@@ -340,7 +349,7 @@ class _InputBar extends StatelessWidget {
                       onSubmitted: onSubmitted,
                       style: TextStyles.body.copyWith(color: p.label),
                       decoration: InputDecoration(
-                        hintText: 'Type a country',
+                        hintText: placeholder,
                         hintStyle: TextStyles.body.copyWith(color: p.tertiaryLabel),
                         border: InputBorder.none,
                         contentPadding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.l - 1),

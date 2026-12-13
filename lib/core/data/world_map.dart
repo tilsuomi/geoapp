@@ -5,7 +5,7 @@ import 'package:flutter/services.dart' show rootBundle;
 
 /// One country (or non-quiz territory) outline, pre-projected to world units.
 class MapShape {
-  MapShape(this.id, this.path, this.label, this.mainBounds) : bounds = path.getBounds();
+  MapShape(this.id, this.path, this.label, this.mainBounds, [this.capital]) : bounds = path.getBounds();
 
   /// Quiz id (ISO alpha-3), or `x:<name>` for land that is not in the quiz.
   final String id;
@@ -19,6 +19,9 @@ class MapShape {
   /// stretch the camera when framing a region.
   final Rect mainBounds;
 
+  /// Capital city point; null for non-quiz land.
+  final Offset? capital;
+
   bool get inQuiz => !id.startsWith('x:');
 
   /// Too small on screen to tap reliably at this zoom.
@@ -29,6 +32,7 @@ abstract final class MapGeometry {
   static const smallCountryPx = 14.0;
   static const circleRadiusPx = 6.0;
   static const circleHitRadiusPx = 14.0;
+  static const capitalRadiusPx = 4.0;
 }
 
 class WorldMap {
@@ -53,6 +57,7 @@ class WorldMap {
       final idLength = data.getUint8(o++);
       final id = String.fromCharCodes(Uint8List.sublistView(data, o, o += idLength));
       final label = Offset(f32(), f32());
+      final cx = f32(), cy = f32();
       final main = Rect.fromLTRB(f32(), f32(), f32(), f32());
       final path = Path()..fillType = PathFillType.evenOdd; // holes, e.g. Lesotho inside South Africa
       final rings = u32();
@@ -64,7 +69,7 @@ class WorldMap {
         }
         path.close();
       }
-      shapes.add(MapShape(id, path, label, main));
+      shapes.add(MapShape(id, path, label, main, cx.isNaN ? null : Offset(cx, cy)));
     }
     return WorldMap(size, shapes);
   }
@@ -94,6 +99,23 @@ class WorldMap {
       if (area < bestArea) {
         best = s;
         bestArea = area;
+      }
+    }
+    return best;
+  }
+
+  /// The country whose capital dot is nearest [point], within the circle
+  /// hit radius at zoom [scale], among [active] ids.
+  MapShape? hitTestCapital(Offset point, double scale, {Set<String>? active}) {
+    MapShape? best;
+    var bestDistance = MapGeometry.circleHitRadiusPx / scale;
+    for (final s in shapes) {
+      final c = s.capital;
+      if (c == null || (active != null && !active.contains(s.id))) continue;
+      final d = (c - point).distance;
+      if (d <= bestDistance) {
+        best = s;
+        bestDistance = d;
       }
     }
     return best;

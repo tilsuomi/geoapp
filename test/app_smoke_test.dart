@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show Size, TextField;
 import 'package:geo_quiz/app/app.dart';
@@ -59,6 +60,33 @@ void main() {
     await tester.enterText(find.byType(TextField), 'DRC');
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('1'), findsOneWidget);
+    await tester.tap(find.text('Give up'));
+    await tester.pumpAndSettle();
+    expect(find.text('Try again'), findsOneWidget);
+  });
+
+  testWidgets('capitals: typed answer and name-them-all on the map', (tester) async {
+    tester.view.physicalSize = const Size(1200, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final countries = await tester.runAsync(Country.loadAll);
+    final worldMap = await tester.runAsync(WorldMap.load);
+    await tester.pumpWidget(GeoQuizApp(countries: countries!, worldMap: worldMap!));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Capitals').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Europe'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Type the capital'));
+    await tester.pumpAndSettle();
+    expect(find.text('What is the capital?'), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Name them all'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Paris');
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Paris, France'), findsOneWidget);
     await tester.tap(find.text('Give up'));
     await tester.pumpAndSettle();
     expect(find.text('Try again'), findsOneWidget);

@@ -11,6 +11,13 @@
   "capitals": [
    "Kabul"
   ],
+  "capitalAliases": [
+   "Kabul"
+  ],
+  "capitalAt": [
+   34.518636,
+   69.181314
+  ],
   "landlocked": true,
   "status": "member",
   "flag": "af.svg"
@@ -26,6 +33,13 @@
   "subregion": "Southeast Europe",
   "capitals": [
    "Tirana"
+  ],
+  "capitalAliases": [
+   "Tirana"
+  ],
+  "capitalAt": [
+   41.327541,
+   19.818883
   ],
   "landlocked": false,
   "status": "member",
@@ -43,6 +57,13 @@
   "capitals": [
    "Algiers"
   ],
+  "capitalAliases": [
+   "Algiers"
+  ],
+  "capitalAt": [
+   36.765011,
+   3.048607
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "dz.svg"
@@ -58,6 +79,13 @@
   "subregion": "Southern Europe",
   "capitals": [
    "Andorra la Vella"
+  ],
+  "capitalAliases": [
+   "Andorra la Vella"
+  ],
+  "capitalAt": [
+   42.500001,
+   1.516486
   ],
   "landlocked": true,
   "status": "member",
@@ -75,6 +103,13 @@
   "capitals": [
    "Luanda"
   ],
+  "capitalAliases": [
+   "Luanda"
+  ],
+  "capitalAt": [
+   -8.83634,
+   13.232481
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "ao.svg"
@@ -90,6 +125,13 @@
   "subregion": "Caribbean",
   "capitals": [
    "Saint John's"
+  ],
+  "capitalAliases": [
+   "Saint John's"
+  ],
+  "capitalAt": [
+   17.118037,
+   -61.850034
   ],
   "landlocked": false,
   "status": "member",
@@ -107,6 +149,13 @@
   "capitals": [
    "Buenos Aires"
   ],
+  "capitalAliases": [
+   "Buenos Aires"
+  ],
+  "capitalAt": [
+   -34.600556,
+   -58.399477
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "ar.svg"
@@ -122,6 +171,13 @@
   "subregion": "Western Asia",
   "capitals": [
    "Yerevan"
+  ],
+  "capitalAliases": [
+   "Yerevan"
+  ],
+  "capitalAt": [
+   40.183097,
+   44.511606
   ],
   "landlocked": true,
   "status": "member",
@@ -139,6 +195,13 @@
   "capitals": [
    "Canberra"
   ],
+  "capitalAliases": [
+   "Canberra"
+  ],
+  "capitalAt": [
+   -35.283029,
+   149.129026
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "au.svg"
@@ -154,6 +217,13 @@
   "subregion": "Central Europe",
   "capitals": [
    "Vienna"
+  ],
+  "capitalAliases": [
+   "Vienna"
+  ],
+  "capitalAt": [
+   48.201961,
+   16.364693
   ],
   "landlocked": true,
   "status": "member",
@@ -171,6 +241,13 @@
   "capitals": [
    "Baku"
   ],
+  "capitalAliases": [
+   "Baku"
+  ],
+  "capitalAt": [
+   40.397218,
+   49.860271
+  ],
   "landlocked": true,
   "status": "member",
   "flag": "az.svg"
@@ -186,6 +263,13 @@
   "subregion": "Caribbean",
   "capitals": [
    "Nassau"
+  ],
+  "capitalAliases": [
+   "Nassau"
+  ],
+  "capitalAt": [
+   25.08339,
+   -77.350044
   ],
   "landlocked": false,
   "status": "member",
@@ -203,6 +287,13 @@
   "capitals": [
    "Manama"
   ],
+  "capitalAliases": [
+   "Manama"
+  ],
+  "capitalAt": [
+   26.236136,
+   50.583052
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "bh.svg"
@@ -219,6 +310,13 @@
   "capitals": [
    "Dhaka"
   ],
+  "capitalAliases": [
+   "Dhaka"
+  ],
+  "capitalAt": [
+   23.725006,
+   90.406634
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "bd.svg"
@@ -233,6 +331,13 @@
   "subregion": "Caribbean",
   "capitals": [
    "Bridgetown"
+  ],
+  "capitalAliases": [
+   "Bridgetown"
+  ],
+  "capitalAt": [
+   13.102003,
+   -59.616527
   ],
   "landlocked": false,
   "status": "member",
@@ -250,6 +355,13 @@
   "capitals": [
    "Minsk"
   ],
+  "capitalAliases": [
+   "Minsk"
+  ],
+  "capitalAt": [
+   53.901923,
+   27.564681
+  ],
   "landlocked": true,
   "status": "member",
   "flag": "by.svg"
@@ -266,6 +378,13 @@
   "capitals": [
    "Brussels"
   ],
+  "capitalAliases": [
+   "Brussels"
+  ],
+  "capitalAt": [
+   50.835263,
+   4.331371
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "be.svg"
@@ -280,6 +399,13 @@
   "subregion": "Central America",
   "capitals": [
    "Belmopan"
+  ],
+  "capitalAliases": [
+   "Belmopan"
+  ],
+  "capitalAt": [
+   17.252034,
+   -88.767073
   ],
   "landlocked": false,
   "status": "member",
@@ -297,6 +423,13 @@
   "capitals": [
    "Porto-Novo"
   ],
+  "capitalAliases": [
+   "Porto-Novo"
+  ],
+  "capitalAt": [
+   6.483311,
+   2.616626
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "bj.svg"
@@ -312,6 +445,13 @@
   "subregion": "Southern Asia",
   "capitals": [
    "Thimphu"
+  ],
+  "capitalAliases": [
+   "Thimphu"
+  ],
+  "capitalAt": [
+   27.472986,
+   89.639014
   ],
   "landlocked": true,
   "status": "member",
@@ -329,6 +469,14 @@
   "capitals": [
    "Sucre"
   ],
+  "capitalAliases": [
+   "Sucre",
+   "La Paz"
+  ],
+  "capitalAt": [
+   -19.040971,
+   -65.259516
+  ],
   "landlocked": true,
   "status": "member",
   "flag": "bo.svg"
@@ -344,6 +492,13 @@
   "subregion": "Southeast Europe",
   "capitals": [
    "Sarajevo"
+  ],
+  "capitalAliases": [
+   "Sarajevo"
+  ],
+  "capitalAt": [
+   43.850022,
+   18.383002
   ],
   "landlocked": false,
   "status": "member",
@@ -361,6 +516,13 @@
   "capitals": [
    "Gaborone"
   ],
+  "capitalAliases": [
+   "Gaborone"
+  ],
+  "capitalAt": [
+   -24.646314,
+   25.911948
+  ],
   "landlocked": true,
   "status": "member",
   "flag": "bw.svg"
@@ -376,6 +538,13 @@
   "subregion": "South America",
   "capitals": [
    "Brasília"
+  ],
+  "capitalAliases": [
+   "Brasília"
+  ],
+  "capitalAt": [
+   -15.781394,
+   -47.917998
   ],
   "landlocked": false,
   "status": "member",
@@ -393,6 +562,13 @@
   "capitals": [
    "Bandar Seri Begawan"
   ],
+  "capitalAliases": [
+   "Bandar Seri Begawan"
+  ],
+  "capitalAt": [
+   4.883331,
+   114.933284
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "bn.svg"
@@ -409,6 +585,13 @@
   "capitals": [
    "Sofia"
   ],
+  "capitalAliases": [
+   "Sofia"
+  ],
+  "capitalAt": [
+   42.685295,
+   23.314708
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "bg.svg"
@@ -423,6 +606,13 @@
   "subregion": "Western Africa",
   "capitals": [
    "Ouagadougou"
+  ],
+  "capitalAliases": [
+   "Ouagadougou"
+  ],
+  "capitalAt": [
+   12.372262,
+   -1.52667
   ],
   "landlocked": true,
   "status": "member",
@@ -440,6 +630,13 @@
   "capitals": [
    "Gitega"
   ],
+  "capitalAliases": [
+   "Gitega"
+  ],
+  "capitalAt": [
+   -3.426007,
+   29.843594
+  ],
   "landlocked": true,
   "status": "member",
   "flag": "bi.svg"
@@ -455,6 +652,13 @@
   "subregion": "South-Eastern Asia",
   "capitals": [
    "Phnom Penh"
+  ],
+  "capitalAliases": [
+   "Phnom Penh"
+  ],
+  "capitalAt": [
+   11.551976,
+   104.914689
   ],
   "landlocked": false,
   "status": "member",
@@ -472,6 +676,13 @@
   "capitals": [
    "Yaoundé"
   ],
+  "capitalAliases": [
+   "Yaoundé"
+  ],
+  "capitalAt": [
+   3.868647,
+   11.514705
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "cm.svg"
@@ -486,6 +697,13 @@
   "subregion": "North America",
   "capitals": [
    "Ottawa"
+  ],
+  "capitalAliases": [
+   "Ottawa"
+  ],
+  "capitalAt": [
+   45.418643,
+   -75.701961
   ],
   "landlocked": false,
   "status": "member",
@@ -504,6 +722,13 @@
   "capitals": [
    "Praia"
   ],
+  "capitalAliases": [
+   "Praia"
+  ],
+  "capitalAt": [
+   14.916698,
+   -23.516689
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "cv.svg"
@@ -519,6 +744,13 @@
   "subregion": "Middle Africa",
   "capitals": [
    "Bangui"
+  ],
+  "capitalAliases": [
+   "Bangui"
+  ],
+  "capitalAt": [
+   4.366644,
+   18.558288
   ],
   "landlocked": true,
   "status": "member",
@@ -536,6 +768,13 @@
   "capitals": [
    "N'Djamena"
   ],
+  "capitalAliases": [
+   "N'Djamena"
+  ],
+  "capitalAt": [
+   12.115042,
+   15.047203
+  ],
   "landlocked": true,
   "status": "member",
   "flag": "td.svg"
@@ -551,6 +790,13 @@
   "subregion": "South America",
   "capitals": [
    "Santiago"
+  ],
+  "capitalAliases": [
+   "Santiago"
+  ],
+  "capitalAt": [
+   -33.448068,
+   -70.668987
   ],
   "landlocked": false,
   "status": "member",
@@ -568,6 +814,13 @@
   "capitals": [
    "Beijing"
   ],
+  "capitalAliases": [
+   "Beijing"
+  ],
+  "capitalAt": [
+   39.930838,
+   116.38634
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "cn.svg"
@@ -584,6 +837,13 @@
   "capitals": [
    "Bogotá"
   ],
+  "capitalAliases": [
+   "Bogotá"
+  ],
+  "capitalAt": [
+   4.598369,
+   -74.08529
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "co.svg"
@@ -599,6 +859,13 @@
   "subregion": "Eastern Africa",
   "capitals": [
    "Moroni"
+  ],
+  "capitalAliases": [
+   "Moroni"
+  ],
+  "capitalAt": [
+   -11.704158,
+   43.240244
   ],
   "landlocked": false,
   "status": "member",
@@ -618,6 +885,13 @@
   "capitals": [
    "Brazzaville"
   ],
+  "capitalAliases": [
+   "Brazzaville"
+  ],
+  "capitalAt": [
+   -4.25724,
+   15.282744
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "cg.svg"
@@ -633,6 +907,13 @@
   "subregion": "Central America",
   "capitals": [
    "San José"
+  ],
+  "capitalAliases": [
+   "San José"
+  ],
+  "capitalAt": [
+   9.936958,
+   -84.085997
   ],
   "landlocked": false,
   "status": "member",
@@ -650,6 +931,13 @@
   "capitals": [
    "Zagreb"
   ],
+  "capitalAliases": [
+   "Zagreb"
+  ],
+  "capitalAt": [
+   45.800007,
+   15.999995
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "hr.svg"
@@ -665,6 +953,13 @@
   "subregion": "Caribbean",
   "capitals": [
    "Havana"
+  ],
+  "capitalAliases": [
+   "Havana"
+  ],
+  "capitalAt": [
+   23.133905,
+   -82.366128
   ],
   "landlocked": false,
   "status": "member",
@@ -682,6 +977,13 @@
   "capitals": [
    "Nicosia"
   ],
+  "capitalAliases": [
+   "Nicosia"
+  ],
+  "capitalAt": [
+   35.166677,
+   33.366635
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "cy.svg"
@@ -697,6 +999,13 @@
   "subregion": "Central Europe",
   "capitals": [
    "Prague"
+  ],
+  "capitalAliases": [
+   "Prague"
+  ],
+  "capitalAt": [
+   50.085283,
+   14.464034
   ],
   "landlocked": true,
   "status": "member",
@@ -714,6 +1023,13 @@
   "capitals": [
    "Copenhagen"
   ],
+  "capitalAliases": [
+   "Copenhagen"
+  ],
+  "capitalAt": [
+   55.68051,
+   12.56154
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "dk.svg"
@@ -729,6 +1045,13 @@
   "subregion": "Eastern Africa",
   "capitals": [
    "Djibouti"
+  ],
+  "capitalAliases": [
+   "Djibouti"
+  ],
+  "capitalAt": [
+   11.595015,
+   43.148002
   ],
   "landlocked": false,
   "status": "member",
@@ -746,6 +1069,13 @@
   "capitals": [
    "Roseau"
   ],
+  "capitalAliases": [
+   "Roseau"
+  ],
+  "capitalAt": [
+   15.301016,
+   -61.387013
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "dm.svg"
@@ -760,6 +1090,13 @@
   "subregion": "Caribbean",
   "capitals": [
    "Santo Domingo"
+  ],
+  "capitalAliases": [
+   "Santo Domingo"
+  ],
+  "capitalAt": [
+   18.472019,
+   -69.902031
   ],
   "landlocked": false,
   "status": "member",
@@ -780,6 +1117,13 @@
   "capitals": [
    "Kinshasa"
   ],
+  "capitalAliases": [
+   "Kinshasa"
+  ],
+  "capitalAt": [
+   -4.327778,
+   15.313026
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "cd.svg"
@@ -795,6 +1139,13 @@
   "subregion": "South America",
   "capitals": [
    "Quito"
+  ],
+  "capitalAliases": [
+   "Quito"
+  ],
+  "capitalAt": [
+   -0.213042,
+   -78.501997
   ],
   "landlocked": false,
   "status": "member",
@@ -812,6 +1163,13 @@
   "capitals": [
    "Cairo"
   ],
+  "capitalAliases": [
+   "Cairo"
+  ],
+  "capitalAt": [
+   30.051906,
+   31.248022
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "eg.svg"
@@ -827,6 +1185,13 @@
   "subregion": "Central America",
   "capitals": [
    "San Salvador"
+  ],
+  "capitalAliases": [
+   "San Salvador"
+  ],
+  "capitalAt": [
+   13.711948,
+   -89.204987
   ],
   "landlocked": false,
   "status": "member",
@@ -844,6 +1209,14 @@
   "capitals": [
    "Ciudad de la Paz"
   ],
+  "capitalAliases": [
+   "Ciudad de la Paz",
+   "Malabo"
+  ],
+  "capitalAt": [
+   3.750015,
+   8.783278
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "gq.svg"
@@ -860,6 +1233,13 @@
   "capitals": [
    "Asmara"
   ],
+  "capitalAliases": [
+   "Asmara"
+  ],
+  "capitalAt": [
+   15.333339,
+   38.933324
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "er.svg"
@@ -875,6 +1255,13 @@
   "subregion": "Northern Europe",
   "capitals": [
    "Tallinn"
+  ],
+  "capitalAliases": [
+   "Tallinn"
+  ],
+  "capitalAt": [
+   59.433877,
+   24.728041
   ],
   "landlocked": false,
   "status": "member",
@@ -893,6 +1280,14 @@
   "capitals": [
    "Lobamba"
   ],
+  "capitalAliases": [
+   "Lobamba",
+   "Mbabane"
+  ],
+  "capitalAt": [
+   -26.466668,
+   31.199997
+  ],
   "landlocked": true,
   "status": "member",
   "flag": "sz.svg"
@@ -908,6 +1303,13 @@
   "subregion": "Eastern Africa",
   "capitals": [
    "Addis Ababa"
+  ],
+  "capitalAliases": [
+   "Addis Ababa"
+  ],
+  "capitalAt": [
+   9.035256,
+   38.698059
   ],
   "landlocked": true,
   "status": "member",
@@ -925,6 +1327,13 @@
   "capitals": [
    "Suva"
   ],
+  "capitalAliases": [
+   "Suva"
+  ],
+  "capitalAt": [
+   -18.133016,
+   178.441707
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "fj.svg"
@@ -940,6 +1349,13 @@
   "subregion": "Northern Europe",
   "capitals": [
    "Helsinki"
+  ],
+  "capitalAliases": [
+   "Helsinki"
+  ],
+  "capitalAt": [
+   60.177509,
+   24.932181
   ],
   "landlocked": false,
   "status": "member",
@@ -957,6 +1373,13 @@
   "capitals": [
    "Paris"
   ],
+  "capitalAliases": [
+   "Paris"
+  ],
+  "capitalAt": [
+   48.868639,
+   2.33139
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "fr.svg"
@@ -972,6 +1395,13 @@
   "subregion": "Middle Africa",
   "capitals": [
    "Libreville"
+  ],
+  "capitalAliases": [
+   "Libreville"
+  ],
+  "capitalAt": [
+   0.385389,
+   9.457965
   ],
   "landlocked": false,
   "status": "member",
@@ -989,6 +1419,13 @@
   "capitals": [
    "Banjul"
   ],
+  "capitalAliases": [
+   "Banjul"
+  ],
+  "capitalAt": [
+   13.453877,
+   -16.591702
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "gm.svg"
@@ -1003,6 +1440,13 @@
   "subregion": "Western Asia",
   "capitals": [
    "Tbilisi"
+  ],
+  "capitalAliases": [
+   "Tbilisi"
+  ],
+  "capitalAt": [
+   41.726956,
+   44.78885
   ],
   "landlocked": false,
   "status": "member",
@@ -1020,6 +1464,13 @@
   "capitals": [
    "Berlin"
   ],
+  "capitalAliases": [
+   "Berlin"
+  ],
+  "capitalAt": [
+   52.523765,
+   13.399603
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "de.svg"
@@ -1035,6 +1486,13 @@
   "subregion": "Western Africa",
   "capitals": [
    "Accra"
+  ],
+  "capitalAliases": [
+   "Accra"
+  ],
+  "capitalAt": [
+   5.551981,
+   -0.218662
   ],
   "landlocked": false,
   "status": "member",
@@ -1052,6 +1510,13 @@
   "capitals": [
    "Athens"
   ],
+  "capitalAliases": [
+   "Athens"
+  ],
+  "capitalAt": [
+   37.985272,
+   23.731375
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "gr.svg"
@@ -1066,6 +1531,13 @@
   "subregion": "Caribbean",
   "capitals": [
    "St. George's"
+  ],
+  "capitalAliases": [
+   "St. George's"
+  ],
+  "capitalAt": [
+   12.052633,
+   -61.741643
   ],
   "landlocked": false,
   "status": "member",
@@ -1083,6 +1555,14 @@
   "capitals": [
    "Guatemala City"
   ],
+  "capitalAliases": [
+   "Guatemala City",
+   "Guatemala"
+  ],
+  "capitalAt": [
+   14.623081,
+   -90.528911
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "gt.svg"
@@ -1098,6 +1578,13 @@
   "subregion": "Western Africa",
   "capitals": [
    "Conakry"
+  ],
+  "capitalAliases": [
+   "Conakry"
+  ],
+  "capitalAt": [
+   9.533469,
+   -13.682181
   ],
   "landlocked": false,
   "status": "member",
@@ -1115,6 +1602,13 @@
   "capitals": [
    "Bissau"
   ],
+  "capitalAliases": [
+   "Bissau"
+  ],
+  "capitalAt": [
+   11.865024,
+   -15.598361
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "gw.svg"
@@ -1130,6 +1624,13 @@
   "subregion": "South America",
   "capitals": [
    "Georgetown"
+  ],
+  "capitalAliases": [
+   "Georgetown"
+  ],
+  "capitalAt": [
+   6.801974,
+   -58.167029
   ],
   "landlocked": false,
   "status": "member",
@@ -1147,6 +1648,13 @@
   "capitals": [
    "Port-au-Prince"
   ],
+  "capitalAliases": [
+   "Port-au-Prince"
+  ],
+  "capitalAt": [
+   18.542971,
+   -72.33798
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "ht.svg"
@@ -1163,6 +1671,13 @@
   "capitals": [
    "Tegucigalpa"
   ],
+  "capitalAliases": [
+   "Tegucigalpa"
+  ],
+  "capitalAt": [
+   14.103991,
+   -87.219475
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "hn.svg"
@@ -1178,6 +1693,13 @@
   "capitals": [
    "Budapest"
   ],
+  "capitalAliases": [
+   "Budapest"
+  ],
+  "capitalAt": [
+   47.501952,
+   19.081375
+  ],
   "landlocked": true,
   "status": "member",
   "flag": "hu.svg"
@@ -1192,6 +1714,13 @@
   "subregion": "Northern Europe",
   "capitals": [
    "Reykjavik"
+  ],
+  "capitalAliases": [
+   "Reykjavik"
+  ],
+  "capitalAt": [
+   64.150024,
+   -21.950015
   ],
   "landlocked": false,
   "status": "member",
@@ -1209,6 +1738,13 @@
   "capitals": [
    "New Delhi"
   ],
+  "capitalAliases": [
+   "New Delhi"
+  ],
+  "capitalAt": [
+   28.600023,
+   77.19998
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "in.svg"
@@ -1224,6 +1760,13 @@
   "subregion": "South-Eastern Asia",
   "capitals": [
    "Jakarta"
+  ],
+  "capitalAliases": [
+   "Jakarta"
+  ],
+  "capitalAt": [
+   -6.172472,
+   106.827492
   ],
   "landlocked": false,
   "status": "member",
@@ -1241,6 +1784,13 @@
   "capitals": [
    "Tehran"
   ],
+  "capitalAliases": [
+   "Tehran"
+  ],
+  "capitalAt": [
+   35.673889,
+   51.422398
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "ir.svg"
@@ -1256,6 +1806,13 @@
   "subregion": "Western Asia",
   "capitals": [
    "Baghdad"
+  ],
+  "capitalAliases": [
+   "Baghdad"
+  ],
+  "capitalAt": [
+   33.340594,
+   44.391923
   ],
   "landlocked": false,
   "status": "member",
@@ -1273,6 +1830,13 @@
   "capitals": [
    "Dublin"
   ],
+  "capitalAliases": [
+   "Dublin"
+  ],
+  "capitalAt": [
+   53.335007,
+   -6.250852
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "ie.svg"
@@ -1289,6 +1853,13 @@
   "capitals": [
    "Jerusalem"
   ],
+  "capitalAliases": [
+   "Jerusalem"
+  ],
+  "capitalAt": [
+   31.778408,
+   35.206626
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "il.svg"
@@ -1304,6 +1875,13 @@
   "subregion": "Southern Europe",
   "capitals": [
    "Rome"
+  ],
+  "capitalAliases": [
+   "Rome"
+  ],
+  "capitalAt": [
+   41.897902,
+   12.481313
   ],
   "landlocked": false,
   "status": "member",
@@ -1322,6 +1900,13 @@
   "capitals": [
    "Yamoussoukro"
   ],
+  "capitalAliases": [
+   "Yamoussoukro"
+  ],
+  "capitalAt": [
+   6.818381,
+   -5.275503
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "ci.svg"
@@ -1337,6 +1922,13 @@
   "capitals": [
    "Kingston"
   ],
+  "capitalAliases": [
+   "Kingston"
+  ],
+  "capitalAt": [
+   17.977077,
+   -76.767434
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "jm.svg"
@@ -1351,6 +1943,13 @@
   "subregion": "Eastern Asia",
   "capitals": [
    "Tokyo"
+  ],
+  "capitalAliases": [
+   "Tokyo"
+  ],
+  "capitalAt": [
+   35.686963,
+   139.749462
   ],
   "landlocked": false,
   "status": "member",
@@ -1368,6 +1967,13 @@
   "capitals": [
    "Amman"
   ],
+  "capitalAliases": [
+   "Amman"
+  ],
+  "capitalAt": [
+   31.951971,
+   35.931354
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "jo.svg"
@@ -1383,6 +1989,14 @@
   "subregion": "Central Asia",
   "capitals": [
    "Astana"
+  ],
+  "capitalAliases": [
+   "Astana",
+   "Nur-Sultan"
+  ],
+  "capitalAt": [
+   51.181125,
+   71.427774
   ],
   "landlocked": true,
   "status": "member",
@@ -1400,6 +2014,13 @@
   "capitals": [
    "Nairobi"
   ],
+  "capitalAliases": [
+   "Nairobi"
+  ],
+  "capitalAt": [
+   -1.281401,
+   36.814711
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "ke.svg"
@@ -1415,6 +2036,14 @@
   "subregion": "Micronesia",
   "capitals": [
    "South Tarawa"
+  ],
+  "capitalAliases": [
+   "South Tarawa",
+   "Tarawa"
+  ],
+  "capitalAt": [
+   1.338188,
+   173.017571
   ],
   "landlocked": false,
   "status": "member",
@@ -1432,6 +2061,13 @@
   "capitals": [
    "Pristina"
   ],
+  "capitalAliases": [
+   "Pristina"
+  ],
+  "capitalAt": [
+   42.667,
+   21.166
+  ],
   "landlocked": true,
   "status": "partial",
   "flag": "xk.svg"
@@ -1447,6 +2083,14 @@
   "subregion": "Western Asia",
   "capitals": [
    "Kuwait City"
+  ],
+  "capitalAliases": [
+   "Kuwait City",
+   "Kuwait"
+  ],
+  "capitalAt": [
+   29.371664,
+   47.976355
   ],
   "landlocked": false,
   "status": "member",
@@ -1464,6 +2108,13 @@
   "capitals": [
    "Bishkek"
   ],
+  "capitalAliases": [
+   "Bishkek"
+  ],
+  "capitalAt": [
+   42.875025,
+   74.583258
+  ],
   "landlocked": true,
   "status": "member",
   "flag": "kg.svg"
@@ -1479,6 +2130,13 @@
   "subregion": "South-Eastern Asia",
   "capitals": [
    "Vientiane"
+  ],
+  "capitalAliases": [
+   "Vientiane"
+  ],
+  "capitalAt": [
+   17.966693,
+   102.59998
   ],
   "landlocked": true,
   "status": "member",
@@ -1496,6 +2154,13 @@
   "capitals": [
    "Riga"
   ],
+  "capitalAliases": [
+   "Riga"
+  ],
+  "capitalAt": [
+   56.950024,
+   24.099965
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "lv.svg"
@@ -1511,6 +2176,13 @@
   "subregion": "Western Asia",
   "capitals": [
    "Beirut"
+  ],
+  "capitalAliases": [
+   "Beirut"
+  ],
+  "capitalAt": [
+   33.873921,
+   35.507762
   ],
   "landlocked": false,
   "status": "member",
@@ -1528,6 +2200,13 @@
   "capitals": [
    "Maseru"
   ],
+  "capitalAliases": [
+   "Maseru"
+  ],
+  "capitalAt": [
+   -29.316674,
+   27.483273
+  ],
   "landlocked": true,
   "status": "member",
   "flag": "ls.svg"
@@ -1543,6 +2222,13 @@
   "subregion": "Western Africa",
   "capitals": [
    "Monrovia"
+  ],
+  "capitalAliases": [
+   "Monrovia"
+  ],
+  "capitalAt": [
+   6.314582,
+   -10.79966
   ],
   "landlocked": false,
   "status": "member",
@@ -1560,6 +2246,13 @@
   "capitals": [
    "Tripoli"
   ],
+  "capitalAliases": [
+   "Tripoli"
+  ],
+  "capitalAt": [
+   32.8925,
+   13.180012
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "ly.svg"
@@ -1575,6 +2268,13 @@
   "subregion": "Western Europe",
   "capitals": [
    "Vaduz"
+  ],
+  "capitalAliases": [
+   "Vaduz"
+  ],
+  "capitalAt": [
+   47.133724,
+   9.51667
   ],
   "landlocked": true,
   "status": "member",
@@ -1592,6 +2292,13 @@
   "capitals": [
    "Vilnius"
   ],
+  "capitalAliases": [
+   "Vilnius"
+  ],
+  "capitalAt": [
+   54.683366,
+   25.316635
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "lt.svg"
@@ -1607,6 +2314,13 @@
   "subregion": "Western Europe",
   "capitals": [
    "Luxembourg"
+  ],
+  "capitalAliases": [
+   "Luxembourg"
+  ],
+  "capitalAt": [
+   49.61166,
+   6.130003
   ],
   "landlocked": true,
   "status": "member",
@@ -1624,6 +2338,13 @@
   "capitals": [
    "Antananarivo"
   ],
+  "capitalAliases": [
+   "Antananarivo"
+  ],
+  "capitalAt": [
+   -18.914692,
+   47.514678
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "mg.svg"
@@ -1640,6 +2361,13 @@
   "capitals": [
    "Lilongwe"
   ],
+  "capitalAliases": [
+   "Lilongwe"
+  ],
+  "capitalAt": [
+   -13.983295,
+   33.783302
+  ],
   "landlocked": true,
   "status": "member",
   "flag": "mw.svg"
@@ -1654,6 +2382,14 @@
   "subregion": "South-Eastern Asia",
   "capitals": [
    "Kuala Lumpur"
+  ],
+  "capitalAliases": [
+   "Kuala Lumpur",
+   "Putrajaya"
+  ],
+  "capitalAt": [
+   3.168612,
+   101.698037
   ],
   "landlocked": false,
   "status": "member",
@@ -1671,6 +2407,13 @@
   "capitals": [
    "Malé"
   ],
+  "capitalAliases": [
+   "Malé"
+  ],
+  "capitalAt": [
+   4.166708,
+   73.499948
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "mv.svg"
@@ -1686,6 +2429,13 @@
   "subregion": "Western Africa",
   "capitals": [
    "Bamako"
+  ],
+  "capitalAliases": [
+   "Bamako"
+  ],
+  "capitalAt": [
+   12.651961,
+   -8.001985
   ],
   "landlocked": true,
   "status": "member",
@@ -1703,6 +2453,13 @@
   "capitals": [
    "Valletta"
   ],
+  "capitalAliases": [
+   "Valletta"
+  ],
+  "capitalAt": [
+   35.899733,
+   14.514711
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "mt.svg"
@@ -1718,6 +2475,13 @@
   "subregion": "Micronesia",
   "capitals": [
    "Majuro"
+  ],
+  "capitalAliases": [
+   "Majuro"
+  ],
+  "capitalAt": [
+   7.103004,
+   171.38
   ],
   "landlocked": false,
   "status": "member",
@@ -1735,6 +2499,13 @@
   "capitals": [
    "Nouakchott"
   ],
+  "capitalAliases": [
+   "Nouakchott"
+  ],
+  "capitalAt": [
+   18.086427,
+   -15.97534
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "mr.svg"
@@ -1750,6 +2521,13 @@
   "subregion": "Eastern Africa",
   "capitals": [
    "Port Louis"
+  ],
+  "capitalAliases": [
+   "Port Louis"
+  ],
+  "capitalAt": [
+   -20.166639,
+   57.499994
   ],
   "landlocked": false,
   "status": "member",
@@ -1767,6 +2545,14 @@
   "capitals": [
    "Mexico City"
   ],
+  "capitalAliases": [
+   "Mexico City",
+   "Mexico"
+  ],
+  "capitalAt": [
+   19.444388,
+   -99.132934
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "mx.svg"
@@ -1782,6 +2568,13 @@
   "subregion": "Micronesia",
   "capitals": [
    "Palikir"
+  ],
+  "capitalAliases": [
+   "Palikir"
+  ],
+  "capitalAt": [
+   6.916644,
+   158.149974
   ],
   "landlocked": false,
   "status": "member",
@@ -1799,6 +2592,13 @@
   "capitals": [
    "Chișinău"
   ],
+  "capitalAliases": [
+   "Chișinău"
+  ],
+  "capitalAt": [
+   47.005024,
+   28.857711
+  ],
   "landlocked": true,
   "status": "member",
   "flag": "md.svg"
@@ -1815,6 +2615,13 @@
   "capitals": [
    "Monaco"
   ],
+  "capitalAliases": [
+   "Monaco"
+  ],
+  "capitalAt": [
+   43.739646,
+   7.406913
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "mc.svg"
@@ -1830,6 +2637,14 @@
   "capitals": [
    "Ulan Bator"
   ],
+  "capitalAliases": [
+   "Ulan Bator",
+   "Ulaanbaatar"
+  ],
+  "capitalAt": [
+   47.918619,
+   106.91467
+  ],
   "landlocked": true,
   "status": "member",
   "flag": "mn.svg"
@@ -1844,6 +2659,13 @@
   "subregion": "Southeast Europe",
   "capitals": [
    "Podgorica"
+  ],
+  "capitalAliases": [
+   "Podgorica"
+  ],
+  "capitalAt": [
+   42.465973,
+   19.266307
   ],
   "landlocked": false,
   "status": "member",
@@ -1861,6 +2683,13 @@
   "capitals": [
    "Rabat"
   ],
+  "capitalAliases": [
+   "Rabat"
+  ],
+  "capitalAt": [
+   34.025307,
+   -6.836408
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "ma.svg"
@@ -1876,6 +2705,13 @@
   "subregion": "Eastern Africa",
   "capitals": [
    "Maputo"
+  ],
+  "capitalAliases": [
+   "Maputo"
+  ],
+  "capitalAt": [
+   -25.953332,
+   32.587217
   ],
   "landlocked": false,
   "status": "member",
@@ -1894,6 +2730,15 @@
   "capitals": [
    "Naypyidaw"
   ],
+  "capitalAliases": [
+   "Naypyidaw",
+   "Nay Pyi Taw",
+   "Naypyitaw"
+  ],
+  "capitalAt": [
+   19.768503,
+   96.116673
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "mm.svg"
@@ -1909,6 +2754,13 @@
   "subregion": "Southern Africa",
   "capitals": [
    "Windhoek"
+  ],
+  "capitalAliases": [
+   "Windhoek"
+  ],
+  "capitalAt": [
+   -22.570006,
+   17.083546
   ],
   "landlocked": false,
   "status": "member",
@@ -1926,6 +2778,13 @@
   "capitals": [
    "Yaren"
   ],
+  "capitalAliases": [
+   "Yaren"
+  ],
+  "capitalAt": [
+   -0.547,
+   166.921
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "nr.svg"
@@ -1941,6 +2800,13 @@
   "subregion": "Southern Asia",
   "capitals": [
    "Kathmandu"
+  ],
+  "capitalAliases": [
+   "Kathmandu"
+  ],
+  "capitalAt": [
+   27.718638,
+   85.314696
   ],
   "landlocked": true,
   "status": "member",
@@ -1959,6 +2825,13 @@
   "capitals": [
    "Amsterdam"
   ],
+  "capitalAliases": [
+   "Amsterdam"
+  ],
+  "capitalAt": [
+   52.351915,
+   4.914694
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "nl.svg"
@@ -1974,6 +2847,13 @@
   "subregion": "Australia and New Zealand",
   "capitals": [
    "Wellington"
+  ],
+  "capitalAliases": [
+   "Wellington"
+  ],
+  "capitalAt": [
+   -41.299988,
+   174.783266
   ],
   "landlocked": false,
   "status": "member",
@@ -1991,6 +2871,13 @@
   "capitals": [
    "Managua"
   ],
+  "capitalAliases": [
+   "Managua"
+  ],
+  "capitalAt": [
+   12.154962,
+   -86.270438
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "ni.svg"
@@ -2007,6 +2894,13 @@
   "capitals": [
    "Niamey"
   ],
+  "capitalAliases": [
+   "Niamey"
+  ],
+  "capitalAt": [
+   13.491643,
+   7.096404
+  ],
   "landlocked": true,
   "status": "member",
   "flag": "ne.svg"
@@ -2022,6 +2916,13 @@
   "subregion": "Western Africa",
   "capitals": [
    "Abuja"
+  ],
+  "capitalAliases": [
+   "Abuja"
+  ],
+  "capitalAt": [
+   9.085279,
+   7.531382
   ],
   "landlocked": false,
   "status": "member",
@@ -2040,6 +2941,13 @@
   "capitals": [
    "Pyongyang"
   ],
+  "capitalAliases": [
+   "Pyongyang"
+  ],
+  "capitalAt": [
+   39.021385,
+   125.752745
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "kp.svg"
@@ -2057,6 +2965,13 @@
   "capitals": [
    "Skopje"
   ],
+  "capitalAliases": [
+   "Skopje"
+  ],
+  "capitalAt": [
+   42.000006,
+   21.433462
+  ],
   "landlocked": true,
   "status": "member",
   "flag": "mk.svg"
@@ -2072,6 +2987,13 @@
   "subregion": "Northern Europe",
   "capitals": [
    "Oslo"
+  ],
+  "capitalAliases": [
+   "Oslo"
+  ],
+  "capitalAt": [
+   59.918636,
+   10.748033
   ],
   "landlocked": false,
   "status": "member",
@@ -2089,6 +3011,13 @@
   "capitals": [
    "Muscat"
   ],
+  "capitalAliases": [
+   "Muscat"
+  ],
+  "capitalAt": [
+   23.613325,
+   58.593312
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "om.svg"
@@ -2104,6 +3033,13 @@
   "subregion": "Southern Asia",
   "capitals": [
    "Islamabad"
+  ],
+  "capitalAliases": [
+   "Islamabad"
+  ],
+  "capitalAt": [
+   33.701942,
+   73.164689
   ],
   "landlocked": false,
   "status": "member",
@@ -2121,6 +3057,14 @@
   "capitals": [
    "Ngerulmud"
   ],
+  "capitalAliases": [
+   "Ngerulmud",
+   "Melekeok"
+  ],
+  "capitalAt": [
+   7.487396,
+   134.626549
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "pw.svg"
@@ -2137,6 +3081,13 @@
   "capitals": [
    "Ramallah"
   ],
+  "capitalAliases": [
+   "Ramallah"
+  ],
+  "capitalAt": [
+   31.902945,
+   35.206209
+  ],
   "landlocked": false,
   "status": "observer",
   "flag": "ps.svg"
@@ -2152,6 +3103,14 @@
   "subregion": "Central America",
   "capitals": [
    "Panama City"
+  ],
+  "capitalAliases": [
+   "Panama City",
+   "Panama"
+  ],
+  "capitalAt": [
+   8.969963,
+   -79.534983
   ],
   "landlocked": false,
   "status": "member",
@@ -2170,6 +3129,13 @@
   "capitals": [
    "Port Moresby"
   ],
+  "capitalAliases": [
+   "Port Moresby"
+  ],
+  "capitalAt": [
+   -9.464708,
+   147.192504
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "pg.svg"
@@ -2185,6 +3151,13 @@
   "subregion": "South America",
   "capitals": [
    "Asunción"
+  ],
+  "capitalAliases": [
+   "Asunción"
+  ],
+  "capitalAt": [
+   -25.294457,
+   -57.643451
   ],
   "landlocked": true,
   "status": "member",
@@ -2202,6 +3175,13 @@
   "capitals": [
    "Lima"
   ],
+  "capitalAliases": [
+   "Lima"
+  ],
+  "capitalAt": [
+   -12.046067,
+   -77.052008
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "pe.svg"
@@ -2217,6 +3197,13 @@
   "subregion": "South-Eastern Asia",
   "capitals": [
    "Manila"
+  ],
+  "capitalAliases": [
+   "Manila"
+  ],
+  "capitalAt": [
+   14.606105,
+   120.980271
   ],
   "landlocked": false,
   "status": "member",
@@ -2234,6 +3221,13 @@
   "capitals": [
    "Warsaw"
   ],
+  "capitalAliases": [
+   "Warsaw"
+  ],
+  "capitalAt": [
+   52.251947,
+   20.998054
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "pl.svg"
@@ -2249,6 +3243,13 @@
   "subregion": "Southern Europe",
   "capitals": [
    "Lisbon"
+  ],
+  "capitalAliases": [
+   "Lisbon"
+  ],
+  "capitalAt": [
+   38.724669,
+   -9.146812
   ],
   "landlocked": false,
   "status": "member",
@@ -2266,6 +3267,13 @@
   "capitals": [
    "Doha"
   ],
+  "capitalAliases": [
+   "Doha"
+  ],
+  "capitalAt": [
+   25.286556,
+   51.532968
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "qa.svg"
@@ -2280,6 +3288,13 @@
   "subregion": "Southeast Europe",
   "capitals": [
    "Bucharest"
+  ],
+  "capitalAliases": [
+   "Bucharest"
+  ],
+  "capitalAt": [
+   44.435318,
+   26.098001
   ],
   "landlocked": false,
   "status": "member",
@@ -2297,6 +3312,13 @@
   "capitals": [
    "Moscow"
   ],
+  "capitalAliases": [
+   "Moscow"
+  ],
+  "capitalAt": [
+   55.75411,
+   37.613577
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "ru.svg"
@@ -2312,6 +3334,13 @@
   "subregion": "Eastern Africa",
   "capitals": [
    "Kigali"
+  ],
+  "capitalAliases": [
+   "Kigali"
+  ],
+  "capitalAt": [
+   -1.951644,
+   30.058586
   ],
   "landlocked": true,
   "status": "member",
@@ -2330,6 +3359,13 @@
   "capitals": [
    "Basseterre"
   ],
+  "capitalAliases": [
+   "Basseterre"
+  ],
+  "capitalAt": [
+   17.302031,
+   -62.717009
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "kn.svg"
@@ -2344,6 +3380,13 @@
   "subregion": "Caribbean",
   "capitals": [
    "Castries"
+  ],
+  "capitalAliases": [
+   "Castries"
+  ],
+  "capitalAt": [
+   14.001974,
+   -61.000008
   ],
   "landlocked": false,
   "status": "member",
@@ -2361,6 +3404,13 @@
   "capitals": [
    "Kingstown"
   ],
+  "capitalAliases": [
+   "Kingstown"
+  ],
+  "capitalAt": [
+   13.148279,
+   -61.212062
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "vc.svg"
@@ -2377,6 +3427,13 @@
   "capitals": [
    "Apia"
   ],
+  "capitalAliases": [
+   "Apia"
+  ],
+  "capitalAt": [
+   -13.841545,
+   -171.738642
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "ws.svg"
@@ -2392,6 +3449,14 @@
   "subregion": "Southern Europe",
   "capitals": [
    "City of San Marino"
+  ],
+  "capitalAliases": [
+   "City of San Marino",
+   "San Marino"
+  ],
+  "capitalAt": [
+   43.936096,
+   12.44177
   ],
   "landlocked": true,
   "status": "member",
@@ -2411,6 +3476,13 @@
   "capitals": [
    "São Tomé"
   ],
+  "capitalAliases": [
+   "São Tomé"
+  ],
+  "capitalAt": [
+   0.333402,
+   6.733325
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "st.svg"
@@ -2426,6 +3498,13 @@
   "subregion": "Western Asia",
   "capitals": [
    "Riyadh"
+  ],
+  "capitalAliases": [
+   "Riyadh"
+  ],
+  "capitalAt": [
+   24.642779,
+   46.770796
   ],
   "landlocked": false,
   "status": "member",
@@ -2443,6 +3522,13 @@
   "capitals": [
    "Dakar"
   ],
+  "capitalAliases": [
+   "Dakar"
+  ],
+  "capitalAt": [
+   14.717778,
+   -17.475076
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "sn.svg"
@@ -2458,6 +3544,13 @@
   "subregion": "Southeast Europe",
   "capitals": [
    "Belgrade"
+  ],
+  "capitalAliases": [
+   "Belgrade"
+  ],
+  "capitalAt": [
+   44.820591,
+   20.466045
   ],
   "landlocked": true,
   "status": "member",
@@ -2475,6 +3568,13 @@
   "capitals": [
    "Victoria"
   ],
+  "capitalAliases": [
+   "Victoria"
+  ],
+  "capitalAt": [
+   -4.616632,
+   55.44999
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "sc.svg"
@@ -2490,6 +3590,13 @@
   "subregion": "Western Africa",
   "capitals": [
    "Freetown"
+  ],
+  "capitalAliases": [
+   "Freetown"
+  ],
+  "capitalAt": [
+   8.471957,
+   -13.236162
   ],
   "landlocked": false,
   "status": "member",
@@ -2507,6 +3614,13 @@
   "capitals": [
    "Singapore"
   ],
+  "capitalAliases": [
+   "Singapore"
+  ],
+  "capitalAt": [
+   1.294979,
+   103.853875
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "sg.svg"
@@ -2522,6 +3636,13 @@
   "subregion": "Central Europe",
   "capitals": [
    "Bratislava"
+  ],
+  "capitalAliases": [
+   "Bratislava"
+  ],
+  "capitalAt": [
+   48.150018,
+   17.116981
   ],
   "landlocked": true,
   "status": "member",
@@ -2539,6 +3660,13 @@
   "capitals": [
    "Ljubljana"
   ],
+  "capitalAliases": [
+   "Ljubljana"
+  ],
+  "capitalAt": [
+   46.055288,
+   14.514969
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "si.svg"
@@ -2553,6 +3681,13 @@
   "subregion": "Melanesia",
   "capitals": [
    "Honiara"
+  ],
+  "capitalAliases": [
+   "Honiara"
+  ],
+  "capitalAt": [
+   -9.437994,
+   159.949766
   ],
   "landlocked": false,
   "status": "member",
@@ -2569,6 +3704,13 @@
   "subregion": "Eastern Africa",
   "capitals": [
    "Mogadishu"
+  ],
+  "capitalAliases": [
+   "Mogadishu"
+  ],
+  "capitalAt": [
+   2.068627,
+   45.364732
   ],
   "landlocked": false,
   "status": "member",
@@ -2588,6 +3730,15 @@
    "Bloemfontein",
    "Cape Town"
   ],
+  "capitalAliases": [
+   "Pretoria",
+   "Bloemfontein",
+   "Cape Town"
+  ],
+  "capitalAt": [
+   -25.704975,
+   28.227483
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "za.svg"
@@ -2605,6 +3756,13 @@
   "capitals": [
    "Seoul"
   ],
+  "capitalAliases": [
+   "Seoul"
+  ],
+  "capitalAt": [
+   37.568295,
+   126.997785
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "kr.svg"
@@ -2620,6 +3778,13 @@
   "subregion": "Middle Africa",
   "capitals": [
    "Juba"
+  ],
+  "capitalAliases": [
+   "Juba"
+  ],
+  "capitalAt": [
+   4.829975,
+   31.580026
   ],
   "landlocked": true,
   "status": "member",
@@ -2637,6 +3802,13 @@
   "capitals": [
    "Madrid"
   ],
+  "capitalAliases": [
+   "Madrid"
+  ],
+  "capitalAt": [
+   40.401972,
+   -3.685298
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "es.svg"
@@ -2652,6 +3824,15 @@
   "subregion": "Southern Asia",
   "capitals": [
    "Colombo"
+  ],
+  "capitalAliases": [
+   "Colombo",
+   "Sri Jayawardenepura Kotte",
+   "Kotte"
+  ],
+  "capitalAt": [
+   6.931966,
+   79.857751
   ],
   "landlocked": false,
   "status": "member",
@@ -2669,6 +3850,13 @@
   "capitals": [
    "Khartoum"
   ],
+  "capitalAliases": [
+   "Khartoum"
+  ],
+  "capitalAt": [
+   15.590024,
+   32.532233
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "sd.svg"
@@ -2684,6 +3872,13 @@
   "subregion": "South America",
   "capitals": [
    "Paramaribo"
+  ],
+  "capitalAliases": [
+   "Paramaribo"
+  ],
+  "capitalAt": [
+   5.83503,
+   -55.167031
   ],
   "landlocked": false,
   "status": "member",
@@ -2701,6 +3896,13 @@
   "capitals": [
    "Stockholm"
   ],
+  "capitalAliases": [
+   "Stockholm"
+  ],
+  "capitalAt": [
+   59.352706,
+   18.095389
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "se.svg"
@@ -2716,6 +3918,14 @@
   "subregion": "Western Europe",
   "capitals": [
    "Bern"
+  ],
+  "capitalAliases": [
+   "Bern",
+   "Berne"
+  ],
+  "capitalAt": [
+   46.916683,
+   7.466976
   ],
   "landlocked": true,
   "status": "member",
@@ -2733,6 +3943,13 @@
   "capitals": [
    "Damascus"
   ],
+  "capitalAliases": [
+   "Damascus"
+  ],
+  "capitalAt": [
+   33.50198,
+   36.29805
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "sy.svg"
@@ -2748,6 +3965,13 @@
   "subregion": "Eastern Asia",
   "capitals": [
    "Taipei"
+  ],
+  "capitalAliases": [
+   "Taipei"
+  ],
+  "capitalAt": [
+   25.035833,
+   121.568333
   ],
   "landlocked": false,
   "status": "partial",
@@ -2765,6 +3989,13 @@
   "capitals": [
    "Dushanbe"
   ],
+  "capitalAliases": [
+   "Dushanbe"
+  ],
+  "capitalAt": [
+   38.560035,
+   68.773879
+  ],
   "landlocked": true,
   "status": "member",
   "flag": "tj.svg"
@@ -2781,6 +4012,13 @@
   "capitals": [
    "Dodoma"
   ],
+  "capitalAliases": [
+   "Dodoma"
+  ],
+  "capitalAt": [
+   -6.183306,
+   35.750004
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "tz.svg"
@@ -2796,6 +4034,13 @@
   "subregion": "South-Eastern Asia",
   "capitals": [
    "Bangkok"
+  ],
+  "capitalAliases": [
+   "Bangkok"
+  ],
+  "capitalAt": [
+   13.751945,
+   100.514699
   ],
   "landlocked": false,
   "status": "member",
@@ -2814,6 +4059,13 @@
   "capitals": [
    "Dili"
   ],
+  "capitalAliases": [
+   "Dili"
+  ],
+  "capitalAt": [
+   -8.559388,
+   125.579456
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "tl.svg"
@@ -2830,6 +4082,13 @@
   "capitals": [
    "Lomé"
   ],
+  "capitalAliases": [
+   "Lomé"
+  ],
+  "capitalAt": [
+   6.133883,
+   1.220811
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "tg.svg"
@@ -2845,6 +4104,13 @@
   "subregion": "Polynesia",
   "capitals": [
    "Nuku'alofa"
+  ],
+  "capitalAliases": [
+   "Nuku'alofa"
+  ],
+  "capitalAt": [
+   -21.138512,
+   -175.220565
   ],
   "landlocked": false,
   "status": "member",
@@ -2863,6 +4129,13 @@
   "capitals": [
    "Port of Spain"
   ],
+  "capitalAliases": [
+   "Port of Spain"
+  ],
+  "capitalAt": [
+   10.651997,
+   -61.517031
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "tt.svg"
@@ -2878,6 +4151,13 @@
   "subregion": "Northern Africa",
   "capitals": [
    "Tunis"
+  ],
+  "capitalAliases": [
+   "Tunis"
+  ],
+  "capitalAt": [
+   36.802778,
+   10.179678
   ],
   "landlocked": false,
   "status": "member",
@@ -2897,6 +4177,13 @@
   "capitals": [
    "Ankara"
   ],
+  "capitalAliases": [
+   "Ankara"
+  ],
+  "capitalAt": [
+   39.929184,
+   32.862446
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "tr.svg"
@@ -2912,6 +4199,13 @@
   "capitals": [
    "Ashgabat"
   ],
+  "capitalAliases": [
+   "Ashgabat"
+  ],
+  "capitalAt": [
+   37.949995,
+   58.383299
+  ],
   "landlocked": true,
   "status": "member",
   "flag": "tm.svg"
@@ -2926,6 +4220,13 @@
   "subregion": "Polynesia",
   "capitals": [
    "Funafuti"
+  ],
+  "capitalAliases": [
+   "Funafuti"
+  ],
+  "capitalAt": [
+   -8.516652,
+   179.216647
   ],
   "landlocked": false,
   "status": "member",
@@ -2943,6 +4244,13 @@
   "capitals": [
    "Kampala"
   ],
+  "capitalAliases": [
+   "Kampala"
+  ],
+  "capitalAt": [
+   0.318605,
+   32.581378
+  ],
   "landlocked": true,
   "status": "member",
   "flag": "ug.svg"
@@ -2957,6 +4265,14 @@
   "subregion": "Eastern Europe",
   "capitals": [
    "Kyiv"
+  ],
+  "capitalAliases": [
+   "Kyiv",
+   "Kiev"
+  ],
+  "capitalAt": [
+   50.435313,
+   30.514682
   ],
   "landlocked": false,
   "status": "member",
@@ -2974,6 +4290,13 @@
   "subregion": "Western Asia",
   "capitals": [
    "Abu Dhabi"
+  ],
+  "capitalAliases": [
+   "Abu Dhabi"
+  ],
+  "capitalAt": [
+   24.466684,
+   54.366593
   ],
   "landlocked": false,
   "status": "member",
@@ -2994,6 +4317,13 @@
   "capitals": [
    "London"
   ],
+  "capitalAliases": [
+   "London"
+  ],
+  "capitalAt": [
+   51.501941,
+   -0.118668
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "gb.svg"
@@ -3013,6 +4343,15 @@
   "capitals": [
    "Washington D.C."
   ],
+  "capitalAliases": [
+   "Washington D.C.",
+   "Washington",
+   "Washington DC"
+  ],
+  "capitalAt": [
+   38.901495,
+   -77.011364
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "us.svg"
@@ -3028,6 +4367,13 @@
   "subregion": "South America",
   "capitals": [
    "Montevideo"
+  ],
+  "capitalAliases": [
+   "Montevideo"
+  ],
+  "capitalAt": [
+   -34.856096,
+   -56.172998
   ],
   "landlocked": false,
   "status": "member",
@@ -3045,6 +4391,13 @@
   "capitals": [
    "Tashkent"
   ],
+  "capitalAliases": [
+   "Tashkent"
+  ],
+  "capitalAt": [
+   41.313648,
+   69.292987
+  ],
   "landlocked": true,
   "status": "member",
   "flag": "uz.svg"
@@ -3060,6 +4413,13 @@
   "subregion": "Melanesia",
   "capitals": [
    "Port Vila"
+  ],
+  "capitalAliases": [
+   "Port Vila"
+  ],
+  "capitalAt": [
+   -17.73335,
+   168.316641
   ],
   "landlocked": false,
   "status": "member",
@@ -3079,6 +4439,14 @@
   "capitals": [
    "Vatican City"
   ],
+  "capitalAliases": [
+   "Vatican City",
+   "Vatican"
+  ],
+  "capitalAt": [
+   41.903282,
+   12.453387
+  ],
   "landlocked": true,
   "status": "observer",
   "flag": "va.svg"
@@ -3094,6 +4462,13 @@
   "subregion": "South America",
   "capitals": [
    "Caracas"
+  ],
+  "capitalAliases": [
+   "Caracas"
+  ],
+  "capitalAt": [
+   10.502944,
+   -66.918983
   ],
   "landlocked": false,
   "status": "member",
@@ -3112,6 +4487,13 @@
   "capitals": [
    "Hanoi"
   ],
+  "capitalAliases": [
+   "Hanoi"
+  ],
+  "capitalAt": [
+   21.035273,
+   105.848068
+  ],
   "landlocked": false,
   "status": "member",
   "flag": "vn.svg"
@@ -3127,6 +4509,13 @@
   "subregion": "Western Asia",
   "capitals": [
    "Sana'a"
+  ],
+  "capitalAliases": [
+   "Sana'a"
+  ],
+  "capitalAt": [
+   15.356679,
+   44.204648
   ],
   "landlocked": false,
   "status": "member",
@@ -3144,6 +4533,13 @@
   "capitals": [
    "Lusaka"
   ],
+  "capitalAliases": [
+   "Lusaka"
+  ],
+  "capitalAt": [
+   -15.414698,
+   28.281382
+  ],
   "landlocked": true,
   "status": "member",
   "flag": "zm.svg"
@@ -3159,6 +4555,13 @@
   "subregion": "Eastern Africa",
   "capitals": [
    "Harare"
+  ],
+  "capitalAliases": [
+   "Harare"
+  ],
+  "capitalAt": [
+   -17.815844,
+   31.042764
   ],
   "landlocked": true,
   "status": "member",

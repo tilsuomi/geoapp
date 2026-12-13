@@ -23,6 +23,16 @@ void main() {
     expect(map.hitTest(map.byId['LSO']!.label, 50)?.id, 'LSO');
   });
 
+  test('every quiz country has its capital inside or next to its outline', () {
+    final quiz = map.shapes.where((s) => s.inQuiz).toList();
+    expect(quiz.where((s) => s.capital == null), isEmpty);
+    // Paris lies in mainland France; a tap on it finds France's dot.
+    final paris = map.byId['FRA']!.capital!;
+    expect(map.byId['FRA']!.path.contains(paris), isTrue);
+    expect(map.hitTestCapital(paris, 4)?.id, 'FRA');
+    expect(map.hitTestCapital(map.byId['FRA']!.label, 40), isNull);
+  });
+
   test('framing a region ignores far-off territories', () {
     final europe = map.frame(['FRA', 'DEU', 'ESP']);
     expect(europe.width, lessThan(map.size.width / 4)); // French Guiana excluded

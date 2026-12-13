@@ -1,0 +1,22 @@
+{
+  "_comment": "Per ISO alpha-3. aliases: extra accepted answers (well-known alternate names or official co-capitals only). ne: the capital's name in Natural Earth populated places when it differs. at: [lat, lon] when Natural Earth has no point. Capitals ending in ' City' also accept the name without it automatically.",
+  "AND": { "ne": "Andorra" },
+  "BOL": { "aliases": ["La Paz"] },
+  "CHE": { "aliases": ["Berne"] },
+  "DNK": { "ne": "København" },
+  "GNQ": { "aliases": ["Malabo"], "ne": "Malabo" },
+  "GRD": { "ne": "Saint George's" },
+  "KAZ": { "aliases": ["Nur-Sultan"] },
+  "KIR": { "aliases": ["Tarawa"], "ne": "Tarawa" },
+  "LKA": { "aliases": ["Sri Jayawardenepura Kotte", "Kotte"] },
+  "MMR": { "aliases": ["Nay Pyi Taw", "Naypyitaw"] },
+  "MNG": { "aliases": ["Ulaanbaatar"], "ne": "Ulaanbaatar" },
+  "MYS": { "aliases": ["Putrajaya"] },
+  "NRU": { "at": [-0.547, 166.921] },
+  "PLW": { "aliases": ["Melekeok"], "ne": "Melekeok" },
+  "SMR": { "aliases": ["San Marino"], "ne": "San Marino" },
+  "SWZ": { "aliases": ["Mbabane"] },
+  "UKR": { "aliases": ["Kiev"] },
+  "UNK": { "at": [42.667, 21.166] },
+  "USA": { "aliases": ["Washington", "Washington DC"] }
+}

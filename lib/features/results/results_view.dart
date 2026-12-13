@@ -15,12 +15,19 @@ class ResultsView extends StatelessWidget {
     required this.total,
     required this.elapsed,
     required this.missed,
+    this.showCapitals = false,
     required this.onRetry,
     required this.onDone,
   });
 
-  ResultsView.of(QuizSession session, {Key? key, required VoidCallback onRetry, required VoidCallback onDone})
-      : this(
+  ResultsView.of(
+    QuizSession session, {
+    Key? key,
+    bool showCapitals = false,
+    required VoidCallback onRetry,
+    required VoidCallback onDone,
+  }) : this(
+          showCapitals: showCapitals,
           key: key,
           score: session.correctCount,
           total: session.questions.length,
@@ -34,6 +41,9 @@ class ResultsView extends StatelessWidget {
   final int total;
   final Duration elapsed;
   final List<Country> missed;
+
+  /// List each missed country with its capital.
+  final bool showCapitals;
   final VoidCallback onRetry;
   final VoidCallback onDone;
 
@@ -74,6 +84,8 @@ class ResultsView extends StatelessWidget {
                               SizedBox(width: 44, child: Center(child: FlagImage(c, height: 28, width: 44, radius: 3))),
                               const SizedBox(width: Space.m),
                               Expanded(child: Text(c.name, style: TextStyles.body.copyWith(color: p.label))),
+                              if (showCapitals)
+                                Flexible(child: Text(c.capital, textAlign: TextAlign.end, style: TextStyles.body.copyWith(color: p.secondaryLabel))),
                             ],
                           ),
                         ),

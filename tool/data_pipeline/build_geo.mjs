@@ -10,6 +10,7 @@
 // Binary layout, little endian:
 //   u32 shapeCount, f32 worldWidth, f32 worldHeight
 //   per shape: u8 idLength, id (ASCII), f32 labelX, f32 labelY,
+//              f32 capitalX, f32 capitalY (NaN for non-quiz land),
 //              f32 mainLeft, mainTop, mainRight, mainBottom (bounds of its largest polygon),
 //              u32 ringCount, per ring: u32 pointCount, pointCount x (f32 x, f32 y)
 import { execFileSync } from 'node:child_process';
@@ -105,7 +106,8 @@ function clipRing(ring, keep, edge) {
 const numericToAlpha3 = Object.fromEntries(
   JSON.parse(readFileSync(countriesPath, 'utf8')).filter((c) => c.ccn3).map((c) => [c.ccn3, c.cca3]),
 );
-const quizIds = new Set(JSON.parse(readFileSync(join(root, 'assets', 'data', 'countries.json'), 'utf8')).map((c) => c.id));
+const quizCountries = JSON.parse(readFileSync(join(root, 'assets', 'data', 'countries.json'), 'utf8'));
+const quizIds = new Set(quizCountries.map((c) => c.id));
 // Shapes without an ISO number that belong to a quiz country (UN view of borders).
 const byName = {
   Kosovo: 'UNK',
@@ -114,6 +116,16 @@ const byName = {
   'Cyprus U.N. Buffer Zone': 'CYP',
   Baikonur: 'KAZ',
 };
+// Capitals go through the same projection as the outlines.
+writeFileSync(join(tmp, 'capitals.json'), JSON.stringify({
+  type: 'FeatureCollection',
+  features: quizCountries.map((c) => ({
+    type: 'Feature', properties: { id: c.id },
+    geometry: { type: 'Point', coordinates: [c.capitalAt[1], c.capitalAt[0]] },
+  })),
+}));
+const capitalPoints = mapshaper(join(tmp, 'capitals.json'), join(tmp, 'capitals-projected.json'));
+
 // 3. Scale projected metres to world units: 2000 wide, origin top-left, y down.
 let maxX = 0, maxY = 0;
 for (const f of features) {
@@ -124,6 +136,7 @@ for (const f of features) {
 const scale = 1000 / maxX;
 const halfHeight = maxY * scale;
 const toWorld = ([x, y]) => [x * scale + 1000, halfHeight - y * scale];
+const capitalOf = Object.fromEntries(capitalPoints.map((f) => [f.properties.id, toWorld(f.geometry.coordinates)]));
 
 // 4. Group polygons by id, project, and compute label point and main bounds.
 const shapes = new Map(); // id -> polygons (array of rings)
@@ -171,10 +184,11 @@ for (const [id, polys] of shapes) {
   const xs = main[0].map((p) => p[0]), ys = main[0].map((p) => p[1]);
   const rings = polys.flat();
   const idBytes = Buffer.from(id, 'utf8');
-  const meta = Buffer.alloc(1 + idBytes.length + 6 * 4 + 4);
+  const meta = Buffer.alloc(1 + idBytes.length + 8 * 4 + 4);
   let o = meta.writeUInt8(idBytes.length, 0);
   o += idBytes.copy(meta, o);
-  for (const v of [lx, ly, Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]) o = meta.writeFloatLE(v, o);
+  const [cx, cy] = capitalOf[id] ?? [NaN, NaN];
+  for (const v of [lx, ly, cx, cy, Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]) o = meta.writeFloatLE(v, o);
   meta.writeUInt32LE(rings.length, o);
   chunks.push(meta);
   for (const ring of rings) {

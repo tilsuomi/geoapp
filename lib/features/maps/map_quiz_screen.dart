@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/app.dart';
 import '../../app/theme/motion.dart';
 import '../../app/theme/tokens.dart';
+import '../../core/data/country.dart';
 import '../../core/data/world_map.dart';
 import '../../quiz/grader.dart';
 import '../../quiz/mode_spec.dart';
@@ -18,12 +19,13 @@ import '../flags/flag_quiz_screen.dart' show formatDuration;
 import '../results/results_view.dart';
 import 'map_view.dart';
 
-/// Names a country; the player taps it on the map. Every country in the
-/// region is asked once, in random order.
+/// Names a country (or a capital); the player taps it (or its dot) on the
+/// map. Every country in the region is asked once, in random order.
 class MapQuizScreen extends StatefulWidget {
-  const MapQuizScreen({super.key, required this.continent});
+  const MapQuizScreen({super.key, required this.continent, this.capitals = false});
 
   final String? continent;
+  final bool capitals;
 
   @override
   State<MapQuizScreen> createState() => _MapQuizScreenState();
@@ -45,7 +47,7 @@ class _MapQuizScreenState extends State<MapQuizScreen> with SingleTickerProvider
     _scope = context.getInheritedWidgetOfExactType<AppScope>()!;
     _start();
     WidgetsBinding.instance.addPostFrameCallback(
-      (_) => _scope.lastPlayed.value = (mode: QuizMode.mapFind, continent: widget.continent),
+      (_) => _scope.lastPlayed.value = (mode: widget.capitals ? QuizMode.capitalFind : QuizMode.mapFind, continent: widget.continent),
     );
   }
 
@@ -105,6 +107,8 @@ class _MapQuizScreenState extends State<MapQuizScreen> with SingleTickerProvider
     });
   }
 
+  String _nameOf(Country c) => widget.capitals ? c.capital : c.name;
+
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
@@ -122,6 +126,7 @@ class _MapQuizScreenState extends State<MapQuizScreen> with SingleTickerProvider
                 padding: const EdgeInsets.symmetric(horizontal: Space.l),
                 child: ResultsView.of(
                   _session,
+                  showCapitals: widget.capitals,
                   onRetry: () => setState(_start),
                   onDone: () => context.pop(),
                 ),
@@ -151,6 +156,7 @@ class _MapQuizScreenState extends State<MapQuizScreen> with SingleTickerProvider
                     fade: _fade,
                     onTap: _onTap,
                     active: _regionIds,
+                    capitals: widget.capitals,
                     insets: EdgeInsets.only(top: top + 88),
                   ),
                 ),
@@ -164,7 +170,8 @@ class _MapQuizScreenState extends State<MapQuizScreen> with SingleTickerProvider
                     constraints: const BoxConstraints(maxWidth: 560),
                     child: _PromptBar(
                       session: _session,
-                      wrongName: wrong == null ? null : _scope.countries.firstWhere((c) => c.id == wrong).name,
+                      capitals: widget.capitals,
+                      wrongName: wrong == null ? null : _nameOf(_scope.countries.firstWhere((c) => c.id == wrong)),
                       onClose: () => context.pop(),
                     ),
                   ),
@@ -191,9 +198,10 @@ class _MapQuizScreenState extends State<MapQuizScreen> with SingleTickerProvider
 /// Solid surface with a shadow, no blur: a backdrop blur over the map would
 /// cost a full-screen layer on every pan frame.
 class _PromptBar extends StatefulWidget {
-  const _PromptBar({required this.session, required this.wrongName, required this.onClose});
+  const _PromptBar({required this.session, required this.capitals, required this.wrongName, required this.onClose});
 
   final QuizSession<String?> session;
+  final bool capitals;
   final String? wrongName;
   final VoidCallback onClose;
 
@@ -221,7 +229,7 @@ class _PromptBarState extends State<_PromptBar> {
     final p = Palette.of(context);
     final s = widget.session;
     final result = s.currentResult;
-    final label = result == null ? 'Find' : (result.correct ? 'Correct' : 'You tapped ${widget.wrongName}');
+    final label = result == null ? (widget.capitals ? 'Find the capital' : 'Find') : (result.correct ? 'Correct' : 'You tapped ${widget.wrongName}');
     final labelColor = result == null ? p.secondaryLabel : (result.correct ? p.correct : p.wrong);
     return Container(
       padding: const EdgeInsets.fromLTRB(Space.s, Space.s, Space.l, Space.s),
@@ -249,7 +257,7 @@ class _PromptBarState extends State<_PromptBar> {
                   duration: Timing.fade,
                   layoutBuilder: (current, previous) => Stack(alignment: Alignment.centerLeft, children: [...previous, ?current]),
                   child: Text(
-                    s.current.target.name,
+                    widget.capitals ? s.current.target.capital : s.current.target.name,
                     key: ValueKey(s.index),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

@@ -10,6 +10,8 @@ class Country {
     required this.continent,
     required this.subregion,
     required this.capitals,
+    required this.capitalAliases,
+    required this.capitalAt,
     required this.landlocked,
     required this.status,
     required this.flag,
@@ -22,6 +24,8 @@ class Country {
         continent: j['continent'] as String,
         subregion: j['subregion'] as String,
         capitals: (j['capitals'] as List).cast<String>(),
+        capitalAliases: (j['capitalAliases'] as List).cast<String>(),
+        capitalAt: (j['capitalAt'] as List).cast<num>().map((n) => n.toDouble()).toList(growable: false),
         landlocked: j['landlocked'] as bool,
         status: j['status'] as String,
         flag: j['flag'] as String,
@@ -34,11 +38,19 @@ class Country {
   final String continent;
   final String subregion;
   final List<String> capitals;
+
+  /// Every accepted spelling of any official capital.
+  final List<String> capitalAliases;
+
+  /// Capital [latitude, longitude].
+  final List<double> capitalAt;
   final bool landlocked;
 
   /// "member", "observer" or "partial".
   final String status;
   final String flag;
+
+  String get capital => capitals.first;
 
   String get flagAsset => 'assets/flags/$flag';
 

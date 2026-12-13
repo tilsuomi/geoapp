@@ -55,6 +55,15 @@ class HomeScreen extends StatelessWidget {
             onTap: () => context.go('/flags'),
           ),
         ),
+        const SliverToBoxAdapter(child: SizedBox(height: Space.s)),
+        SliverToBoxAdapter(
+          child: ListRow(
+            title: 'Capitals',
+            subtitle: 'Type, pick or find every capital',
+            leading: SizedBox(width: 36, child: Icon(Icons.location_city_rounded, size: 24, color: Palette.of(context).accent)),
+            onTap: () => context.go('/capitals'),
+          ),
+        ),
       ],
     );
   }

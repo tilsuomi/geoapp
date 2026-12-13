@@ -21,6 +21,27 @@ enum QuizMode {
     tab: QuizTab.flags,
     title: 'Type the name',
     subtitle: 'Common abbreviations like DRC or UAE count',
+  ),
+  capitalTyped(
+    tab: QuizTab.capitals,
+    title: 'Type the capital',
+    subtitle: 'See a country, name its capital',
+  ),
+  capitalChoice(
+    tab: QuizTab.capitals,
+    title: 'Multiple choice',
+    subtitle: 'See a capital, pick its country',
+    choices: 4,
+  ),
+  capitalFind(
+    tab: QuizTab.capitals,
+    title: 'Find on map',
+    subtitle: 'Tap each capital as it is named',
+  ),
+  capitalTypeAll(
+    tab: QuizTab.capitals,
+    title: 'Name them all',
+    subtitle: 'Type every capital from memory',
   );
 
   const QuizMode({required this.tab, required this.title, required this.subtitle, this.choices = 0});
@@ -32,12 +53,15 @@ enum QuizMode {
   /// Options per question; 0 means typed answer or map tap.
   final int choices;
 
+  bool get capitals => tab == QuizTab.capitals;
+
   static List<QuizMode> of(QuizTab tab) => values.where((m) => m.tab == tab).toList();
 }
 
 enum QuizTab {
   maps('Maps'),
-  flags('Flags');
+  flags('Flags'),
+  capitals('Capitals');
 
   const QuizTab(this.label);
 

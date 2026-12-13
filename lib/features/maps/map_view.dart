@@ -19,6 +19,7 @@ class MapView extends StatefulWidget {
     this.onTap,
     this.active,
     this.interactive = true,
+    this.capitals = false,
     this.insets = EdgeInsets.zero,
   });
 
@@ -40,6 +41,9 @@ class MapView extends StatefulWidget {
   final Set<String>? active;
   final bool interactive;
 
+  /// Draw capital dots for [active] countries; taps hit dots, not outlines.
+  final bool capitals;
+
   /// Space covered by overlays (prompt bar), kept clear when framing.
   final EdgeInsets insets;
 
@@ -54,6 +58,10 @@ class MapViewState extends State<MapView> {
   Rect? _framed;
 
   double get _scale => _transform.value.getMaxScaleOnAxis();
+
+  MapShape? _hit(Offset point) => widget.capitals
+      ? widget.map.hitTestCapital(point, _scale, active: widget.active)
+      : widget.map.hitTest(point, _scale, active: widget.active);
 
   /// Frames [MapView.focus] in the viewport.
   void fit() {
@@ -97,7 +105,8 @@ class MapViewState extends State<MapView> {
             fresh: widget.fresh,
             fade: widget.fade,
             active: widget.active,
-            circles: widget.onTap != null,
+            circles: widget.onTap != null && !widget.capitals,
+            capitals: widget.capitals,
             transform: _transform,
             hovered: _hovered,
           ),
@@ -106,12 +115,12 @@ class MapViewState extends State<MapView> {
           canvas = MouseRegion(
             cursor: SystemMouseCursors.click,
             onHover: (e) {
-              final hit = widget.map.hitTest(e.localPosition, _scale, active: widget.active);
+              final hit = _hit(e.localPosition);
               _hovered.value = hit?.inQuiz ?? false ? hit!.id : null;
             },
             onExit: (_) => _hovered.value = null,
             child: GestureDetector(
-              onTapUp: (d) => widget.onTap!(widget.map.hitTest(d.localPosition, _scale, active: widget.active)),
+              onTapUp: (d) => widget.onTap!(_hit(d.localPosition)),
               child: canvas,
             ),
           );
@@ -140,6 +149,7 @@ class _MapPainter extends CustomPainter {
     required this.fade,
     required this.active,
     required this.circles,
+    required this.capitals,
     required this.transform,
     required this.hovered,
   }) : super(repaint: Listenable.merge([transform, hovered, ?fade]));
@@ -153,6 +163,7 @@ class _MapPainter extends CustomPainter {
 
   /// Tap circles for tiny countries; off for previews that take no taps.
   final bool circles;
+  final bool capitals;
   final TransformationController transform;
   final ValueNotifier<String?> hovered;
 
@@ -184,6 +195,23 @@ class _MapPainter extends CustomPainter {
       canvas.drawPath(s.path, border);
     }
 
+    if (capitals) {
+      // Dots keep a constant screen size; a filled country tints its dot too.
+      final r = MapGeometry.capitalRadiusPx / scale;
+      final ring = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5 / scale
+        ..color = palette.surface;
+      for (final s in map.shapes) {
+        final c = s.capital;
+        if (c == null || !live(s)) continue;
+        var dot = fills[s.id] ?? palette.label;
+        if (s.id == hover) dot = palette.accent;
+        canvas.drawCircle(c, r, fill..color = dot.withValues(alpha: 1));
+        canvas.drawCircle(c, r, ring);
+      }
+    }
+
     // Tap circles for countries too small to hit at this zoom.
     if (!circles) return;
     final ring = Paint()
@@ -200,5 +228,5 @@ class _MapPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_MapPainter old) =>
-      old.fills != fills || old.fresh != fresh || old.palette != palette || old.map != map || old.active != active;
+      old.fills != fills || old.fresh != fresh || old.palette != palette || old.map != map || old.active != active || old.capitals != capitals;
 }

@@ -8,7 +8,7 @@ import 'package:geo_quiz/quiz/quiz_session.dart';
 
 Country _c(String id, String sub, String cont) => Country(
       id: id, name: id, aliases: [id], continent: cont, subregion: sub,
-      capitals: const [], landlocked: false, status: 'member', flag: '',
+      capitals: const [], capitalAliases: const [], capitalAt: const [0, 0], landlocked: false, status: 'member', flag: '',
     );
 
 void main() {

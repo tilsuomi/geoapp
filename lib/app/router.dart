@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/capitals/capitals_screen.dart';
 import '../features/flags/flag_quiz_screen.dart';
 import '../features/flags/flags_screen.dart';
 import '../features/home/home_screen.dart';
@@ -19,6 +20,7 @@ GoRouter buildRouter() => GoRouter(
             StatefulShellBranch(routes: [GoRoute(path: '/', builder: (_, _) => const HomeScreen())]),
             StatefulShellBranch(routes: [GoRoute(path: '/maps', builder: (_, _) => const MapsScreen())]),
             StatefulShellBranch(routes: [GoRoute(path: '/flags', builder: (_, _) => const FlagsScreen())]),
+            StatefulShellBranch(routes: [GoRoute(path: '/capitals', builder: (_, _) => const CapitalsScreen())]),
           ],
         ),
         // Quizzes sit above the shell, so the tab bar or sidebar is hidden.
@@ -31,8 +33,11 @@ GoRouter buildRouter() => GoRouter(
               state,
               switch (mode) {
                 QuizMode.mapFind => MapQuizScreen(continent: continent),
+                QuizMode.capitalFind => MapQuizScreen(continent: continent, capitals: true),
                 QuizMode.mapTypeAll => NameAllScreen(continent: continent),
-                QuizMode.flagChoice || QuizMode.flagTyped => FlagQuizScreen(mode: mode, continent: continent),
+                QuizMode.capitalTypeAll => NameAllScreen(continent: continent, capitals: true),
+                QuizMode.flagChoice || QuizMode.flagTyped || QuizMode.capitalTyped || QuizMode.capitalChoice =>
+                  FlagQuizScreen(mode: mode, continent: continent),
               },
             );
           },

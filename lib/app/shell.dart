@@ -10,6 +10,7 @@ const _destinations = <_Destination>[
   (label: 'Home', icon: Icons.home_outlined, selectedIcon: Icons.home_rounded),
   (label: 'Maps', icon: Icons.map_outlined, selectedIcon: Icons.map_rounded),
   (label: 'Flags', icon: Icons.flag_outlined, selectedIcon: Icons.flag_rounded),
+  (label: 'Capitals', icon: Icons.location_city_outlined, selectedIcon: Icons.location_city_rounded),
 ];
 
 /// Bottom tab bar on narrow windows (phones), sidebar on wide ones (Mac, Windows, iPad).

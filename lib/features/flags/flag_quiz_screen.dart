@@ -17,7 +17,8 @@ import '../../ui/flag_image.dart';
 import '../../ui/pressable.dart';
 import '../results/results_view.dart';
 
-/// Shows a flag; the player picks or types the country.
+/// One question per card: a flag (pick or type the country), a country (type
+/// its capital) or a capital (pick its country).
 class FlagQuizScreen extends StatefulWidget {
   const FlagQuizScreen({super.key, required this.mode, this.continent});
 
@@ -40,7 +41,9 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
   void initState() {
     super.initState();
     final scope = context.getInheritedWidgetOfExactType<AppScope>()!;
-    _matcher = AnswerMatcher({for (final c in scope.countries) c.id: c.aliases});
+    _matcher = AnswerMatcher({
+      for (final c in scope.countries) c.id: widget.mode.capitals ? c.capitalAliases : c.aliases,
+    });
     _start();
     // After the frame: Home listens to this, and must not rebuild mid-build.
     WidgetsBinding.instance.addPostFrameCallback(
@@ -137,6 +140,7 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
                               ? ResultsView.of(
                                   _session,
                                   key: const ValueKey('results'),
+                                  showCapitals: widget.mode.capitals,
                                   onRetry: () => setState(_start),
                                   onDone: () => context.pop(),
                                 )
@@ -165,7 +169,7 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
           child: Center(
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: Space.xl),
-              child: FlagImage(q.target, height: compact ? 160 : 220, width: 420, radius: 6),
+              child: _prompt(p, q.target, compact),
             ),
           ),
         ),
@@ -190,7 +194,8 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
             controller: _input,
             focusNode: _inputFocus,
             result: result,
-            target: q.target,
+            answer: widget.mode.capitals ? q.target.capital : q.target.name,
+            hint: widget.mode.capitals ? 'Capital city' : 'Country name',
             onChanged: _onTyped,
             onEnter: _onEnter,
           ),
@@ -198,6 +203,30 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
       ],
     );
   }
+}
+
+extension on _FlagQuizScreenState {
+  Widget _prompt(Palette p, Country target, bool compact) => switch (widget.mode) {
+        QuizMode.capitalTyped => Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              FlagImage(target, height: compact ? 64 : 88, width: 160, radius: 4),
+              const SizedBox(height: Space.l),
+              Text(target.name, textAlign: TextAlign.center, style: TextStyles.largeTitle.copyWith(color: p.label)),
+              const SizedBox(height: Space.xs),
+              Text('What is the capital?', style: TextStyles.callout.copyWith(color: p.secondaryLabel)),
+            ],
+          ),
+        QuizMode.capitalChoice => Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(target.capital, textAlign: TextAlign.center, style: TextStyles.largeTitle.copyWith(color: p.label)),
+              const SizedBox(height: Space.xs),
+              Text('Capital of which country?', style: TextStyles.callout.copyWith(color: p.secondaryLabel)),
+            ],
+          ),
+        _ => FlagImage(target, height: compact ? 160 : 220, width: 420, radius: 6),
+      };
 }
 
 class _TopBar extends StatelessWidget {
@@ -336,7 +365,8 @@ class _TypedAnswer extends StatelessWidget {
     required this.controller,
     required this.focusNode,
     required this.result,
-    required this.target,
+    required this.answer,
+    required this.hint,
     required this.onChanged,
     required this.onEnter,
   });
@@ -344,7 +374,9 @@ class _TypedAnswer extends StatelessWidget {
   final TextEditingController controller;
   final FocusNode focusNode;
   final GradeResult? result;
-  final Country target;
+  /// The right answer, shown once graded.
+  final String answer;
+  final String hint;
   final ValueChanged<String> onChanged;
   final VoidCallback onEnter;
 
@@ -362,7 +394,7 @@ class _TypedAnswer extends StatelessWidget {
             opacity: r == null ? 0 : 1,
             duration: Timing.fade,
             child: Text(
-              r == null ? '' : (r.correct ? target.name : 'It’s ${target.name}'),
+              r == null ? '' : (r.correct ? answer : 'It’s $answer'),
               style: TextStyles.bodyStrong.copyWith(color: r?.correct ?? false ? p.correct : p.wrong),
             ),
           ),
@@ -391,7 +423,7 @@ class _TypedAnswer extends StatelessWidget {
             },
             style: TextStyles.body.copyWith(color: p.label),
             decoration: InputDecoration(
-              hintText: 'Country name',
+              hintText: hint,
               hintStyle: TextStyles.body.copyWith(color: p.tertiaryLabel),
               border: InputBorder.none,
               contentPadding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.l - 1),
