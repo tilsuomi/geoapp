@@ -49,6 +49,7 @@ class TabPage extends StatelessWidget {
                 double.infinity,
               );
               return CustomScrollView(
+                primary: true,
                 slivers: [
                   SliverPadding(
                     padding: EdgeInsets.fromLTRB(

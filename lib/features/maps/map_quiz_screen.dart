@@ -13,6 +13,7 @@ import '../../quiz/grader.dart';
 import '../../quiz/mode_spec.dart';
 import '../../quiz/question.dart';
 import '../../quiz/quiz_session.dart';
+import '../../ui/confirm_dialog.dart';
 import '../../ui/pressable.dart';
 import '../../ui/round_button.dart';
 import '../flags/flag_quiz_screen.dart' show formatDuration;
@@ -97,6 +98,15 @@ class _MapQuizScreenState extends State<MapQuizScreen> with SingleTickerProvider
     }
   }
 
+  /// Close the quiz; once anything is answered, ask first.
+  Future<void> _leave() async {
+    if (!_session.isDone && (_session.index > 0 || _session.currentResult != null) &&
+        !await confirm(context, title: 'End quiz?', message: 'Answers so far are not saved.', action: 'End quiz')) {
+      return;
+    }
+    if (mounted) context.pop();
+  }
+
   void _next() {
     setState(() {
       _session.next();
@@ -139,7 +149,7 @@ class _MapQuizScreenState extends State<MapQuizScreen> with SingleTickerProvider
     final top = MediaQuery.paddingOf(context).top;
     return Scaffold(
       body: CallbackShortcuts(
-        bindings: {const SingleActivator(LogicalKeyboardKey.escape): () => context.pop()},
+        bindings: {const SingleActivator(LogicalKeyboardKey.escape): _leave},
         child: Focus(
           autofocus: true,
           child: Stack(
@@ -171,7 +181,7 @@ class _MapQuizScreenState extends State<MapQuizScreen> with SingleTickerProvider
                       session: _session,
                       capitals: widget.capitals,
                       wrongName: wrong == null ? null : _nameOf(_scope.countries.firstWhere((c) => c.id == wrong)),
-                      onClose: () => context.pop(),
+                      onClose: _leave,
                     ),
                   ),
                 ),

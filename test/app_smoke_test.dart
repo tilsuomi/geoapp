@@ -156,4 +156,43 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('QUIZ · 8 FLAGS'), findsOneWidget); // Palestine left out
   });
+
+  testWidgets('study search filters by name or capital, accents ignored', (tester) async {
+    tester.view.physicalSize = const Size(1280, 4000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final countries = await tester.runAsync(Country.loadAll);
+    final worldMap = await tester.runAsync(WorldMap.load);
+    await tester.pumpWidget(GeoQuizApp(countries: countries!, worldMap: worldMap!));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Capitals').last);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'bogota');
+    await tester.pumpAndSettle();
+    expect(find.text('Colombia'), findsOneWidget);
+    expect(find.text('Peru'), findsNothing);
+    await tester.enterText(find.byType(TextField), 'zzz');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('No country matches'), findsOneWidget);
+  });
+
+  testWidgets('leaving a quiz in progress asks first', (tester) async {
+    final countries = await tester.runAsync(Country.loadAll);
+    final worldMap = await tester.runAsync(WorldMap.load);
+    await tester.pumpWidget(GeoQuizApp(countries: countries!, worldMap: worldMap!));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Flags').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Multiple choice'));
+    await tester.pumpAndSettle();
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit1);
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    expect(find.text('End quiz?'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(find.text('End quiz?'), findsNothing);
+  });
 }

@@ -10,6 +10,7 @@ import '../../app/theme/tokens.dart';
 import '../../core/text/answer_matcher.dart';
 import '../../quiz/mode_spec.dart';
 import '../../quiz/name_all_session.dart';
+import '../../ui/confirm_dialog.dart';
 import '../../ui/pressable.dart';
 import '../../ui/round_button.dart';
 import '../flags/flag_quiz_screen.dart' show formatDuration;
@@ -107,6 +108,15 @@ class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProvider
     _hintIsError = error;
   }
 
+  /// Close the quiz; once anything is answered, ask first.
+  Future<void> _leave() async {
+    if (!_session.isDone && _session.named.isNotEmpty &&
+        !await confirm(context, title: 'End quiz?', message: 'Answers so far are not saved.', action: 'End quiz')) {
+      return;
+    }
+    if (mounted) context.pop();
+  }
+
   void _giveUp() => setState(_session.giveUp);
 
   @override
@@ -144,7 +154,7 @@ class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProvider
     final top = MediaQuery.paddingOf(context).top;
     return Scaffold(
       body: CallbackShortcuts(
-        bindings: {const SingleActivator(LogicalKeyboardKey.escape): () => context.pop()},
+        bindings: {const SingleActivator(LogicalKeyboardKey.escape): _leave},
         child: Column(
           children: [
             Expanded(
@@ -177,7 +187,7 @@ class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProvider
                           named: _session.named.length,
                           total: _session.region.length,
                           elapsed: _session.elapsed,
-                          onClose: () => context.pop(),
+                          onClose: _leave,
                           onGiveUp: _giveUp,
                         ),
                       ),

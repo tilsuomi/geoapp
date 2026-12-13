@@ -7,6 +7,7 @@ import '../../quiz/mode_spec.dart';
 import '../../ui/flag_image.dart';
 import '../../ui/list_row.dart';
 import '../../ui/region_chips.dart';
+import '../../ui/search_field.dart';
 import '../../ui/tab_page.dart';
 
 String quizLocation(QuizMode mode, String? continent) =>
@@ -21,11 +22,13 @@ class FlagsScreen extends StatefulWidget {
 
 class _FlagsScreenState extends State<FlagsScreen> {
   String? _continent;
+  String _query = '';
 
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
     final pool = AppScope.of(context).inRegion(_continent);
+    final study = [for (final c in pool) if (SearchField.matches(_query, [c.name, ...c.aliases])) c];
     final modes = QuizMode.of(QuizTab.flags);
 
     return TabPage(
@@ -61,6 +64,12 @@ class _FlagsScreenState extends State<FlagsScreen> {
         ),
         const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
         const SliverToBoxAdapter(child: SectionLabel('Study')),
+        SliverToBoxAdapter(child: SearchField(hint: 'Search flags', onChanged: (q) => setState(() => _query = q))),
+        const SliverToBoxAdapter(child: SizedBox(height: Space.m)),
+        if (study.isEmpty)
+          SliverToBoxAdapter(
+            child: Text('No country matches “$_query”.', style: TextStyles.body.copyWith(color: p.secondaryLabel)),
+          ),
         SliverGrid.builder(
           gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
             maxCrossAxisExtent: 128,
@@ -68,14 +77,14 @@ class _FlagsScreenState extends State<FlagsScreen> {
             crossAxisSpacing: Space.m,
             mainAxisSpacing: Space.m,
           ),
-          itemCount: pool.length,
+          itemCount: study.length,
           itemBuilder: (context, i) => Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 60, child: Align(alignment: Alignment.centerLeft, child: FlagImage(pool[i], height: 56, width: 112))),
+              SizedBox(height: 60, child: Align(alignment: Alignment.centerLeft, child: FlagImage(study[i], height: 56, width: 112))),
               const SizedBox(height: Space.s),
               Text(
-                pool[i].name,
+                study[i].name,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyles.footnote.copyWith(color: p.label),

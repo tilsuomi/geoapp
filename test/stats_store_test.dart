@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geo_quiz/core/data/stats_store.dart';
+import 'package:geo_quiz/features/stats/stats_screen.dart' show playedOn;
 import 'package:geo_quiz/quiz/mode_spec.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -58,5 +59,13 @@ void main() {
     final again = await StatsStore.load();
     expect(again.records, isEmpty);
     expect(again.lastPlayed.value, isNull);
+  });
+
+  test('played-on labels', () {
+    final now = DateTime(2026, 12, 13, 9);
+    expect(playedOn(DateTime(2026, 12, 13, 1), now), 'today');
+    expect(playedOn(DateTime(2026, 12, 12, 23), now), 'yesterday');
+    expect(playedOn(DateTime(2026, 3, 2), now), '2 Mar');
+    expect(playedOn(DateTime(2025, 3, 2), now), '2 Mar 2025');
   });
 }

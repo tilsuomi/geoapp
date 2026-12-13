@@ -6,6 +6,7 @@ import '../../app/theme/tokens.dart';
 import '../../quiz/mode_spec.dart';
 import '../../ui/list_row.dart';
 import '../../ui/region_chips.dart';
+import '../../ui/search_field.dart';
 import '../../ui/tab_page.dart';
 import '../flags/flags_screen.dart' show quizLocation;
 
@@ -18,12 +19,14 @@ class CapitalsScreen extends StatefulWidget {
 
 class _CapitalsScreenState extends State<CapitalsScreen> {
   String? _continent;
+  String _query = '';
 
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
     final pool = [...AppScope.of(context).inRegion(_continent)]
       ..sort((a, b) => a.name.compareTo(b.name));
+    final study = [for (final c in pool) if (SearchField.matches(_query, [c.name, ...c.capitalAliases])) c];
     final modes = QuizMode.of(QuizTab.capitals);
 
     return TabPage(
@@ -46,18 +49,24 @@ class _CapitalsScreenState extends State<CapitalsScreen> {
         ),
         const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
         const SliverToBoxAdapter(child: SectionLabel('Study')),
+        SliverToBoxAdapter(child: SearchField(hint: 'Search countries or capitals', onChanged: (q) => setState(() => _query = q))),
+        const SliverToBoxAdapter(child: SizedBox(height: Space.m)),
+        if (study.isEmpty)
+          SliverToBoxAdapter(
+            child: Text('No country matches “$_query”.', style: TextStyles.body.copyWith(color: p.secondaryLabel)),
+          ),
         SliverList.builder(
-          itemCount: pool.length,
+          itemCount: study.length,
           itemBuilder: (context, i) => Container(
             padding: const EdgeInsets.symmetric(vertical: Space.m),
             decoration: BoxDecoration(border: Border(bottom: BorderSide(color: p.separator, width: 0.5))),
             child: Row(
               children: [
-                Expanded(child: Text(pool[i].name, style: TextStyles.body.copyWith(color: p.label))),
+                Expanded(child: Text(study[i].name, style: TextStyles.body.copyWith(color: p.label))),
                 const SizedBox(width: Space.l),
                 Flexible(
                   child: Text(
-                    pool[i].capitals.join(', '),
+                    study[i].capitals.join(', '),
                     textAlign: TextAlign.end,
                     style: TextStyles.body.copyWith(color: p.secondaryLabel),
                   ),

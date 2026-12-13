@@ -21,6 +21,7 @@ class Pressable extends StatefulWidget {
 class _PressableState extends State<Pressable> with SingleTickerProviderStateMixin {
   late final _scale = AnimationController.unbounded(vsync: this, value: 1);
   bool _focused = false;
+  bool _hovered = false;
 
   void _springTo(double target) {
     if (reduceMotion(context)) {
@@ -47,6 +48,7 @@ class _PressableState extends State<Pressable> with SingleTickerProviderStateMix
         enabled: enabled,
         mouseCursor: enabled ? SystemMouseCursors.click : MouseCursor.defer,
         onShowFocusHighlight: (v) => setState(() => _focused = v),
+        onShowHoverHighlight: (v) => setState(() => _hovered = v),
         actions: {ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) => widget.onTap?.call())},
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
@@ -63,8 +65,10 @@ class _PressableState extends State<Pressable> with SingleTickerProviderStateMix
             scale: _scale,
             child: DecoratedBox(
               position: DecorationPosition.foreground,
+              // Hover tints in place; the target never moves under the pointer.
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(14),
+                color: _hovered ? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.04) : null,
                 border: _focused ? Border.all(color: Theme.of(context).colorScheme.primary, width: 2) : null,
               ),
               child: widget.child,

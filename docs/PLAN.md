@@ -249,7 +249,7 @@ Each phase ends with something runnable. Run **ponytail-review** on every phase 
 | **P2 Map: find on map** | Binary geometry loader, `MapPainter`, pan/zoom, hit testing, one continent, then all | Profile on a real 120 Hz device before adding features. |
 | **P3 Map: name them all** | Type-all mode with the prefix-delay rule; filled countries animate in | Reuses the matcher. |
 | **P4 Capitals** | All four capital modes | Mostly ModeSpec entries plus capital-dot rendering. |
-| **P5 Polish and progress** | Stats saved on device, Stats tab (done). Cartographic visual pass (started): paper-atlas palette, Newsreader display serif, atlas plate behind each tab, graticule on maps, ink-spread fill for correct map answers, sliding sidebar highlight, tab fade. Curated flag groups (done: `assets/data/groups.json`, plus Landlocked from the data) and a results map of missed countries (done). Still to do: dark-mode review on device; UI ideas from the user's reference video (https://www.tiktok.com/t/ZPFFkYFub/), which tools cannot read, so the user sends screenshots or a list first; and more visual appeal: a paper grain texture on the background, a compass or scale-bar detail on Home, a region picker drawn as a small map instead of chips, and missed microstates drawn as circles on the results map. | Run **impeccable** (polish, animate with motion capture) and an **apple-design** review on each step. |
+| **P5 Polish and progress** | Stats saved on device, Stats tab (done). Cartographic visual pass (started): paper-atlas palette, Newsreader display serif, atlas plate behind each tab, graticule on maps, ink-spread fill for correct map answers, sliding sidebar highlight, tab fade. Curated flag groups (done: `assets/data/groups.json`, plus Landlocked from the data) and a results map of missed countries (done). Still to do: dark-mode review on device; the user's reference video (see “Reference video checklist” below); and more visual appeal: a paper grain texture on the background, a compass or scale-bar detail on Home, a region picker drawn as a small map instead of chips, and missed microstates drawn as circles on the results map. | Run **impeccable** (polish, animate with motion capture) and an **apple-design** review on each step. |
 | **P6 Distribution** | App icon and name, About/credits screen (ODbL attribution), GitHub Actions release workflow (Windows + macOS zips on Releases), installable web app on GitHub Pages with offline caching | Free tier first (see §1). Paid signing, notarization and store listings come later, only if the $99 Apple membership is bought. |
 | **P7 Draw the flag** | Drawing canvas, proxy, AI grader | Use the claude-api skill. |
 | **P8 Accounts and sync** | Sign in with Apple and with Google; stats, best scores and settings sync across devices. Until then everything stays on the device (`StatsStore`, `AppSettings` in shared_preferences, already shaped as JSON records so they can upload as-is). | Needs a backend: Firebase Auth + Firestore or Supabase, both with free tiers. Sign in with Apple in a native iOS/macOS build needs the paid Apple Developer membership; on the web app it works through the backend's OAuth. Merge rule on first sign-in: keep the union of local and cloud records. |
@@ -342,3 +342,30 @@ Each phase ends with something runnable. Run **ponytail-review** on every phase 
 ---
 
 *Not decided or not checked:* current Impeller-on-Windows status and Microsoft Store fee terms (both change often, so check them at P0 and P6); the exact licence of the flag SVG repo; the vision-model choice for P7 (defer to the claude-api skill then).
+
+## Reference video checklist
+
+The reference video (https://www.tiktok.com/t/ZPFFkYFub/, "20 features to tell Claude to add to your website") lists website features. What each means for this app:
+
+| # | Feature | Status |
+|---|---|---|
+| 1 | Site search | Done: search in the Flags and Capitals study lists (accents and punctuation ignored). |
+| 2 | Dark mode toggle | Done: Settings, Appearance. |
+| 3 | Contact button | Later, in the About screen (P6): a feedback link. |
+| 4 | Loading animations | Not needed now: data loads before the first frame in well under a second. Revisit if P8 sync adds network waits. |
+| 5 | Sticky headers | Later: collapse the large tab title into a small bar on scroll, iOS style. |
+| 6 | Cookie banner | Not applicable: no cookies or tracking. |
+| 7 | Hover states | Done: every pressable tints on hover; map countries already highlight. |
+| 8 | Progress bars | Done in quizzes. Later: per-region mastery on the Maps and Flags tabs. |
+| 9 | Password toggle | With P8 sign-in only if email login is added; Apple and Google sign-in need none. |
+| 10 | Mobile menus | Done: bottom tab bar on narrow windows. |
+| 11 | Copy buttons | Not applicable. |
+| 12 | FAQ section | Later, in About (P6): how answers are matched, which names count. |
+| 13 | Back to top | Done: tapping the tab you are on scrolls it to the top. |
+| 14 | Confirm modals | Done: before resetting stats and before leaving a quiz in progress. |
+| 15 | Updated dates | Done: Stats shows when each quiz was last played. |
+| 16 | Print stylesheet | Not applicable. |
+| 17 | Skip to content | Covered by keyboard focus order and focus rings; no page chrome to skip. |
+| 18 | UTM tracking | Not applicable: no analytics. |
+| 19 | Error state | Done: a clear screen with Try again if the bundled data fails to load; quiz input errors were already shown inline. |
+| 20 | Success state | Done: results screen, "New best". |

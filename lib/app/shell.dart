@@ -23,7 +23,14 @@ class AppShell extends StatelessWidget {
 
   static const sidebarBreakpoint = 720.0;
 
-  void _select(int i) => shell.goBranch(i, initialLocation: i == shell.currentIndex);
+  void _select(int i) {
+    // Tapping the tab you are on scrolls it back to the top.
+    final scroll = tabScrollControllers[i];
+    if (i == shell.currentIndex && scroll.hasClients) {
+      scroll.animateTo(0, duration: const Duration(milliseconds: 420), curve: Curves.easeOutCubic);
+    }
+    shell.goBranch(i, initialLocation: i == shell.currentIndex);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -173,6 +180,10 @@ class _SidebarItem extends StatelessWidget {
   }
 }
 
+/// One per tab, for scroll-to-top on reselect. The tab pages use it as their
+/// primary scroll controller.
+final tabScrollControllers = List.generate(_destinations.length, (_) => ScrollController());
+
 /// Branch container: keeps every tab alive, fades the newly selected one in.
 /// Opacity only, short; a tab switch should feel instant, not travel.
 class TabFade extends StatefulWidget {
@@ -212,7 +223,10 @@ class _TabFadeState extends State<TabFade> with SingleTickerProviderStateMixin {
             child: TickerMode(
               enabled: i == widget.index,
               // Same wrapper for every branch so switching never rebuilds a tab's state.
-              child: FadeTransition(opacity: i == widget.index ? curved : kAlwaysCompleteAnimation, child: child),
+              child: FadeTransition(
+                opacity: i == widget.index ? curved : kAlwaysCompleteAnimation,
+                child: PrimaryScrollController(controller: tabScrollControllers[i], child: child),
+              ),
             ),
           ),
       ],

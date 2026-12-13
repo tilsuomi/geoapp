@@ -6,6 +6,7 @@ import '../../app/theme/tokens.dart';
 import '../../core/data/stats_store.dart';
 import '../../ui/flag_image.dart';
 import '../../ui/list_row.dart';
+import '../../ui/confirm_dialog.dart';
 import '../../ui/pressable.dart';
 import '../../ui/tab_page.dart';
 import '../flags/flag_quiz_screen.dart' show formatDuration;
@@ -27,10 +28,13 @@ class StatsScreen extends StatelessWidget {
 
         // One row per mode and region played, most recent first.
         final played = <LastPlayed, int>{};
+        final lastAt = <LastPlayed, DateTime>{};
         for (final r in stats.records.reversed) {
           final key = (mode: r.mode, continent: r.continent);
           played[key] = (played[key] ?? 0) + 1;
+          lastAt.putIfAbsent(key, () => r.at);
         }
+        final now = DateTime.now();
         final missed = stats.mostMissed();
 
         return TabPage(
@@ -53,7 +57,7 @@ class StatsScreen extends StatelessWidget {
                   return ListRow(
                     title: '${key.mode.tab.label} · ${key.mode.title}',
                     subtitle: '${key.continent ?? 'All continents'} · best ${best.score} / ${best.total} '
-                        'in ${formatDuration(best.elapsed)} · played $plays×',
+                        'in ${formatDuration(best.elapsed)} · played $plays×, last ${playedOn(lastAt[key]!, now)}',
                     onTap: () => context.push(quizLocation(key.mode, key.continent)),
                   );
                 },
@@ -114,28 +118,23 @@ class StatsScreen extends StatelessWidget {
 }
 
 Future<void> _confirmReset(BuildContext context, StatsStore stats) async {
-  final p = Palette.of(context);
-  final ok = await showDialog<bool>(
-    context: context,
-    builder: (context) => AlertDialog(
-      backgroundColor: p.surface,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.panel)),
-      title: Text('Reset stats?', style: TextStyles.title2.copyWith(color: p.label)),
-      content: Text(
-        'Every quiz result and best score on this device is deleted. This cannot be undone.',
-        style: TextStyles.body.copyWith(color: p.secondaryLabel),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context, false),
-          child: Text('Cancel', style: TextStyles.callout.copyWith(color: p.accent)),
-        ),
-        TextButton(
-          onPressed: () => Navigator.pop(context, true),
-          child: Text('Reset', style: TextStyles.callout.copyWith(color: p.wrong, fontWeight: FontWeight.w600)),
-        ),
-      ],
-    ),
+  final ok = await confirm(
+    context,
+    title: 'Reset stats?',
+    message: 'Every quiz result and best score on this device is deleted. This cannot be undone.',
+    action: 'Reset',
   );
-  if (ok ?? false) stats.reset();
+  if (ok) stats.reset();
+}
+
+const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/// "today", "yesterday", "12 Dec" or "12 Dec 2025".
+String playedOn(DateTime at, DateTime now) {
+  final day = DateTime(at.year, at.month, at.day);
+  final days = DateTime(now.year, now.month, now.day).difference(day).inDays;
+  if (days == 0) return 'today';
+  if (days == 1) return 'yesterday';
+  final d = '${at.day} ${_months[at.month - 1]}';
+  return at.year == now.year ? d : '$d ${at.year}';
 }

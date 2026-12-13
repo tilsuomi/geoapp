@@ -14,6 +14,7 @@ import '../../quiz/mode_spec.dart';
 import '../../quiz/question.dart';
 import '../../quiz/quiz_session.dart';
 import '../../ui/flag_image.dart';
+import '../../ui/confirm_dialog.dart';
 import '../../ui/pressable.dart';
 import '../results/results_view.dart';
 
@@ -75,6 +76,15 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
     _advance = Timer(result.correct ? Timing.revealCorrect : Timing.revealWrong, _next);
   }
 
+  /// Close the quiz; once anything is answered, ask first.
+  Future<void> _leave() async {
+    if (!_session.isDone && (_session.index > 0 || _session.currentResult != null) &&
+        !await confirm(context, title: 'End quiz?', message: 'Answers so far are not saved.', action: 'End quiz')) {
+      return;
+    }
+    if (mounted) context.pop();
+  }
+
   void _next() {
     _advance?.cancel();
     if (_session.currentResult == null) return;
@@ -103,7 +113,7 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
       body: SafeArea(
         child: CallbackShortcuts(
           bindings: {
-            const SingleActivator(LogicalKeyboardKey.escape): () => context.pop(),
+            const SingleActivator(LogicalKeyboardKey.escape): _leave,
             if (widget.mode.choices > 0)
               for (var i = 0; i < widget.mode.choices; i++)
                 SingleActivator(LogicalKeyboardKey(LogicalKeyboardKey.digit1.keyId + i)): () {
@@ -119,7 +129,7 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: Space.l),
                   child: Column(
                     children: [
-                      _TopBar(session: _session, onClose: () => context.pop()),
+                      _TopBar(session: _session, onClose: _leave),
                       Expanded(
                         child: AnimatedSwitcher(
                           duration: _switchDuration,
