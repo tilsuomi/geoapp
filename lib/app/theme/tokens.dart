@@ -30,6 +30,10 @@ class Palette {
     required this.onAccent,
     required this.correct,
     required this.wrong,
+    required this.mapWater,
+    required this.mapLand,
+    required this.mapMuted,
+    required this.mapBorder,
   });
 
   final Color background;
@@ -43,6 +47,12 @@ class Palette {
   final Color onAccent;
   final Color correct;
   final Color wrong;
+  final Color mapWater;
+  final Color mapLand;
+
+  /// Land that is not part of the quiz (Greenland, Western Sahara...).
+  final Color mapMuted;
+  final Color mapBorder;
 
   static const light = Palette(
     background: Color(0xFFF6F5F3),
@@ -56,6 +66,10 @@ class Palette {
     onAccent: Color(0xFFFFFFFF),
     correct: Color(0xFF1E8A4C),
     wrong: Color(0xFFC7362B),
+    mapWater: Color(0xFFEDF0F2),
+    mapLand: Color(0xFFDDD8CE),
+    mapMuted: Color(0xFFE8E5DF),
+    mapBorder: Color(0xFFF9F8F6),
   );
 
   static const dark = Palette(
@@ -70,6 +84,10 @@ class Palette {
     onAccent: Color(0xFF0B1730),
     correct: Color(0xFF4CC27E),
     wrong: Color(0xFFF0675B),
+    mapWater: Color(0xFF0E1013),
+    mapLand: Color(0xFF34322E),
+    mapMuted: Color(0xFF242320),
+    mapBorder: Color(0xFF16171A),
   );
 
   static Palette of(BuildContext context) =>

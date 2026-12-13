@@ -1,0 +1,64 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../app/theme/tokens.dart';
+import '../core/data/country.dart';
+import 'pressable.dart';
+
+/// "All" plus one chip per continent. [selected] null means all.
+class RegionChips extends StatelessWidget {
+  const RegionChips({super.key, required this.selected, required this.onSelect, this.allLabel = 'All'});
+
+  final String? selected;
+  final ValueChanged<String?> onSelect;
+  final String allLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      clipBehavior: Clip.none,
+      child: Row(
+        children: [
+          for (final c in [null, ...Country.continents])
+            Padding(
+              padding: const EdgeInsets.only(right: Space.s),
+              child: _Chip(label: c ?? allLabel, selected: c == selected, onTap: () => onSelect(c)),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Chip extends StatelessWidget {
+  const _Chip({required this.label, required this.selected, required this.onTap});
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    return Pressable(
+      onTap: onTap,
+      semanticLabel: label,
+      pressedScale: 0.94,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.s),
+        decoration: BoxDecoration(
+          color: selected ? p.label : p.surface,
+          borderRadius: BorderRadius.circular(999),
+        ),
+        child: Text(
+          label,
+          style: TextStyles.callout.copyWith(
+            color: selected ? p.background : p.label,
+            fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+          ),
+        ),
+      ),
+    );
+  }
+}

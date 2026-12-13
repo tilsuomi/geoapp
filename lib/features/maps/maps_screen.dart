@@ -1,0 +1,68 @@
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../app/app.dart';
+import '../../app/theme/tokens.dart';
+import '../../quiz/mode_spec.dart';
+import '../../ui/list_row.dart';
+import '../../ui/region_chips.dart';
+import '../../ui/tab_page.dart';
+import '../flags/flags_screen.dart' show quizLocation;
+import 'map_view.dart';
+
+class MapsScreen extends StatefulWidget {
+  const MapsScreen({super.key});
+
+  @override
+  State<MapsScreen> createState() => _MapsScreenState();
+}
+
+class _MapsScreenState extends State<MapsScreen> {
+  String? _continent;
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = AppScope.of(context);
+    final ids = scope.countries.where((c) => _continent == null || c.continent == _continent).map((c) => c.id).toList();
+    final modes = QuizMode.of(QuizTab.maps);
+
+    return TabPage(
+      title: 'Maps',
+      slivers: [
+        SliverToBoxAdapter(
+          child: RegionChips(
+            selected: _continent,
+            allLabel: 'World',
+            onSelect: (c) => setState(() => _continent = c),
+          ),
+        ),
+        const SliverToBoxAdapter(child: SizedBox(height: Space.l)),
+        SliverToBoxAdapter(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(Radii.panel),
+            child: AspectRatio(
+              aspectRatio: 16 / 10,
+              child: MapView(
+                map: scope.worldMap,
+                focus: _continent == null ? scope.worldMap.worldFrame : scope.worldMap.frame(ids),
+                active: ids.toSet(),
+                interactive: false,
+              ),
+            ),
+          ),
+        ),
+        const SliverToBoxAdapter(child: SizedBox(height: Space.xl)),
+        SliverToBoxAdapter(child: SectionLabel('Quiz · ${ids.length} countries')),
+        SliverList.separated(
+          itemCount: modes.length,
+          separatorBuilder: (_, _) => const SizedBox(height: Space.s),
+          itemBuilder: (context, i) => ListRow(
+            title: modes[i].title,
+            subtitle: modes[i].subtitle,
+            onTap: () => context.push(quizLocation(modes[i], _continent)),
+          ),
+        ),
+      ],
+    );
+  }
+}

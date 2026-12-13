@@ -30,7 +30,7 @@ class HomeScreen extends StatelessWidget {
                 : Padding(
                     padding: const EdgeInsets.only(bottom: Space.xl),
                     child: _ContinueCard(
-                      title: 'Flags · ${last.mode.title}',
+                      title: '${last.mode.tab.label} · ${last.mode.title}',
                       detail: last.continent ?? 'All continents',
                       onTap: () => context.push(quizLocation(last.mode, last.continent)),
                     ),
@@ -38,6 +38,15 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
         const SliverToBoxAdapter(child: SectionLabel('Practice')),
+        SliverToBoxAdapter(
+          child: ListRow(
+            title: 'Maps',
+            subtitle: 'Find every country, continent by continent',
+            leading: SizedBox(width: 36, child: Icon(Icons.map_rounded, size: 24, color: Palette.of(context).accent)),
+            onTap: () => context.go('/maps'),
+          ),
+        ),
+        const SliverToBoxAdapter(child: SizedBox(height: Space.s)),
         SliverToBoxAdapter(
           child: ListRow(
             title: 'Flags',

@@ -1,0 +1,114 @@
+import 'dart:typed_data';
+import 'dart:ui';
+
+import 'package:flutter/services.dart' show rootBundle;
+
+/// One country (or non-quiz territory) outline, pre-projected to world units.
+class MapShape {
+  MapShape(this.id, this.path, this.label, this.mainBounds) : bounds = path.getBounds();
+
+  /// Quiz id (ISO alpha-3), or `x:<name>` for land that is not in the quiz.
+  final String id;
+  final Path path;
+  final Rect bounds;
+
+  /// Centre of the largest polygon; where small countries get a tap circle.
+  final Offset label;
+
+  /// Bounds of the largest polygon, so Alaska or French Guiana do not
+  /// stretch the camera when framing a region.
+  final Rect mainBounds;
+
+  bool get inQuiz => !id.startsWith('x:');
+
+  /// Too small on screen to tap reliably at this zoom.
+  bool isSmallAt(double scale) => inQuiz && mainBounds.longestSide * scale < MapGeometry.smallCountryPx;
+}
+
+abstract final class MapGeometry {
+  static const smallCountryPx = 14.0;
+  static const circleRadiusPx = 6.0;
+  static const circleHitRadiusPx = 14.0;
+}
+
+class WorldMap {
+  WorldMap(this.size, this.shapes) : byId = {for (final s in shapes) s.id: s};
+
+  final Size size;
+  final List<MapShape> shapes;
+  final Map<String, MapShape> byId;
+
+  static Future<WorldMap> load() async => parse(await rootBundle.load('assets/data/world.bin'));
+
+  /// Reads the layout written by tool/data_pipeline/build_geo.mjs.
+  static WorldMap parse(ByteData data) {
+    var o = 0;
+    int u32() => data.getUint32((o += 4) - 4, Endian.little);
+    double f32() => data.getFloat32((o += 4) - 4, Endian.little);
+
+    final count = u32();
+    final size = Size(f32(), f32());
+    final shapes = <MapShape>[];
+    for (var i = 0; i < count; i++) {
+      final idLength = data.getUint8(o++);
+      final id = String.fromCharCodes(Uint8List.sublistView(data, o, o += idLength));
+      final label = Offset(f32(), f32());
+      final main = Rect.fromLTRB(f32(), f32(), f32(), f32());
+      final path = Path()..fillType = PathFillType.evenOdd; // holes, e.g. Lesotho inside South Africa
+      final rings = u32();
+      for (var r = 0; r < rings; r++) {
+        final n = u32();
+        for (var p = 0; p < n; p++) {
+          final x = f32(), y = f32();
+          p == 0 ? path.moveTo(x, y) : path.lineTo(x, y);
+        }
+        path.close();
+      }
+      shapes.add(MapShape(id, path, label, main));
+    }
+    return WorldMap(size, shapes);
+  }
+
+  /// The shape under [point] (world units) at zoom [scale], among [active]
+  /// ids (all quiz countries when null; other land never hits).
+  /// Small countries win through their circle target; otherwise the smallest
+  /// containing outline wins, so enclaves beat the country around them.
+  MapShape? hitTest(Offset point, double scale, {Set<String>? active}) {
+    bool live(MapShape s) => s.inQuiz && (active == null || active.contains(s.id));
+    MapShape? best;
+    var bestDistance = MapGeometry.circleHitRadiusPx / scale;
+    for (final s in shapes) {
+      if (!live(s) || !s.isSmallAt(scale)) continue;
+      final d = (s.label - point).distance;
+      if (d <= bestDistance) {
+        best = s;
+        bestDistance = d;
+      }
+    }
+    if (best != null) return best;
+
+    var bestArea = double.infinity;
+    for (final s in shapes) {
+      if (!live(s) || !s.bounds.contains(point) || !s.path.contains(point)) continue;
+      final area = s.bounds.width * s.bounds.height;
+      if (area < bestArea) {
+        best = s;
+        bestArea = area;
+      }
+    }
+    return best;
+  }
+
+  /// Camera frame for a set of countries, from their largest polygons.
+  /// Shapes wider than a quarter of the world (Russia) are left out unless
+  /// alone, so Europe frames Europe rather than Siberia.
+  Rect frame(Iterable<String> ids) {
+    final mains = [for (final id in ids) ?byId[id]?.mainBounds];
+    final fitting = mains.where((b) => b.width < size.width / 4).toList();
+    final use = fitting.isEmpty ? mains : fitting;
+    return use.isEmpty ? Offset.zero & size : use.reduce((a, b) => a.expandToInclude(b));
+  }
+
+  /// The whole world, without the empty band where Antarctica was removed.
+  Rect get worldFrame => shapes.map((s) => s.bounds).reduce((a, b) => a.expandToInclude(b));
+}

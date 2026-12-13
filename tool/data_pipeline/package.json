@@ -1,0 +1,9 @@
+{
+  "name": "geoapp-data-pipeline",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "mapshaper": "^0.6.102",
+    "world-atlas": "^2.0.2"
+  }
+}

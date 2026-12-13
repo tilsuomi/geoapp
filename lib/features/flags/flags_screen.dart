@@ -3,11 +3,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/app.dart';
 import '../../app/theme/tokens.dart';
-import '../../core/data/country.dart';
 import '../../quiz/mode_spec.dart';
 import '../../ui/flag_image.dart';
 import '../../ui/list_row.dart';
-import '../../ui/pressable.dart';
+import '../../ui/region_chips.dart';
 import '../../ui/tab_page.dart';
 
 String quizLocation(QuizMode mode, String? continent) =>
@@ -28,36 +27,21 @@ class _FlagsScreenState extends State<FlagsScreen> {
     final p = Palette.of(context);
     final all = AppScope.of(context).countries;
     final pool = _continent == null ? all : all.where((c) => c.continent == _continent).toList();
+    final modes = QuizMode.of(QuizTab.flags);
 
     return TabPage(
       title: 'Flags',
       slivers: [
         SliverToBoxAdapter(
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            clipBehavior: Clip.none,
-            child: Row(
-              children: [
-                for (final c in [null, ...Country.continents])
-                  Padding(
-                    padding: const EdgeInsets.only(right: Space.s),
-                    child: _Chip(
-                      label: c ?? 'All',
-                      selected: c == _continent,
-                      onTap: () => setState(() => _continent = c),
-                    ),
-                  ),
-              ],
-            ),
-          ),
+          child: RegionChips(selected: _continent, onSelect: (c) => setState(() => _continent = c)),
         ),
         const SliverToBoxAdapter(child: SizedBox(height: Space.xl)),
         SliverToBoxAdapter(child: SectionLabel('Quiz · ${pool.length} flags')),
         SliverList.separated(
-          itemCount: QuizMode.values.length,
+          itemCount: modes.length,
           separatorBuilder: (_, _) => const SizedBox(height: Space.s),
           itemBuilder: (context, i) {
-            final mode = QuizMode.values[i];
+            final mode = modes[i];
             return ListRow(
               title: mode.title,
               subtitle: mode.subtitle,
@@ -90,39 +74,6 @@ class _FlagsScreenState extends State<FlagsScreen> {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _Chip extends StatelessWidget {
-  const _Chip({required this.label, required this.selected, required this.onTap});
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = Palette.of(context);
-    return Pressable(
-      onTap: onTap,
-      semanticLabel: label,
-      pressedScale: 0.94,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 160),
-        padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.s),
-        decoration: BoxDecoration(
-          color: selected ? p.label : p.surface,
-          borderRadius: BorderRadius.circular(999),
-        ),
-        child: Text(
-          label,
-          style: TextStyles.callout.copyWith(
-            color: selected ? p.background : p.label,
-            fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
-          ),
-        ),
-      ),
     );
   }
 }

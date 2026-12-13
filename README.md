@@ -2,7 +2,7 @@
 
 A geography learning and quiz app for iOS, macOS and Windows, built with Flutter.
 
-Current state: Phase 1 of the build plan (`docs/PLAN.md`). The flags quiz (multiple choice and typed, filterable by continent) and a study grid are in. Maps and capitals come next.
+Current state: Phase 2 of the build plan (`docs/PLAN.md`). In: flags quiz (multiple choice and typed, by continent) with a study grid, and the find-on-map quiz for the world or any continent. Next: typing every country from memory, then capitals.
 
 ## Run
 
@@ -23,6 +23,12 @@ flutter test
 ```bash
 node tool/data_pipeline/build_countries.mjs <path to mledoze countries.json> <path to hampusborgos/country-flags checkout>
 ```
+
+```bash
+cd tool/data_pipeline && npm install && node build_geo.mjs <path to mledoze countries.json>
+```
+
+`build_geo.mjs` writes `assets/data/world.bin`: Natural Earth 1:10m borders (via the world-atlas package, public domain), cut at the antimeridian, Equal Earth projected and simplified. Run `build_countries.mjs` first; the map build checks every quiz country has a shape.
 
 Hand-curated answer aliases live in `data/aliases.json`. Add only common or official abbreviations there, never ISO codes.
 

@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import '../features/flags/flag_quiz_screen.dart';
 import '../features/flags/flags_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/maps/map_quiz_screen.dart';
+import '../features/maps/maps_screen.dart';
 import '../quiz/mode_spec.dart';
 import 'shell.dart';
 import 'theme/motion.dart';
@@ -14,19 +16,24 @@ GoRouter buildRouter() => GoRouter(
           builder: (context, state, shell) => AppShell(shell: shell),
           branches: [
             StatefulShellBranch(routes: [GoRoute(path: '/', builder: (_, _) => const HomeScreen())]),
+            StatefulShellBranch(routes: [GoRoute(path: '/maps', builder: (_, _) => const MapsScreen())]),
             StatefulShellBranch(routes: [GoRoute(path: '/flags', builder: (_, _) => const FlagsScreen())]),
           ],
         ),
         // Quizzes sit above the shell, so the tab bar or sidebar is hidden.
         GoRoute(
           path: '/quiz/:mode',
-          pageBuilder: (context, state) => _springPage(
-            state,
-            FlagQuizScreen(
-              mode: QuizMode.values.byName(state.pathParameters['mode']!),
-              continent: state.uri.queryParameters['continent'],
-            ),
-          ),
+          pageBuilder: (context, state) {
+            final mode = QuizMode.values.byName(state.pathParameters['mode']!);
+            final continent = state.uri.queryParameters['continent'];
+            return _springPage(
+              state,
+              switch (mode.tab) {
+                QuizTab.maps => MapQuizScreen(continent: continent),
+                QuizTab.flags => FlagQuizScreen(mode: mode, continent: continent),
+              },
+            );
+          },
         ),
       ],
     );
