@@ -24,6 +24,7 @@ class _MapsScreenState extends State<MapsScreen> {
   Widget build(BuildContext context) {
     final scope = AppScope.of(context);
     final ids = scope.idsIn(_continent);
+    final names = {for (final c in scope.countries) c.id: c.name};
     final modes = QuizMode.of(QuizTab.maps);
 
     return TabPage(
@@ -48,7 +49,20 @@ class _MapsScreenState extends State<MapsScreen> {
                 focus: _continent == null ? scope.worldMap.worldFrame : scope.worldMap.frame(ids),
                 active: ids,
                 interactive: false,
+                nameOf: (id) => names[id] ?? id,
               ),
+            ),
+          ),
+        ),
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(Space.xs, Space.s, 0, 0),
+            child: Text(
+              switch (Theme.of(context).platform) {
+                TargetPlatform.iOS || TargetPlatform.android => 'Tap a country to see its name.',
+                _ => 'Point at a country to see its name.',
+              },
+              style: TextStyles.footnote.copyWith(color: Palette.of(context).secondaryLabel),
             ),
           ),
         ),

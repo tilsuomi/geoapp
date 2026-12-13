@@ -86,7 +86,7 @@ class _MapQuizScreenState extends State<MapQuizScreen> with SingleTickerProvider
     final p = Palette.of(context);
     if (result.correct) {
       HapticFeedback.lightImpact();
-      setState(() => _paint({target: p.accent.withValues(alpha: 0.85)}));
+      setState(() => _paint({target: p.correct.withValues(alpha: 0.85)}));
       _advance = Timer(const Duration(milliseconds: 250), _next);
     } else {
       HapticFeedback.mediumImpact();

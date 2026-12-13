@@ -168,7 +168,7 @@ class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProvider
                         focus: widget.continent == null ? map.worldFrame : map.frame(ids),
                         active: ids,
                         capitals: widget.capitals,
-                        fills: {for (final id in _session.named) id: p.accent.withValues(alpha: 0.85)},
+                        fills: {for (final id in _session.named) id: p.correct.withValues(alpha: 0.85)},
                         fresh: _fresh,
                         fade: _fade,
                         insets: EdgeInsets.only(top: top + 88),

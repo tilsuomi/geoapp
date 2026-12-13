@@ -195,4 +195,22 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('End quiz?'), findsNothing);
   });
+
+  testWidgets('maps preview names the country under the pointer', (tester) async {
+    tester.view.physicalSize = const Size(1200, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final countries = await tester.runAsync(Country.loadAll);
+    final worldMap = await tester.runAsync(WorldMap.load);
+    await tester.pumpWidget(GeoQuizApp(countries: countries!, worldMap: worldMap!));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Maps').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('South America'));
+    await tester.pumpAndSettle();
+    // Bolivia sits in the middle of South America's frame.
+    await tester.tapAt(tester.getCenter(find.byType(MapView)));
+    await tester.pumpAndSettle();
+    expect(find.text('Bolivia'), findsOneWidget);
+  });
 }

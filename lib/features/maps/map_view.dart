@@ -22,6 +22,7 @@ class MapView extends StatefulWidget {
     this.active,
     this.interactive = true,
     this.capitals = false,
+    this.nameOf,
     this.insets = EdgeInsets.zero,
   });
 
@@ -46,6 +47,9 @@ class MapView extends StatefulWidget {
   /// Draw capital dots for [active] countries; taps hit dots, not outlines.
   final bool capitals;
 
+  /// Study mode: hovering (or tapping, on touch) a country shows its name.
+  final String Function(String id)? nameOf;
+
   /// Space covered by overlays (prompt bar), kept clear when framing.
   final EdgeInsets insets;
 
@@ -56,6 +60,9 @@ class MapView extends StatefulWidget {
 class MapViewState extends State<MapView> {
   final _transform = TransformationController();
   final _hovered = ValueNotifier<String?>(null);
+
+  /// Name label for study mode, at a viewport position.
+  final _label = ValueNotifier<(String, Offset)?>(null);
   Size? _viewport;
   Rect? _framed;
 
@@ -83,6 +90,7 @@ class MapViewState extends State<MapView> {
   void dispose() {
     _transform.dispose();
     _hovered.dispose();
+    _label.dispose();
     super.dispose();
   }
 
@@ -114,21 +122,33 @@ class MapViewState extends State<MapView> {
             hovered: _hovered,
           ),
         );
-        if (widget.onTap != null) {
+        final nameOf = widget.nameOf;
+        void point(Offset local) {
+          final hit = _hit(local);
+          final id = hit?.inQuiz ?? false ? hit!.id : null;
+          _hovered.value = id;
+          if (nameOf != null) {
+            _label.value = id == null ? null : (nameOf(id), MatrixUtils.transformPoint(_transform.value, local));
+          }
+        }
+
+        void leave() {
+          _hovered.value = null;
+          _label.value = null;
+        }
+
+        if (widget.onTap != null || nameOf != null) {
           canvas = MouseRegion(
-            cursor: SystemMouseCursors.click,
-            onHover: (e) {
-              final hit = _hit(e.localPosition);
-              _hovered.value = hit?.inQuiz ?? false ? hit!.id : null;
-            },
-            onExit: (_) => _hovered.value = null,
+            cursor: widget.onTap != null ? SystemMouseCursors.click : MouseCursor.defer,
+            onHover: (e) => point(e.localPosition),
+            onExit: (_) => leave(),
             child: GestureDetector(
-              onTapUp: (d) => widget.onTap!(_hit(d.localPosition)),
+              onTapUp: (d) => widget.onTap != null ? widget.onTap!(_hit(d.localPosition)) : point(d.localPosition),
               child: canvas,
             ),
           );
         }
-        return InteractiveViewer(
+        final viewer = InteractiveViewer(
           transformationController: _transform,
           constrained: false,
           minScale: 0.05,
@@ -137,6 +157,43 @@ class MapViewState extends State<MapView> {
           panEnabled: widget.interactive,
           scaleEnabled: widget.interactive,
           child: canvas,
+        );
+        if (nameOf == null) return viewer;
+        return Stack(
+          children: [
+            Positioned.fill(child: viewer),
+            ValueListenableBuilder(
+              valueListenable: _label,
+              builder: (context, label, _) {
+                if (label == null) return const SizedBox.shrink();
+                final (name, at) = label;
+                // Above the pointer, nudged inside the map's edges.
+                return Positioned(
+                  left: (at.dx - 80).clamp(Space.s, viewport.width - 160 - Space.s),
+                  top: (at.dy - 44).clamp(Space.s, viewport.height - 36),
+                  width: 160,
+                  child: IgnorePointer(
+                    child: Center(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: Space.m, vertical: Space.xs + 2),
+                        decoration: BoxDecoration(
+                          color: p.label,
+                          borderRadius: BorderRadius.circular(Radii.control),
+                          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.15), blurRadius: 10, offset: const Offset(0, 3))],
+                        ),
+                        child: Text(
+                          name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyles.footnote.copyWith(color: p.background, fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ],
         );
       }),
     );
