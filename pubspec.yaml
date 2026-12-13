@@ -1,0 +1,30 @@
+name: geo_quiz
+description: "Learn and quiz world geography: maps, capitals and flags."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  go_router: ^18.2.0
+  material_ui: ^1.1.0
+  vector_graphics: ^1.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  vector_graphics_compiler: ^1.3.8
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/
+    - path: assets/flags/
+      transformers:
+        - package: vector_graphics_compiler
+          # The overdraw optimizer never finishes on Mexico's flag.
+          args: ['--no-optimize-overdraw']

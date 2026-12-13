@@ -1,0 +1,56 @@
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../features/flags/flag_quiz_screen.dart';
+import '../features/flags/flags_screen.dart';
+import '../features/home/home_screen.dart';
+import '../quiz/mode_spec.dart';
+import 'shell.dart';
+import 'theme/motion.dart';
+
+GoRouter buildRouter() => GoRouter(
+      routes: [
+        StatefulShellRoute.indexedStack(
+          builder: (context, state, shell) => AppShell(shell: shell),
+          branches: [
+            StatefulShellBranch(routes: [GoRoute(path: '/', builder: (_, _) => const HomeScreen())]),
+            StatefulShellBranch(routes: [GoRoute(path: '/flags', builder: (_, _) => const FlagsScreen())]),
+          ],
+        ),
+        // Quizzes sit above the shell, so the tab bar or sidebar is hidden.
+        GoRoute(
+          path: '/quiz/:mode',
+          pageBuilder: (context, state) => _springPage(
+            state,
+            FlagQuizScreen(
+              mode: QuizMode.values.byName(state.pathParameters['mode']!),
+              continent: state.uri.queryParameters['continent'],
+            ),
+          ),
+        ),
+      ],
+    );
+
+/// Rises a short distance on a spring while fading in. Transform and opacity only.
+Page<void> _springPage(GoRouterState state, Widget child) => CustomTransitionPage(
+      key: state.pageKey,
+      transitionDuration: Timing.route,
+      reverseTransitionDuration: const Duration(milliseconds: 260),
+      child: child,
+      transitionsBuilder: (context, animation, _, child) {
+        final fade = CurvedAnimation(parent: animation, curve: const Interval(0, 0.45), reverseCurve: Curves.easeIn);
+        if (reduceMotion(context)) return FadeTransition(opacity: fade, child: child);
+        final rise = CurvedAnimation(
+          parent: animation,
+          curve: SpringCurve(AppSprings.smooth, Timing.route),
+          reverseCurve: Curves.easeInCubic,
+        );
+        return FadeTransition(
+          opacity: fade,
+          child: SlideTransition(
+            position: Tween(begin: const Offset(0, 0.05), end: Offset.zero).animate(rise),
+            child: child,
+          ),
+        );
+      },
+    );

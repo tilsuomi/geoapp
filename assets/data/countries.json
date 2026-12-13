@@ -1,0 +1,3167 @@
+[
+ {
+  "id": "AFG",
+  "name": "Afghanistan",
+  "aliases": [
+   "Afghanistan",
+   "Islamic Republic of Afghanistan"
+  ],
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "capitals": [
+   "Kabul"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "af.svg"
+ },
+ {
+  "id": "ALB",
+  "name": "Albania",
+  "aliases": [
+   "Albania",
+   "Republic of Albania"
+  ],
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "capitals": [
+   "Tirana"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "al.svg"
+ },
+ {
+  "id": "DZA",
+  "name": "Algeria",
+  "aliases": [
+   "Algeria",
+   "People's Democratic Republic of Algeria"
+  ],
+  "continent": "Africa",
+  "subregion": "Northern Africa",
+  "capitals": [
+   "Algiers"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "dz.svg"
+ },
+ {
+  "id": "AND",
+  "name": "Andorra",
+  "aliases": [
+   "Andorra",
+   "Principality of Andorra"
+  ],
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "capitals": [
+   "Andorra la Vella"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "ad.svg"
+ },
+ {
+  "id": "AGO",
+  "name": "Angola",
+  "aliases": [
+   "Angola",
+   "Republic of Angola"
+  ],
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "capitals": [
+   "Luanda"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ao.svg"
+ },
+ {
+  "id": "ATG",
+  "name": "Antigua and Barbuda",
+  "aliases": [
+   "Antigua and Barbuda",
+   "Antigua"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "capitals": [
+   "Saint John's"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ag.svg"
+ },
+ {
+  "id": "ARG",
+  "name": "Argentina",
+  "aliases": [
+   "Argentina",
+   "Argentine Republic"
+  ],
+  "continent": "South America",
+  "subregion": "South America",
+  "capitals": [
+   "Buenos Aires"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ar.svg"
+ },
+ {
+  "id": "ARM",
+  "name": "Armenia",
+  "aliases": [
+   "Armenia",
+   "Republic of Armenia"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "capitals": [
+   "Yerevan"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "am.svg"
+ },
+ {
+  "id": "AUS",
+  "name": "Australia",
+  "aliases": [
+   "Australia",
+   "Commonwealth of Australia"
+  ],
+  "continent": "Oceania",
+  "subregion": "Australia and New Zealand",
+  "capitals": [
+   "Canberra"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "au.svg"
+ },
+ {
+  "id": "AUT",
+  "name": "Austria",
+  "aliases": [
+   "Austria",
+   "Republic of Austria"
+  ],
+  "continent": "Europe",
+  "subregion": "Central Europe",
+  "capitals": [
+   "Vienna"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "at.svg"
+ },
+ {
+  "id": "AZE",
+  "name": "Azerbaijan",
+  "aliases": [
+   "Azerbaijan",
+   "Republic of Azerbaijan"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "capitals": [
+   "Baku"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "az.svg"
+ },
+ {
+  "id": "BHS",
+  "name": "Bahamas",
+  "aliases": [
+   "Bahamas",
+   "Commonwealth of the Bahamas"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "capitals": [
+   "Nassau"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "bs.svg"
+ },
+ {
+  "id": "BHR",
+  "name": "Bahrain",
+  "aliases": [
+   "Bahrain",
+   "Kingdom of Bahrain"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "capitals": [
+   "Manama"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "bh.svg"
+ },
+ {
+  "id": "BGD",
+  "name": "Bangladesh",
+  "aliases": [
+   "Bangladesh",
+   "People's Republic of Bangladesh"
+  ],
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "capitals": [
+   "Dhaka"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "bd.svg"
+ },
+ {
+  "id": "BRB",
+  "name": "Barbados",
+  "aliases": [
+   "Barbados"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "capitals": [
+   "Bridgetown"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "bb.svg"
+ },
+ {
+  "id": "BLR",
+  "name": "Belarus",
+  "aliases": [
+   "Belarus",
+   "Republic of Belarus"
+  ],
+  "continent": "Europe",
+  "subregion": "Eastern Europe",
+  "capitals": [
+   "Minsk"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "by.svg"
+ },
+ {
+  "id": "BEL",
+  "name": "Belgium",
+  "aliases": [
+   "Belgium",
+   "Kingdom of Belgium"
+  ],
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "capitals": [
+   "Brussels"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "be.svg"
+ },
+ {
+  "id": "BLZ",
+  "name": "Belize",
+  "aliases": [
+   "Belize"
+  ],
+  "continent": "North America",
+  "subregion": "Central America",
+  "capitals": [
+   "Belmopan"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "bz.svg"
+ },
+ {
+  "id": "BEN",
+  "name": "Benin",
+  "aliases": [
+   "Benin",
+   "Republic of Benin"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "capitals": [
+   "Porto-Novo"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "bj.svg"
+ },
+ {
+  "id": "BTN",
+  "name": "Bhutan",
+  "aliases": [
+   "Bhutan",
+   "Kingdom of Bhutan"
+  ],
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "capitals": [
+   "Thimphu"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "bt.svg"
+ },
+ {
+  "id": "BOL",
+  "name": "Bolivia",
+  "aliases": [
+   "Bolivia",
+   "Plurinational State of Bolivia"
+  ],
+  "continent": "South America",
+  "subregion": "South America",
+  "capitals": [
+   "Sucre"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "bo.svg"
+ },
+ {
+  "id": "BIH",
+  "name": "Bosnia and Herzegovina",
+  "aliases": [
+   "Bosnia and Herzegovina",
+   "Bosnia"
+  ],
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "capitals": [
+   "Sarajevo"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ba.svg"
+ },
+ {
+  "id": "BWA",
+  "name": "Botswana",
+  "aliases": [
+   "Botswana",
+   "Republic of Botswana"
+  ],
+  "continent": "Africa",
+  "subregion": "Southern Africa",
+  "capitals": [
+   "Gaborone"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "bw.svg"
+ },
+ {
+  "id": "BRA",
+  "name": "Brazil",
+  "aliases": [
+   "Brazil",
+   "Federative Republic of Brazil"
+  ],
+  "continent": "South America",
+  "subregion": "South America",
+  "capitals": [
+   "Brasília"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "br.svg"
+ },
+ {
+  "id": "BRN",
+  "name": "Brunei",
+  "aliases": [
+   "Brunei",
+   "Nation of Brunei, Abode of Peace"
+  ],
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "capitals": [
+   "Bandar Seri Begawan"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "bn.svg"
+ },
+ {
+  "id": "BGR",
+  "name": "Bulgaria",
+  "aliases": [
+   "Bulgaria",
+   "Republic of Bulgaria"
+  ],
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "capitals": [
+   "Sofia"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "bg.svg"
+ },
+ {
+  "id": "BFA",
+  "name": "Burkina Faso",
+  "aliases": [
+   "Burkina Faso"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "capitals": [
+   "Ouagadougou"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "bf.svg"
+ },
+ {
+  "id": "BDI",
+  "name": "Burundi",
+  "aliases": [
+   "Burundi",
+   "Republic of Burundi"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "capitals": [
+   "Gitega"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "bi.svg"
+ },
+ {
+  "id": "KHM",
+  "name": "Cambodia",
+  "aliases": [
+   "Cambodia",
+   "Kingdom of Cambodia"
+  ],
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "capitals": [
+   "Phnom Penh"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "kh.svg"
+ },
+ {
+  "id": "CMR",
+  "name": "Cameroon",
+  "aliases": [
+   "Cameroon",
+   "Republic of Cameroon"
+  ],
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "capitals": [
+   "Yaoundé"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "cm.svg"
+ },
+ {
+  "id": "CAN",
+  "name": "Canada",
+  "aliases": [
+   "Canada"
+  ],
+  "continent": "North America",
+  "subregion": "North America",
+  "capitals": [
+   "Ottawa"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ca.svg"
+ },
+ {
+  "id": "CPV",
+  "name": "Cape Verde",
+  "aliases": [
+   "Cape Verde",
+   "Republic of Cabo Verde",
+   "Cabo Verde"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "capitals": [
+   "Praia"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "cv.svg"
+ },
+ {
+  "id": "CAF",
+  "name": "Central African Republic",
+  "aliases": [
+   "Central African Republic",
+   "CAR"
+  ],
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "capitals": [
+   "Bangui"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "cf.svg"
+ },
+ {
+  "id": "TCD",
+  "name": "Chad",
+  "aliases": [
+   "Chad",
+   "Republic of Chad"
+  ],
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "capitals": [
+   "N'Djamena"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "td.svg"
+ },
+ {
+  "id": "CHL",
+  "name": "Chile",
+  "aliases": [
+   "Chile",
+   "Republic of Chile"
+  ],
+  "continent": "South America",
+  "subregion": "South America",
+  "capitals": [
+   "Santiago"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "cl.svg"
+ },
+ {
+  "id": "CHN",
+  "name": "China",
+  "aliases": [
+   "China",
+   "People's Republic of China"
+  ],
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "capitals": [
+   "Beijing"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "cn.svg"
+ },
+ {
+  "id": "COL",
+  "name": "Colombia",
+  "aliases": [
+   "Colombia",
+   "Republic of Colombia"
+  ],
+  "continent": "South America",
+  "subregion": "South America",
+  "capitals": [
+   "Bogotá"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "co.svg"
+ },
+ {
+  "id": "COM",
+  "name": "Comoros",
+  "aliases": [
+   "Comoros",
+   "Union of the Comoros"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "capitals": [
+   "Moroni"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "km.svg"
+ },
+ {
+  "id": "COG",
+  "name": "Congo",
+  "aliases": [
+   "Congo",
+   "Republic of the Congo",
+   "Republic of Congo",
+   "Congo-Brazzaville"
+  ],
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "capitals": [
+   "Brazzaville"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "cg.svg"
+ },
+ {
+  "id": "CRI",
+  "name": "Costa Rica",
+  "aliases": [
+   "Costa Rica",
+   "Republic of Costa Rica"
+  ],
+  "continent": "North America",
+  "subregion": "Central America",
+  "capitals": [
+   "San José"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "cr.svg"
+ },
+ {
+  "id": "HRV",
+  "name": "Croatia",
+  "aliases": [
+   "Croatia",
+   "Republic of Croatia"
+  ],
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "capitals": [
+   "Zagreb"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "hr.svg"
+ },
+ {
+  "id": "CUB",
+  "name": "Cuba",
+  "aliases": [
+   "Cuba",
+   "Republic of Cuba"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "capitals": [
+   "Havana"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "cu.svg"
+ },
+ {
+  "id": "CYP",
+  "name": "Cyprus",
+  "aliases": [
+   "Cyprus",
+   "Republic of Cyprus"
+  ],
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "capitals": [
+   "Nicosia"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "cy.svg"
+ },
+ {
+  "id": "CZE",
+  "name": "Czechia",
+  "aliases": [
+   "Czechia",
+   "Czech Republic"
+  ],
+  "continent": "Europe",
+  "subregion": "Central Europe",
+  "capitals": [
+   "Prague"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "cz.svg"
+ },
+ {
+  "id": "DNK",
+  "name": "Denmark",
+  "aliases": [
+   "Denmark",
+   "Kingdom of Denmark"
+  ],
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "capitals": [
+   "Copenhagen"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "dk.svg"
+ },
+ {
+  "id": "DJI",
+  "name": "Djibouti",
+  "aliases": [
+   "Djibouti",
+   "Republic of Djibouti"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "capitals": [
+   "Djibouti"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "dj.svg"
+ },
+ {
+  "id": "DMA",
+  "name": "Dominica",
+  "aliases": [
+   "Dominica",
+   "Commonwealth of Dominica"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "capitals": [
+   "Roseau"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "dm.svg"
+ },
+ {
+  "id": "DOM",
+  "name": "Dominican Republic",
+  "aliases": [
+   "Dominican Republic"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "capitals": [
+   "Santo Domingo"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "do.svg"
+ },
+ {
+  "id": "COD",
+  "name": "DR Congo",
+  "aliases": [
+   "DR Congo",
+   "Democratic Republic of the Congo",
+   "DRC",
+   "Democratic Republic of Congo",
+   "Congo-Kinshasa"
+  ],
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "capitals": [
+   "Kinshasa"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "cd.svg"
+ },
+ {
+  "id": "ECU",
+  "name": "Ecuador",
+  "aliases": [
+   "Ecuador",
+   "Republic of Ecuador"
+  ],
+  "continent": "South America",
+  "subregion": "South America",
+  "capitals": [
+   "Quito"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ec.svg"
+ },
+ {
+  "id": "EGY",
+  "name": "Egypt",
+  "aliases": [
+   "Egypt",
+   "Arab Republic of Egypt"
+  ],
+  "continent": "Africa",
+  "subregion": "Northern Africa",
+  "capitals": [
+   "Cairo"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "eg.svg"
+ },
+ {
+  "id": "SLV",
+  "name": "El Salvador",
+  "aliases": [
+   "El Salvador",
+   "Republic of El Salvador"
+  ],
+  "continent": "North America",
+  "subregion": "Central America",
+  "capitals": [
+   "San Salvador"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "sv.svg"
+ },
+ {
+  "id": "GNQ",
+  "name": "Equatorial Guinea",
+  "aliases": [
+   "Equatorial Guinea",
+   "Republic of Equatorial Guinea"
+  ],
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "capitals": [
+   "Ciudad de la Paz"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "gq.svg"
+ },
+ {
+  "id": "ERI",
+  "name": "Eritrea",
+  "aliases": [
+   "Eritrea",
+   "State of Eritrea"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "capitals": [
+   "Asmara"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "er.svg"
+ },
+ {
+  "id": "EST",
+  "name": "Estonia",
+  "aliases": [
+   "Estonia",
+   "Republic of Estonia"
+  ],
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "capitals": [
+   "Tallinn"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ee.svg"
+ },
+ {
+  "id": "SWZ",
+  "name": "Eswatini",
+  "aliases": [
+   "Eswatini",
+   "Kingdom of Eswatini",
+   "Swaziland"
+  ],
+  "continent": "Africa",
+  "subregion": "Southern Africa",
+  "capitals": [
+   "Lobamba"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "sz.svg"
+ },
+ {
+  "id": "ETH",
+  "name": "Ethiopia",
+  "aliases": [
+   "Ethiopia",
+   "Federal Democratic Republic of Ethiopia"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "capitals": [
+   "Addis Ababa"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "et.svg"
+ },
+ {
+  "id": "FJI",
+  "name": "Fiji",
+  "aliases": [
+   "Fiji",
+   "Republic of Fiji"
+  ],
+  "continent": "Oceania",
+  "subregion": "Melanesia",
+  "capitals": [
+   "Suva"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "fj.svg"
+ },
+ {
+  "id": "FIN",
+  "name": "Finland",
+  "aliases": [
+   "Finland",
+   "Republic of Finland"
+  ],
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "capitals": [
+   "Helsinki"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "fi.svg"
+ },
+ {
+  "id": "FRA",
+  "name": "France",
+  "aliases": [
+   "France",
+   "French Republic"
+  ],
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "capitals": [
+   "Paris"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "fr.svg"
+ },
+ {
+  "id": "GAB",
+  "name": "Gabon",
+  "aliases": [
+   "Gabon",
+   "Gabonese Republic"
+  ],
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "capitals": [
+   "Libreville"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ga.svg"
+ },
+ {
+  "id": "GMB",
+  "name": "Gambia",
+  "aliases": [
+   "Gambia",
+   "Republic of the Gambia"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "capitals": [
+   "Banjul"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "gm.svg"
+ },
+ {
+  "id": "GEO",
+  "name": "Georgia",
+  "aliases": [
+   "Georgia"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "capitals": [
+   "Tbilisi"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ge.svg"
+ },
+ {
+  "id": "DEU",
+  "name": "Germany",
+  "aliases": [
+   "Germany",
+   "Federal Republic of Germany"
+  ],
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "capitals": [
+   "Berlin"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "de.svg"
+ },
+ {
+  "id": "GHA",
+  "name": "Ghana",
+  "aliases": [
+   "Ghana",
+   "Republic of Ghana"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "capitals": [
+   "Accra"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "gh.svg"
+ },
+ {
+  "id": "GRC",
+  "name": "Greece",
+  "aliases": [
+   "Greece",
+   "Hellenic Republic"
+  ],
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "capitals": [
+   "Athens"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "gr.svg"
+ },
+ {
+  "id": "GRD",
+  "name": "Grenada",
+  "aliases": [
+   "Grenada"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "capitals": [
+   "St. George's"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "gd.svg"
+ },
+ {
+  "id": "GTM",
+  "name": "Guatemala",
+  "aliases": [
+   "Guatemala",
+   "Republic of Guatemala"
+  ],
+  "continent": "North America",
+  "subregion": "Central America",
+  "capitals": [
+   "Guatemala City"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "gt.svg"
+ },
+ {
+  "id": "GIN",
+  "name": "Guinea",
+  "aliases": [
+   "Guinea",
+   "Republic of Guinea"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "capitals": [
+   "Conakry"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "gn.svg"
+ },
+ {
+  "id": "GNB",
+  "name": "Guinea-Bissau",
+  "aliases": [
+   "Guinea-Bissau",
+   "Republic of Guinea-Bissau"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "capitals": [
+   "Bissau"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "gw.svg"
+ },
+ {
+  "id": "GUY",
+  "name": "Guyana",
+  "aliases": [
+   "Guyana",
+   "Co-operative Republic of Guyana"
+  ],
+  "continent": "South America",
+  "subregion": "South America",
+  "capitals": [
+   "Georgetown"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "gy.svg"
+ },
+ {
+  "id": "HTI",
+  "name": "Haiti",
+  "aliases": [
+   "Haiti",
+   "Republic of Haiti"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "capitals": [
+   "Port-au-Prince"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ht.svg"
+ },
+ {
+  "id": "HND",
+  "name": "Honduras",
+  "aliases": [
+   "Honduras",
+   "Republic of Honduras"
+  ],
+  "continent": "North America",
+  "subregion": "Central America",
+  "capitals": [
+   "Tegucigalpa"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "hn.svg"
+ },
+ {
+  "id": "HUN",
+  "name": "Hungary",
+  "aliases": [
+   "Hungary"
+  ],
+  "continent": "Europe",
+  "subregion": "Central Europe",
+  "capitals": [
+   "Budapest"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "hu.svg"
+ },
+ {
+  "id": "ISL",
+  "name": "Iceland",
+  "aliases": [
+   "Iceland"
+  ],
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "capitals": [
+   "Reykjavik"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "is.svg"
+ },
+ {
+  "id": "IND",
+  "name": "India",
+  "aliases": [
+   "India",
+   "Republic of India"
+  ],
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "capitals": [
+   "New Delhi"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "in.svg"
+ },
+ {
+  "id": "IDN",
+  "name": "Indonesia",
+  "aliases": [
+   "Indonesia",
+   "Republic of Indonesia"
+  ],
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "capitals": [
+   "Jakarta"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "id.svg"
+ },
+ {
+  "id": "IRN",
+  "name": "Iran",
+  "aliases": [
+   "Iran",
+   "Islamic Republic of Iran"
+  ],
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "capitals": [
+   "Tehran"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ir.svg"
+ },
+ {
+  "id": "IRQ",
+  "name": "Iraq",
+  "aliases": [
+   "Iraq",
+   "Republic of Iraq"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "capitals": [
+   "Baghdad"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "iq.svg"
+ },
+ {
+  "id": "IRL",
+  "name": "Ireland",
+  "aliases": [
+   "Ireland",
+   "Republic of Ireland"
+  ],
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "capitals": [
+   "Dublin"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ie.svg"
+ },
+ {
+  "id": "ISR",
+  "name": "Israel",
+  "aliases": [
+   "Israel",
+   "State of Israel"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "capitals": [
+   "Jerusalem"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "il.svg"
+ },
+ {
+  "id": "ITA",
+  "name": "Italy",
+  "aliases": [
+   "Italy",
+   "Italian Republic"
+  ],
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "capitals": [
+   "Rome"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "it.svg"
+ },
+ {
+  "id": "CIV",
+  "name": "Ivory Coast",
+  "aliases": [
+   "Ivory Coast",
+   "Republic of Côte d'Ivoire",
+   "Cote d'Ivoire"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "capitals": [
+   "Yamoussoukro"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ci.svg"
+ },
+ {
+  "id": "JAM",
+  "name": "Jamaica",
+  "aliases": [
+   "Jamaica"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "capitals": [
+   "Kingston"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "jm.svg"
+ },
+ {
+  "id": "JPN",
+  "name": "Japan",
+  "aliases": [
+   "Japan"
+  ],
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "capitals": [
+   "Tokyo"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "jp.svg"
+ },
+ {
+  "id": "JOR",
+  "name": "Jordan",
+  "aliases": [
+   "Jordan",
+   "Hashemite Kingdom of Jordan"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "capitals": [
+   "Amman"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "jo.svg"
+ },
+ {
+  "id": "KAZ",
+  "name": "Kazakhstan",
+  "aliases": [
+   "Kazakhstan",
+   "Republic of Kazakhstan"
+  ],
+  "continent": "Asia",
+  "subregion": "Central Asia",
+  "capitals": [
+   "Astana"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "kz.svg"
+ },
+ {
+  "id": "KEN",
+  "name": "Kenya",
+  "aliases": [
+   "Kenya",
+   "Republic of Kenya"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "capitals": [
+   "Nairobi"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ke.svg"
+ },
+ {
+  "id": "KIR",
+  "name": "Kiribati",
+  "aliases": [
+   "Kiribati",
+   "Independent and Sovereign Republic of Kiribati"
+  ],
+  "continent": "Oceania",
+  "subregion": "Micronesia",
+  "capitals": [
+   "South Tarawa"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ki.svg"
+ },
+ {
+  "id": "UNK",
+  "name": "Kosovo",
+  "aliases": [
+   "Kosovo",
+   "Republic of Kosovo"
+  ],
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "capitals": [
+   "Pristina"
+  ],
+  "landlocked": true,
+  "status": "partial",
+  "flag": "xk.svg"
+ },
+ {
+  "id": "KWT",
+  "name": "Kuwait",
+  "aliases": [
+   "Kuwait",
+   "State of Kuwait"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "capitals": [
+   "Kuwait City"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "kw.svg"
+ },
+ {
+  "id": "KGZ",
+  "name": "Kyrgyzstan",
+  "aliases": [
+   "Kyrgyzstan",
+   "Kyrgyz Republic"
+  ],
+  "continent": "Asia",
+  "subregion": "Central Asia",
+  "capitals": [
+   "Bishkek"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "kg.svg"
+ },
+ {
+  "id": "LAO",
+  "name": "Laos",
+  "aliases": [
+   "Laos",
+   "Lao People's Democratic Republic"
+  ],
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "capitals": [
+   "Vientiane"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "la.svg"
+ },
+ {
+  "id": "LVA",
+  "name": "Latvia",
+  "aliases": [
+   "Latvia",
+   "Republic of Latvia"
+  ],
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "capitals": [
+   "Riga"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "lv.svg"
+ },
+ {
+  "id": "LBN",
+  "name": "Lebanon",
+  "aliases": [
+   "Lebanon",
+   "Lebanese Republic"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "capitals": [
+   "Beirut"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "lb.svg"
+ },
+ {
+  "id": "LSO",
+  "name": "Lesotho",
+  "aliases": [
+   "Lesotho",
+   "Kingdom of Lesotho"
+  ],
+  "continent": "Africa",
+  "subregion": "Southern Africa",
+  "capitals": [
+   "Maseru"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "ls.svg"
+ },
+ {
+  "id": "LBR",
+  "name": "Liberia",
+  "aliases": [
+   "Liberia",
+   "Republic of Liberia"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "capitals": [
+   "Monrovia"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "lr.svg"
+ },
+ {
+  "id": "LBY",
+  "name": "Libya",
+  "aliases": [
+   "Libya",
+   "State of Libya"
+  ],
+  "continent": "Africa",
+  "subregion": "Northern Africa",
+  "capitals": [
+   "Tripoli"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ly.svg"
+ },
+ {
+  "id": "LIE",
+  "name": "Liechtenstein",
+  "aliases": [
+   "Liechtenstein",
+   "Principality of Liechtenstein"
+  ],
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "capitals": [
+   "Vaduz"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "li.svg"
+ },
+ {
+  "id": "LTU",
+  "name": "Lithuania",
+  "aliases": [
+   "Lithuania",
+   "Republic of Lithuania"
+  ],
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "capitals": [
+   "Vilnius"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "lt.svg"
+ },
+ {
+  "id": "LUX",
+  "name": "Luxembourg",
+  "aliases": [
+   "Luxembourg",
+   "Grand Duchy of Luxembourg"
+  ],
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "capitals": [
+   "Luxembourg"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "lu.svg"
+ },
+ {
+  "id": "MDG",
+  "name": "Madagascar",
+  "aliases": [
+   "Madagascar",
+   "Republic of Madagascar"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "capitals": [
+   "Antananarivo"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "mg.svg"
+ },
+ {
+  "id": "MWI",
+  "name": "Malawi",
+  "aliases": [
+   "Malawi",
+   "Republic of Malawi"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "capitals": [
+   "Lilongwe"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "mw.svg"
+ },
+ {
+  "id": "MYS",
+  "name": "Malaysia",
+  "aliases": [
+   "Malaysia"
+  ],
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "capitals": [
+   "Kuala Lumpur"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "my.svg"
+ },
+ {
+  "id": "MDV",
+  "name": "Maldives",
+  "aliases": [
+   "Maldives",
+   "Republic of the Maldives"
+  ],
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "capitals": [
+   "Malé"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "mv.svg"
+ },
+ {
+  "id": "MLI",
+  "name": "Mali",
+  "aliases": [
+   "Mali",
+   "Republic of Mali"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "capitals": [
+   "Bamako"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "ml.svg"
+ },
+ {
+  "id": "MLT",
+  "name": "Malta",
+  "aliases": [
+   "Malta",
+   "Republic of Malta"
+  ],
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "capitals": [
+   "Valletta"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "mt.svg"
+ },
+ {
+  "id": "MHL",
+  "name": "Marshall Islands",
+  "aliases": [
+   "Marshall Islands",
+   "Republic of the Marshall Islands"
+  ],
+  "continent": "Oceania",
+  "subregion": "Micronesia",
+  "capitals": [
+   "Majuro"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "mh.svg"
+ },
+ {
+  "id": "MRT",
+  "name": "Mauritania",
+  "aliases": [
+   "Mauritania",
+   "Islamic Republic of Mauritania"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "capitals": [
+   "Nouakchott"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "mr.svg"
+ },
+ {
+  "id": "MUS",
+  "name": "Mauritius",
+  "aliases": [
+   "Mauritius",
+   "Republic of Mauritius"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "capitals": [
+   "Port Louis"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "mu.svg"
+ },
+ {
+  "id": "MEX",
+  "name": "Mexico",
+  "aliases": [
+   "Mexico",
+   "United Mexican States"
+  ],
+  "continent": "North America",
+  "subregion": "North America",
+  "capitals": [
+   "Mexico City"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "mx.svg"
+ },
+ {
+  "id": "FSM",
+  "name": "Micronesia",
+  "aliases": [
+   "Micronesia",
+   "Federated States of Micronesia"
+  ],
+  "continent": "Oceania",
+  "subregion": "Micronesia",
+  "capitals": [
+   "Palikir"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "fm.svg"
+ },
+ {
+  "id": "MDA",
+  "name": "Moldova",
+  "aliases": [
+   "Moldova",
+   "Republic of Moldova"
+  ],
+  "continent": "Europe",
+  "subregion": "Eastern Europe",
+  "capitals": [
+   "Chișinău"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "md.svg"
+ },
+ {
+  "id": "MCO",
+  "name": "Monaco",
+  "aliases": [
+   "Monaco",
+   "Principality of Monaco"
+  ],
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "capitals": [
+   "Monaco"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "mc.svg"
+ },
+ {
+  "id": "MNG",
+  "name": "Mongolia",
+  "aliases": [
+   "Mongolia"
+  ],
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "capitals": [
+   "Ulan Bator"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "mn.svg"
+ },
+ {
+  "id": "MNE",
+  "name": "Montenegro",
+  "aliases": [
+   "Montenegro"
+  ],
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "capitals": [
+   "Podgorica"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "me.svg"
+ },
+ {
+  "id": "MAR",
+  "name": "Morocco",
+  "aliases": [
+   "Morocco",
+   "Kingdom of Morocco"
+  ],
+  "continent": "Africa",
+  "subregion": "Northern Africa",
+  "capitals": [
+   "Rabat"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ma.svg"
+ },
+ {
+  "id": "MOZ",
+  "name": "Mozambique",
+  "aliases": [
+   "Mozambique",
+   "Republic of Mozambique"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "capitals": [
+   "Maputo"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "mz.svg"
+ },
+ {
+  "id": "MMR",
+  "name": "Myanmar",
+  "aliases": [
+   "Myanmar",
+   "Republic of the Union of Myanmar",
+   "Burma"
+  ],
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "capitals": [
+   "Naypyidaw"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "mm.svg"
+ },
+ {
+  "id": "NAM",
+  "name": "Namibia",
+  "aliases": [
+   "Namibia",
+   "Republic of Namibia"
+  ],
+  "continent": "Africa",
+  "subregion": "Southern Africa",
+  "capitals": [
+   "Windhoek"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "na.svg"
+ },
+ {
+  "id": "NRU",
+  "name": "Nauru",
+  "aliases": [
+   "Nauru",
+   "Republic of Nauru"
+  ],
+  "continent": "Oceania",
+  "subregion": "Micronesia",
+  "capitals": [
+   "Yaren"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "nr.svg"
+ },
+ {
+  "id": "NPL",
+  "name": "Nepal",
+  "aliases": [
+   "Nepal",
+   "Federal Democratic Republic of Nepal"
+  ],
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "capitals": [
+   "Kathmandu"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "np.svg"
+ },
+ {
+  "id": "NLD",
+  "name": "Netherlands",
+  "aliases": [
+   "Netherlands",
+   "Kingdom of the Netherlands",
+   "Holland"
+  ],
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "capitals": [
+   "Amsterdam"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "nl.svg"
+ },
+ {
+  "id": "NZL",
+  "name": "New Zealand",
+  "aliases": [
+   "New Zealand",
+   "NZ"
+  ],
+  "continent": "Oceania",
+  "subregion": "Australia and New Zealand",
+  "capitals": [
+   "Wellington"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "nz.svg"
+ },
+ {
+  "id": "NIC",
+  "name": "Nicaragua",
+  "aliases": [
+   "Nicaragua",
+   "Republic of Nicaragua"
+  ],
+  "continent": "North America",
+  "subregion": "Central America",
+  "capitals": [
+   "Managua"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ni.svg"
+ },
+ {
+  "id": "NER",
+  "name": "Niger",
+  "aliases": [
+   "Niger",
+   "Republic of Niger"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "capitals": [
+   "Niamey"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "ne.svg"
+ },
+ {
+  "id": "NGA",
+  "name": "Nigeria",
+  "aliases": [
+   "Nigeria",
+   "Federal Republic of Nigeria"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "capitals": [
+   "Abuja"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ng.svg"
+ },
+ {
+  "id": "PRK",
+  "name": "North Korea",
+  "aliases": [
+   "North Korea",
+   "Democratic People's Republic of Korea",
+   "DPRK"
+  ],
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "capitals": [
+   "Pyongyang"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "kp.svg"
+ },
+ {
+  "id": "MKD",
+  "name": "North Macedonia",
+  "aliases": [
+   "North Macedonia",
+   "Republic of North Macedonia",
+   "Macedonia"
+  ],
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "capitals": [
+   "Skopje"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "mk.svg"
+ },
+ {
+  "id": "NOR",
+  "name": "Norway",
+  "aliases": [
+   "Norway",
+   "Kingdom of Norway"
+  ],
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "capitals": [
+   "Oslo"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "no.svg"
+ },
+ {
+  "id": "OMN",
+  "name": "Oman",
+  "aliases": [
+   "Oman",
+   "Sultanate of Oman"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "capitals": [
+   "Muscat"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "om.svg"
+ },
+ {
+  "id": "PAK",
+  "name": "Pakistan",
+  "aliases": [
+   "Pakistan",
+   "Islamic Republic of Pakistan"
+  ],
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "capitals": [
+   "Islamabad"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "pk.svg"
+ },
+ {
+  "id": "PLW",
+  "name": "Palau",
+  "aliases": [
+   "Palau",
+   "Republic of Palau"
+  ],
+  "continent": "Oceania",
+  "subregion": "Micronesia",
+  "capitals": [
+   "Ngerulmud"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "pw.svg"
+ },
+ {
+  "id": "PSE",
+  "name": "Palestine",
+  "aliases": [
+   "Palestine",
+   "State of Palestine"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "capitals": [
+   "Ramallah"
+  ],
+  "landlocked": false,
+  "status": "observer",
+  "flag": "ps.svg"
+ },
+ {
+  "id": "PAN",
+  "name": "Panama",
+  "aliases": [
+   "Panama",
+   "Republic of Panama"
+  ],
+  "continent": "North America",
+  "subregion": "Central America",
+  "capitals": [
+   "Panama City"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "pa.svg"
+ },
+ {
+  "id": "PNG",
+  "name": "Papua New Guinea",
+  "aliases": [
+   "Papua New Guinea",
+   "Independent State of Papua New Guinea",
+   "PNG"
+  ],
+  "continent": "Oceania",
+  "subregion": "Melanesia",
+  "capitals": [
+   "Port Moresby"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "pg.svg"
+ },
+ {
+  "id": "PRY",
+  "name": "Paraguay",
+  "aliases": [
+   "Paraguay",
+   "Republic of Paraguay"
+  ],
+  "continent": "South America",
+  "subregion": "South America",
+  "capitals": [
+   "Asunción"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "py.svg"
+ },
+ {
+  "id": "PER",
+  "name": "Peru",
+  "aliases": [
+   "Peru",
+   "Republic of Peru"
+  ],
+  "continent": "South America",
+  "subregion": "South America",
+  "capitals": [
+   "Lima"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "pe.svg"
+ },
+ {
+  "id": "PHL",
+  "name": "Philippines",
+  "aliases": [
+   "Philippines",
+   "Republic of the Philippines"
+  ],
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "capitals": [
+   "Manila"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ph.svg"
+ },
+ {
+  "id": "POL",
+  "name": "Poland",
+  "aliases": [
+   "Poland",
+   "Republic of Poland"
+  ],
+  "continent": "Europe",
+  "subregion": "Central Europe",
+  "capitals": [
+   "Warsaw"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "pl.svg"
+ },
+ {
+  "id": "PRT",
+  "name": "Portugal",
+  "aliases": [
+   "Portugal",
+   "Portuguese Republic"
+  ],
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "capitals": [
+   "Lisbon"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "pt.svg"
+ },
+ {
+  "id": "QAT",
+  "name": "Qatar",
+  "aliases": [
+   "Qatar",
+   "State of Qatar"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "capitals": [
+   "Doha"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "qa.svg"
+ },
+ {
+  "id": "ROU",
+  "name": "Romania",
+  "aliases": [
+   "Romania"
+  ],
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "capitals": [
+   "Bucharest"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ro.svg"
+ },
+ {
+  "id": "RUS",
+  "name": "Russia",
+  "aliases": [
+   "Russia",
+   "Russian Federation"
+  ],
+  "continent": "Europe",
+  "subregion": "Eastern Europe",
+  "capitals": [
+   "Moscow"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ru.svg"
+ },
+ {
+  "id": "RWA",
+  "name": "Rwanda",
+  "aliases": [
+   "Rwanda",
+   "Republic of Rwanda"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "capitals": [
+   "Kigali"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "rw.svg"
+ },
+ {
+  "id": "KNA",
+  "name": "Saint Kitts and Nevis",
+  "aliases": [
+   "Saint Kitts and Nevis",
+   "Federation of Saint Christopher and Nevis",
+   "Saint Kitts"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "capitals": [
+   "Basseterre"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "kn.svg"
+ },
+ {
+  "id": "LCA",
+  "name": "Saint Lucia",
+  "aliases": [
+   "Saint Lucia"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "capitals": [
+   "Castries"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "lc.svg"
+ },
+ {
+  "id": "VCT",
+  "name": "Saint Vincent and the Grenadines",
+  "aliases": [
+   "Saint Vincent and the Grenadines",
+   "Saint Vincent"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "capitals": [
+   "Kingstown"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "vc.svg"
+ },
+ {
+  "id": "WSM",
+  "name": "Samoa",
+  "aliases": [
+   "Samoa",
+   "Independent State of Samoa"
+  ],
+  "continent": "Oceania",
+  "subregion": "Polynesia",
+  "capitals": [
+   "Apia"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ws.svg"
+ },
+ {
+  "id": "SMR",
+  "name": "San Marino",
+  "aliases": [
+   "San Marino",
+   "Most Serene Republic of San Marino"
+  ],
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "capitals": [
+   "City of San Marino"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "sm.svg"
+ },
+ {
+  "id": "STP",
+  "name": "São Tomé and Príncipe",
+  "aliases": [
+   "São Tomé and Príncipe",
+   "Democratic Republic of São Tomé and Príncipe",
+   "Sao Tome",
+   "Sao Tome and Principe"
+  ],
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "capitals": [
+   "São Tomé"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "st.svg"
+ },
+ {
+  "id": "SAU",
+  "name": "Saudi Arabia",
+  "aliases": [
+   "Saudi Arabia",
+   "Kingdom of Saudi Arabia"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "capitals": [
+   "Riyadh"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "sa.svg"
+ },
+ {
+  "id": "SEN",
+  "name": "Senegal",
+  "aliases": [
+   "Senegal",
+   "Republic of Senegal"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "capitals": [
+   "Dakar"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "sn.svg"
+ },
+ {
+  "id": "SRB",
+  "name": "Serbia",
+  "aliases": [
+   "Serbia",
+   "Republic of Serbia"
+  ],
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "capitals": [
+   "Belgrade"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "rs.svg"
+ },
+ {
+  "id": "SYC",
+  "name": "Seychelles",
+  "aliases": [
+   "Seychelles",
+   "Republic of Seychelles"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "capitals": [
+   "Victoria"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "sc.svg"
+ },
+ {
+  "id": "SLE",
+  "name": "Sierra Leone",
+  "aliases": [
+   "Sierra Leone",
+   "Republic of Sierra Leone"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "capitals": [
+   "Freetown"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "sl.svg"
+ },
+ {
+  "id": "SGP",
+  "name": "Singapore",
+  "aliases": [
+   "Singapore",
+   "Republic of Singapore"
+  ],
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "capitals": [
+   "Singapore"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "sg.svg"
+ },
+ {
+  "id": "SVK",
+  "name": "Slovakia",
+  "aliases": [
+   "Slovakia",
+   "Slovak Republic"
+  ],
+  "continent": "Europe",
+  "subregion": "Central Europe",
+  "capitals": [
+   "Bratislava"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "sk.svg"
+ },
+ {
+  "id": "SVN",
+  "name": "Slovenia",
+  "aliases": [
+   "Slovenia",
+   "Republic of Slovenia"
+  ],
+  "continent": "Europe",
+  "subregion": "Central Europe",
+  "capitals": [
+   "Ljubljana"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "si.svg"
+ },
+ {
+  "id": "SLB",
+  "name": "Solomon Islands",
+  "aliases": [
+   "Solomon Islands"
+  ],
+  "continent": "Oceania",
+  "subregion": "Melanesia",
+  "capitals": [
+   "Honiara"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "sb.svg"
+ },
+ {
+  "id": "SOM",
+  "name": "Somalia",
+  "aliases": [
+   "Somalia",
+   "Federal Republic of Somalia"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "capitals": [
+   "Mogadishu"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "so.svg"
+ },
+ {
+  "id": "ZAF",
+  "name": "South Africa",
+  "aliases": [
+   "South Africa",
+   "Republic of South Africa"
+  ],
+  "continent": "Africa",
+  "subregion": "Southern Africa",
+  "capitals": [
+   "Pretoria",
+   "Bloemfontein",
+   "Cape Town"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "za.svg"
+ },
+ {
+  "id": "KOR",
+  "name": "South Korea",
+  "aliases": [
+   "South Korea",
+   "Republic of Korea",
+   "Korea"
+  ],
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "capitals": [
+   "Seoul"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "kr.svg"
+ },
+ {
+  "id": "SSD",
+  "name": "South Sudan",
+  "aliases": [
+   "South Sudan",
+   "Republic of South Sudan"
+  ],
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "capitals": [
+   "Juba"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "ss.svg"
+ },
+ {
+  "id": "ESP",
+  "name": "Spain",
+  "aliases": [
+   "Spain",
+   "Kingdom of Spain"
+  ],
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "capitals": [
+   "Madrid"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "es.svg"
+ },
+ {
+  "id": "LKA",
+  "name": "Sri Lanka",
+  "aliases": [
+   "Sri Lanka",
+   "Democratic Socialist Republic of Sri Lanka"
+  ],
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "capitals": [
+   "Colombo"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "lk.svg"
+ },
+ {
+  "id": "SDN",
+  "name": "Sudan",
+  "aliases": [
+   "Sudan",
+   "Republic of the Sudan"
+  ],
+  "continent": "Africa",
+  "subregion": "Northern Africa",
+  "capitals": [
+   "Khartoum"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "sd.svg"
+ },
+ {
+  "id": "SUR",
+  "name": "Suriname",
+  "aliases": [
+   "Suriname",
+   "Republic of Suriname"
+  ],
+  "continent": "South America",
+  "subregion": "South America",
+  "capitals": [
+   "Paramaribo"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "sr.svg"
+ },
+ {
+  "id": "SWE",
+  "name": "Sweden",
+  "aliases": [
+   "Sweden",
+   "Kingdom of Sweden"
+  ],
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "capitals": [
+   "Stockholm"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "se.svg"
+ },
+ {
+  "id": "CHE",
+  "name": "Switzerland",
+  "aliases": [
+   "Switzerland",
+   "Swiss Confederation"
+  ],
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "capitals": [
+   "Bern"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "ch.svg"
+ },
+ {
+  "id": "SYR",
+  "name": "Syria",
+  "aliases": [
+   "Syria",
+   "Syrian Arab Republic"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "capitals": [
+   "Damascus"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "sy.svg"
+ },
+ {
+  "id": "TWN",
+  "name": "Taiwan",
+  "aliases": [
+   "Taiwan",
+   "Republic of China (Taiwan)"
+  ],
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "capitals": [
+   "Taipei"
+  ],
+  "landlocked": false,
+  "status": "partial",
+  "flag": "tw.svg"
+ },
+ {
+  "id": "TJK",
+  "name": "Tajikistan",
+  "aliases": [
+   "Tajikistan",
+   "Republic of Tajikistan"
+  ],
+  "continent": "Asia",
+  "subregion": "Central Asia",
+  "capitals": [
+   "Dushanbe"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "tj.svg"
+ },
+ {
+  "id": "TZA",
+  "name": "Tanzania",
+  "aliases": [
+   "Tanzania",
+   "United Republic of Tanzania"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "capitals": [
+   "Dodoma"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "tz.svg"
+ },
+ {
+  "id": "THA",
+  "name": "Thailand",
+  "aliases": [
+   "Thailand",
+   "Kingdom of Thailand"
+  ],
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "capitals": [
+   "Bangkok"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "th.svg"
+ },
+ {
+  "id": "TLS",
+  "name": "Timor-Leste",
+  "aliases": [
+   "Timor-Leste",
+   "Democratic Republic of Timor-Leste",
+   "East Timor"
+  ],
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "capitals": [
+   "Dili"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "tl.svg"
+ },
+ {
+  "id": "TGO",
+  "name": "Togo",
+  "aliases": [
+   "Togo",
+   "Togolese Republic"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "capitals": [
+   "Lomé"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "tg.svg"
+ },
+ {
+  "id": "TON",
+  "name": "Tonga",
+  "aliases": [
+   "Tonga",
+   "Kingdom of Tonga"
+  ],
+  "continent": "Oceania",
+  "subregion": "Polynesia",
+  "capitals": [
+   "Nuku'alofa"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "to.svg"
+ },
+ {
+  "id": "TTO",
+  "name": "Trinidad and Tobago",
+  "aliases": [
+   "Trinidad and Tobago",
+   "Republic of Trinidad and Tobago",
+   "Trinidad"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "capitals": [
+   "Port of Spain"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "tt.svg"
+ },
+ {
+  "id": "TUN",
+  "name": "Tunisia",
+  "aliases": [
+   "Tunisia",
+   "Tunisian Republic"
+  ],
+  "continent": "Africa",
+  "subregion": "Northern Africa",
+  "capitals": [
+   "Tunis"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "tn.svg"
+ },
+ {
+  "id": "TUR",
+  "name": "Türkiye",
+  "aliases": [
+   "Türkiye",
+   "Republic of Türkiye",
+   "Turkey",
+   "Turkiye"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "capitals": [
+   "Ankara"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "tr.svg"
+ },
+ {
+  "id": "TKM",
+  "name": "Turkmenistan",
+  "aliases": [
+   "Turkmenistan"
+  ],
+  "continent": "Asia",
+  "subregion": "Central Asia",
+  "capitals": [
+   "Ashgabat"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "tm.svg"
+ },
+ {
+  "id": "TUV",
+  "name": "Tuvalu",
+  "aliases": [
+   "Tuvalu"
+  ],
+  "continent": "Oceania",
+  "subregion": "Polynesia",
+  "capitals": [
+   "Funafuti"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "tv.svg"
+ },
+ {
+  "id": "UGA",
+  "name": "Uganda",
+  "aliases": [
+   "Uganda",
+   "Republic of Uganda"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "capitals": [
+   "Kampala"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "ug.svg"
+ },
+ {
+  "id": "UKR",
+  "name": "Ukraine",
+  "aliases": [
+   "Ukraine"
+  ],
+  "continent": "Europe",
+  "subregion": "Eastern Europe",
+  "capitals": [
+   "Kyiv"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ua.svg"
+ },
+ {
+  "id": "ARE",
+  "name": "United Arab Emirates",
+  "aliases": [
+   "United Arab Emirates",
+   "UAE",
+   "Emirates"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "capitals": [
+   "Abu Dhabi"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ae.svg"
+ },
+ {
+  "id": "GBR",
+  "name": "United Kingdom",
+  "aliases": [
+   "United Kingdom",
+   "United Kingdom of Great Britain and Northern Ireland",
+   "UK",
+   "Great Britain",
+   "Britain"
+  ],
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "capitals": [
+   "London"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "gb.svg"
+ },
+ {
+  "id": "USA",
+  "name": "United States",
+  "aliases": [
+   "United States",
+   "United States of America",
+   "USA",
+   "US",
+   "America"
+  ],
+  "continent": "North America",
+  "subregion": "North America",
+  "capitals": [
+   "Washington D.C."
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us.svg"
+ },
+ {
+  "id": "URY",
+  "name": "Uruguay",
+  "aliases": [
+   "Uruguay",
+   "Oriental Republic of Uruguay"
+  ],
+  "continent": "South America",
+  "subregion": "South America",
+  "capitals": [
+   "Montevideo"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "uy.svg"
+ },
+ {
+  "id": "UZB",
+  "name": "Uzbekistan",
+  "aliases": [
+   "Uzbekistan",
+   "Republic of Uzbekistan"
+  ],
+  "continent": "Asia",
+  "subregion": "Central Asia",
+  "capitals": [
+   "Tashkent"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "uz.svg"
+ },
+ {
+  "id": "VUT",
+  "name": "Vanuatu",
+  "aliases": [
+   "Vanuatu",
+   "Republic of Vanuatu"
+  ],
+  "continent": "Oceania",
+  "subregion": "Melanesia",
+  "capitals": [
+   "Port Vila"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "vu.svg"
+ },
+ {
+  "id": "VAT",
+  "name": "Vatican City",
+  "aliases": [
+   "Vatican City",
+   "Vatican City State",
+   "Vatican",
+   "Holy See"
+  ],
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "capitals": [
+   "Vatican City"
+  ],
+  "landlocked": true,
+  "status": "observer",
+  "flag": "va.svg"
+ },
+ {
+  "id": "VEN",
+  "name": "Venezuela",
+  "aliases": [
+   "Venezuela",
+   "Bolivarian Republic of Venezuela"
+  ],
+  "continent": "South America",
+  "subregion": "South America",
+  "capitals": [
+   "Caracas"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ve.svg"
+ },
+ {
+  "id": "VNM",
+  "name": "Vietnam",
+  "aliases": [
+   "Vietnam",
+   "Socialist Republic of Vietnam",
+   "Viet Nam"
+  ],
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "capitals": [
+   "Hanoi"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "vn.svg"
+ },
+ {
+  "id": "YEM",
+  "name": "Yemen",
+  "aliases": [
+   "Yemen",
+   "Republic of Yemen"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "capitals": [
+   "Sana'a"
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "ye.svg"
+ },
+ {
+  "id": "ZMB",
+  "name": "Zambia",
+  "aliases": [
+   "Zambia",
+   "Republic of Zambia"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "capitals": [
+   "Lusaka"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "zm.svg"
+ },
+ {
+  "id": "ZWE",
+  "name": "Zimbabwe",
+  "aliases": [
+   "Zimbabwe",
+   "Republic of Zimbabwe"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "capitals": [
+   "Harare"
+  ],
+  "landlocked": true,
+  "status": "member",
+  "flag": "zw.svg"
+ }
+]
