@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../ui/pressable.dart';
+import 'theme/motion.dart';
 import 'theme/tokens.dart';
 
 typedef _Destination = ({String label, IconData icon, IconData selectedIcon});
@@ -44,8 +45,37 @@ class AppShell extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      for (final (i, d) in _destinations.indexed)
-                        _SidebarItem(destination: d, selected: i == shell.currentIndex, onTap: () => _select(i)),
+                      SizedBox(
+                        height: _destinations.length * _SidebarItem.height,
+                        child: Stack(
+                          children: [
+                            // One pill slides between items instead of each item lighting up.
+                            AnimatedPositioned(
+                              duration: const Duration(milliseconds: 420),
+                              curve: reduceMotion(context)
+                                  ? Curves.easeOut
+                                  : SpringCurve(AppSprings.snappy, const Duration(milliseconds: 420)),
+                              top: shell.currentIndex * _SidebarItem.height,
+                              left: 0,
+                              right: 0,
+                              height: _SidebarItem.height,
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  color: p.surfacePressed,
+                                  borderRadius: BorderRadius.circular(Radii.control),
+                                ),
+                              ),
+                            ),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                for (final (i, d) in _destinations.indexed)
+                                  _SidebarItem(destination: d, selected: i == shell.currentIndex, onTap: () => _select(i)),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -112,6 +142,8 @@ class _SidebarItem extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
+  static const height = 40.0;
+
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
@@ -119,13 +151,10 @@ class _SidebarItem extends StatelessWidget {
       onTap: onTap,
       semanticLabel: destination.label,
       pressedScale: 0.98,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 160),
-        padding: const EdgeInsets.symmetric(horizontal: Space.m, vertical: Space.s + 1),
-        decoration: BoxDecoration(
-          color: selected ? p.surfacePressed : Colors.transparent,
-          borderRadius: BorderRadius.circular(Radii.control),
-        ),
+      child: Container(
+        height: height,
+        padding: const EdgeInsets.symmetric(horizontal: Space.m),
+        color: Colors.transparent,
         child: Row(
           children: [
             Icon(selected ? destination.selectedIcon : destination.icon, size: 20, color: selected ? p.accent : p.secondaryLabel),
@@ -134,6 +163,53 @@ class _SidebarItem extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Branch container: keeps every tab alive, fades the newly selected one in.
+/// Opacity only, short; a tab switch should feel instant, not travel.
+class TabFade extends StatefulWidget {
+  const TabFade({super.key, required this.index, required this.children});
+
+  final int index;
+  final List<Widget> children;
+
+  @override
+  State<TabFade> createState() => _TabFadeState();
+}
+
+class _TabFadeState extends State<TabFade> with SingleTickerProviderStateMixin {
+  late final _fade = AnimationController(vsync: this, duration: const Duration(milliseconds: 200), value: 1);
+
+  @override
+  void didUpdateWidget(TabFade old) {
+    super.didUpdateWidget(old);
+    if (old.index != widget.index) _fade.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _fade.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final curved = CurvedAnimation(parent: _fade, curve: Curves.easeOut);
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        for (final (i, child) in widget.children.indexed)
+          Offstage(
+            offstage: i != widget.index,
+            child: TickerMode(
+              enabled: i == widget.index,
+              // Same wrapper for every branch so switching never rebuilds a tab's state.
+              child: FadeTransition(opacity: i == widget.index ? curved : kAlwaysCompleteAnimation, child: child),
+            ),
+          ),
+      ],
     );
   }
 }

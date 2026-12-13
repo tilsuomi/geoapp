@@ -21,7 +21,11 @@ class ListRow extends StatelessWidget {
       pressedScale: 0.985,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.m + 2),
-        decoration: BoxDecoration(color: p.surface, borderRadius: BorderRadius.circular(Radii.row)),
+        decoration: BoxDecoration(
+          color: p.surface,
+          borderRadius: BorderRadius.circular(Radii.row),
+          border: Border.all(color: p.separator, width: 0.5),
+        ),
         child: Row(
           children: [
             if (leading != null) ...[leading!, const SizedBox(width: Space.m)],
@@ -45,7 +49,7 @@ class ListRow extends StatelessWidget {
   }
 }
 
-/// Small uppercase-free section label above a group.
+/// Group label in tracked capitals, like an atlas legend.
 class SectionLabel extends StatelessWidget {
   const SectionLabel(this.text, {super.key});
 
@@ -54,6 +58,6 @@ class SectionLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(left: Space.xs, bottom: Space.s),
-        child: Text(text, style: TextStyles.footnote.copyWith(color: Palette.of(context).secondaryLabel, fontWeight: FontWeight.w600)),
+        child: Text(text.toUpperCase(), style: TextStyles.legend.copyWith(color: Palette.of(context).secondaryLabel)),
       );
 }

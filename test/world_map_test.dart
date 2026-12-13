@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:geo_quiz/core/data/graticule.dart';
 import 'package:geo_quiz/core/data/world_map.dart';
 
 void main() {
@@ -31,6 +32,13 @@ void main() {
     expect(map.byId['FRA']!.path.contains(paris), isTrue);
     expect(map.hitTestCapital(paris, 4)?.id, 'FRA');
     expect(map.hitTestCapital(map.byId['FRA']!.label, 40), isNull);
+  });
+
+  test('graticule projection matches the projected capitals', () {
+    for (final (id, lat, lon) in [('FRA', 48.86, 2.35), ('AUS', -35.28, 149.13), ('USA', 38.9, -77.01)]) {
+      final d = (equalEarth(lat, lon, map.size.height) - map.byId[id]!.capital!).distance;
+      expect(d, lessThan(3), reason: id);
+    }
   });
 
   test('framing a region ignores far-off territories', () {

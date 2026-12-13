@@ -34,6 +34,7 @@ class Palette {
     required this.mapLand,
     required this.mapMuted,
     required this.mapBorder,
+    required this.grid,
   });
 
   final Color background;
@@ -54,40 +55,47 @@ class Palette {
   final Color mapMuted;
   final Color mapBorder;
 
+  /// Latitude and longitude lines, and the atlas watermark behind pages.
+  final Color grid;
+
+  // Paper atlas: cream paper, blue-black ink, a pale sea, ocean-blue accent.
   static const light = Palette(
-    background: Color(0xFFF6F5F3),
-    surface: Color(0xFFFFFFFF),
-    surfacePressed: Color(0xFFEDEBE7),
-    label: Color(0xFF1C1B19),
-    secondaryLabel: Color(0xFF6B6862),
-    tertiaryLabel: Color(0xFFA19E97),
-    separator: Color(0xFFDCD9D3),
-    accent: Color(0xFF1F4FA8),
-    onAccent: Color(0xFFFFFFFF),
-    correct: Color(0xFF1E8A4C),
-    wrong: Color(0xFFC7362B),
-    mapWater: Color(0xFFEDF0F2),
-    mapLand: Color(0xFFDDD8CE),
-    mapMuted: Color(0xFFE8E5DF),
-    mapBorder: Color(0xFFF9F8F6),
+    background: Color(0xFFF2ECDF),
+    surface: Color(0xFFFBF8F1),
+    surfacePressed: Color(0xFFE9E1CF),
+    label: Color(0xFF1C2330),
+    secondaryLabel: Color(0xFF5A606B),
+    tertiaryLabel: Color(0xFF74746C),
+    separator: Color(0xFFDCD2BE),
+    accent: Color(0xFF1B4F8C),
+    onAccent: Color(0xFFFBF8F1),
+    correct: Color(0xFF2B7A47),
+    wrong: Color(0xFFB4432E),
+    mapWater: Color(0xFFD9E4E8),
+    mapLand: Color(0xFFF6F1E4),
+    mapMuted: Color(0xFFE6DECD),
+    mapBorder: Color(0xFFB3A78F),
+    grid: Color(0xFF1B4F8C),
   );
 
+  // Night atlas: navy ink with paper-coloured type.
   static const dark = Palette(
-    background: Color(0xFF121110),
-    surface: Color(0xFF1E1D1B),
-    surfacePressed: Color(0xFF2A2926),
-    label: Color(0xFFF2F0EC),
-    secondaryLabel: Color(0xFF9E9A93),
-    tertiaryLabel: Color(0xFF6B6862),
-    separator: Color(0xFF33312E),
-    accent: Color(0xFF6E9BEF),
-    onAccent: Color(0xFF0B1730),
-    correct: Color(0xFF4CC27E),
-    wrong: Color(0xFFF0675B),
-    mapWater: Color(0xFF0E1013),
-    mapLand: Color(0xFF34322E),
-    mapMuted: Color(0xFF242320),
-    mapBorder: Color(0xFF16171A),
+    background: Color(0xFF0F151D),
+    surface: Color(0xFF17202B),
+    surfacePressed: Color(0xFF212C39),
+    label: Color(0xFFEDE6D6),
+    secondaryLabel: Color(0xFFA2A9B2),
+    tertiaryLabel: Color(0xFF858C95),
+    separator: Color(0xFF283341),
+    accent: Color(0xFF82B4E9),
+    onAccent: Color(0xFF0B1A2C),
+    correct: Color(0xFF5CC489),
+    wrong: Color(0xFFF07C62),
+    mapWater: Color(0xFF0B1118),
+    mapLand: Color(0xFF253140),
+    mapMuted: Color(0xFF19222D),
+    mapBorder: Color(0xFF4A5A6C),
+    grid: Color(0xFF82B4E9),
   );
 
   static Palette of(BuildContext context) =>
@@ -98,15 +106,27 @@ class Palette {
 abstract final class TextStyles {
   static const _tabular = [FontFeature.tabularFigures()];
 
-  static const largeTitle = TextStyle(fontSize: 34, height: 41 / 34, fontWeight: FontWeight.w600, letterSpacing: -0.4);
-  static const title = TextStyle(fontSize: 28, height: 34 / 28, fontWeight: FontWeight.w600, letterSpacing: -0.3);
-  static const title2 = TextStyle(fontSize: 22, height: 28 / 22, fontWeight: FontWeight.w600, letterSpacing: -0.2);
+  /// Atlas serif for display text only; body stays in the system face.
+  static const serif = 'Newsreader';
+  static TextStyle _display(double size, double weight, double opsz) => TextStyle(
+        fontFamily: serif,
+        fontSize: size,
+        fontWeight: FontWeight.values[(weight ~/ 100) - 1],
+        fontVariations: [FontVariation('wght', weight), FontVariation('opsz', opsz)],
+      );
+
+  static final largeTitle = _display(40, 560, 72).copyWith(height: 44 / 40, letterSpacing: -0.6);
+  static final title = _display(30, 560, 48).copyWith(height: 34 / 30, letterSpacing: -0.4);
+  static final title2 = _display(24, 560, 24).copyWith(height: 28 / 24, letterSpacing: -0.2);
+
+  /// Small tracked capitals for group labels, like an atlas legend.
+  static const legend = TextStyle(fontSize: 12, height: 16 / 12, fontWeight: FontWeight.w600, letterSpacing: 1.1);
   static const body = TextStyle(fontSize: 17, height: 22 / 17, fontWeight: FontWeight.w400, letterSpacing: -0.2);
   static const bodyStrong = TextStyle(fontSize: 17, height: 22 / 17, fontWeight: FontWeight.w600, letterSpacing: -0.2);
   static const callout = TextStyle(fontSize: 15, height: 20 / 15, fontWeight: FontWeight.w400, letterSpacing: -0.1);
   static const footnote = TextStyle(fontSize: 13, height: 18 / 13, fontWeight: FontWeight.w400);
   static const numeric = TextStyle(fontSize: 17, fontWeight: FontWeight.w600, fontFeatures: _tabular);
-  static const score = TextStyle(fontSize: 64, height: 1, fontWeight: FontWeight.w600, letterSpacing: -1.5, fontFeatures: _tabular);
+  static final score = _display(80, 500, 72).copyWith(height: 1, letterSpacing: -2, fontFeatures: _tabular);
 }
 
 ThemeData buildTheme(Brightness brightness) {

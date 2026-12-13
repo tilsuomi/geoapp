@@ -30,6 +30,7 @@ class _FlagsScreenState extends State<FlagsScreen> {
     final modes = QuizMode.of(QuizTab.flags);
 
     return TabPage(
+      atlas: const Offset(100, 30),
       title: 'Flags',
       slivers: [
         SliverToBoxAdapter(

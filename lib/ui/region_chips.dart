@@ -48,13 +48,14 @@ class _Chip extends StatelessWidget {
         duration: const Duration(milliseconds: 160),
         padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.s),
         decoration: BoxDecoration(
-          color: selected ? p.label : p.surface,
+          color: selected ? p.accent : p.surface,
           borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: selected ? p.accent : p.separator, width: 0.5),
         ),
         child: Text(
           label,
           style: TextStyles.callout.copyWith(
-            color: selected ? p.background : p.label,
+            color: selected ? p.onAccent : p.label,
             fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
           ),
         ),

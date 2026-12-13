@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/app.dart';
 import '../../app/theme/tokens.dart';
 import '../../ui/flag_image.dart';
+import '../maps/map_view.dart';
 import '../../ui/list_row.dart';
 import '../../ui/pressable.dart';
 import '../../ui/tab_page.dart';
@@ -19,6 +20,7 @@ class HomeScreen extends StatelessWidget {
     final sample = countries[DateTime.now().day % countries.length];
 
     return TabPage(
+      atlas: const Offset(15, 45),
       title: 'Geography',
       subtitle: '${countries.length} countries to learn',
       slivers: [
@@ -32,6 +34,7 @@ class HomeScreen extends StatelessWidget {
                     child: _ContinueCard(
                       title: '${last.mode.tab.label} · ${last.mode.title}',
                       detail: last.continent ?? 'All continents',
+                      continent: last.continent,
                       onTap: () => context.push(quizLocation(last.mode, last.continent)),
                     ),
                   ),
@@ -70,10 +73,11 @@ class HomeScreen extends StatelessWidget {
 }
 
 class _ContinueCard extends StatelessWidget {
-  const _ContinueCard({required this.title, required this.detail, required this.onTap});
+  const _ContinueCard({required this.title, required this.detail, required this.continent, required this.onTap});
 
   final String title;
   final String detail;
+  final String? continent;
   final VoidCallback onTap;
 
   @override
@@ -99,8 +103,43 @@ class _ContinueCard extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(Icons.play_arrow_rounded, size: 32, color: p.onAccent),
+            const SizedBox(width: Space.l),
+            _RegionInset(continent: continent),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The region being played, as a small inset map on the Continue card.
+class _RegionInset extends StatelessWidget {
+  const _RegionInset({required this.continent});
+
+  final String? continent;
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = AppScope.of(context);
+    final map = scope.worldMap;
+    final ids = {
+      for (final c in scope.countries)
+        if (continent == null || c.continent == continent) c.id,
+    };
+    final p = Palette.of(context);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(Radii.control),
+      child: SizedBox(
+        width: 136,
+        height: 88,
+        child: IgnorePointer(
+          child: MapView(
+            map: map,
+            focus: continent == null ? map.worldFrame : map.frame(ids),
+            active: ids,
+            fills: {for (final id in ids) id: p.surface},
+            interactive: false,
+          ),
         ),
       ),
     );

@@ -346,7 +346,11 @@ class _Option extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
         padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.l - 1),
-        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(Radii.row)),
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.circular(Radii.row),
+          border: Border.all(color: state == _OptionState.idle || state == _OptionState.dimmed ? p.separator : bg, width: 0.5),
+        ),
         child: Text(country.name, style: TextStyles.body.copyWith(color: fg, fontWeight: FontWeight.w500)),
       ),
     );

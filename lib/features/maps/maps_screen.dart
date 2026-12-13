@@ -27,6 +27,7 @@ class _MapsScreenState extends State<MapsScreen> {
     final modes = QuizMode.of(QuizTab.maps);
 
     return TabPage(
+      atlas: const Offset(-75, 20),
       title: 'Maps',
       slivers: [
         SliverToBoxAdapter(

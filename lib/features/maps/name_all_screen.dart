@@ -34,7 +34,7 @@ class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProvider
     for (final c in _scope.countries) c.id: widget.capitals ? c.capitalAliases : c.aliases,
   });
   late NameAllSession _session;
-  late final _fade = AnimationController(vsync: this, duration: const Duration(milliseconds: 320));
+  late final _fade = AnimationController(vsync: this, duration: Timing.inkSpread);
   final _input = TextEditingController();
   final _focus = FocusNode();
   final _mapKey = GlobalKey<MapViewState>();

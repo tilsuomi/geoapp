@@ -27,6 +27,8 @@ class SpringCurve extends Curve {
 }
 
 abstract final class Timing {
+  /// A map answer filling its country, centre to coast.
+  static const inkSpread = Duration(milliseconds: 520);
   static const route = Duration(milliseconds: 480);
   static const fade = Duration(milliseconds: 180);
   static const revealCorrect = Duration(milliseconds: 650);

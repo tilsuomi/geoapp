@@ -33,6 +33,7 @@ class StatsScreen extends StatelessWidget {
         final missed = stats.mostMissed();
 
         return TabPage(
+      atlas: const Offset(140, -25),
           title: 'Stats',
           subtitle: stats.records.isEmpty ? null : '${stats.records.length} ${stats.records.length == 1 ? 'quiz' : 'quizzes'} finished',
           slivers: [

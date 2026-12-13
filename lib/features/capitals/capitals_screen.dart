@@ -28,6 +28,7 @@ class _CapitalsScreenState extends State<CapitalsScreen> {
     final modes = QuizMode.of(QuizTab.capitals);
 
     return TabPage(
+      atlas: const Offset(25, 0),
       title: 'Capitals',
       slivers: [
         SliverToBoxAdapter(

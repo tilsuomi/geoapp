@@ -33,7 +33,7 @@ class MapQuizScreen extends StatefulWidget {
 
 class _MapQuizScreenState extends State<MapQuizScreen> with SingleTickerProviderStateMixin {
   late QuizSession<String?> _session;
-  late final _fade = AnimationController(vsync: this, duration: const Duration(milliseconds: 280));
+  late final _fade = AnimationController(vsync: this, duration: Timing.inkSpread);
   final _mapKey = GlobalKey<MapViewState>();
   final _fills = <String, Color>{};
   Set<String> _fresh = {};

@@ -2,7 +2,9 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/theme/motion.dart';
 import '../../app/theme/tokens.dart';
+import '../../core/data/graticule.dart';
 import '../../core/data/world_map.dart';
 
 /// Pan- and zoomable world map. Outlines are built once as Paths in world
@@ -31,7 +33,7 @@ class MapView extends StatefulWidget {
   /// Fill colour per shape id; unlisted shapes use the land colour.
   final Map<String, Color> fills;
 
-  /// Ids whose fill fades in with [fade] (0 to 1).
+  /// Ids whose fill spreads in like ink from the country's centre with [fade] (0 to 1).
   final Set<String> fresh;
   final Animation<double>? fade;
   final ValueChanged<MapShape?>? onTap;
@@ -107,6 +109,7 @@ class MapViewState extends State<MapView> {
             active: widget.active,
             circles: widget.onTap != null && !widget.capitals,
             capitals: widget.capitals,
+            crossfade: reduceMotion(context),
             transform: _transform,
             hovered: _hovered,
           ),
@@ -150,6 +153,7 @@ class _MapPainter extends CustomPainter {
     required this.active,
     required this.circles,
     required this.capitals,
+    required this.crossfade,
     required this.transform,
     required this.hovered,
   }) : super(repaint: Listenable.merge([transform, hovered, ?fade]));
@@ -164,8 +168,13 @@ class _MapPainter extends CustomPainter {
   /// Tap circles for tiny countries; off for previews that take no taps.
   final bool circles;
   final bool capitals;
+
+  /// Reduce Motion: fresh fills fade in place instead of spreading.
+  final bool crossfade;
   final TransformationController transform;
   final ValueNotifier<String?> hovered;
+
+  static final _grids = <double, Path>{};
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -180,16 +189,39 @@ class _MapPainter extends CustomPainter {
 
     bool live(MapShape s) => s.inQuiz && (active == null || active!.contains(s.id));
 
-    Color colorOf(MapShape s) {
-      final land = live(s) ? palette.mapLand : palette.mapMuted;
-      final target = fills[s.id];
-      var c = target == null ? land : (fresh.contains(s.id) ? Color.lerp(land, target, t)! : target);
-      if (s.id == hover) c = Color.lerp(c, palette.label, 0.12)!;
-      return c;
-    }
+    Color withHover(MapShape s, Color c) => s.id == hover ? Color.lerp(c, palette.label, 0.12)! : c;
+    Color landOf(MapShape s) => live(s) ? palette.mapLand : palette.mapMuted;
+    Color colorOf(MapShape s) => withHover(s, fills[s.id] ?? landOf(s));
 
+    canvas.drawPath(
+      _grids.putIfAbsent(map.size.height, () => graticule(map.size.height)),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.8 / scale
+        ..color = palette.grid.withValues(alpha: 0.14),
+    );
+
+    // Fresh answers spread like ink from the country's centre; the radius
+    // eases out so the fill lands fast and settles at the coast.
+    final spread = Curves.easeOutCubic.transform(t);
     for (final s in map.shapes) {
-      canvas.drawPath(s.path, fill..color = colorOf(s));
+      final target = fills[s.id];
+      if (target == null || !fresh.contains(s.id) || t >= 1) {
+        canvas.drawPath(s.path, fill..color = colorOf(s));
+        continue;
+      }
+      if (crossfade) {
+        canvas.drawPath(s.path, fill..color = withHover(s, Color.lerp(landOf(s), target, t)!));
+        continue;
+      }
+      canvas.drawPath(s.path, fill..color = withHover(s, landOf(s)));
+      final b = s.bounds;
+      final reach = [b.topLeft, b.topRight, b.bottomLeft, b.bottomRight].map((c) => (c - s.label).distance).reduce(math.max);
+      canvas
+        ..save()
+        ..clipPath(Path()..addOval(Rect.fromCircle(center: s.label, radius: reach * spread)))
+        ..drawPath(s.path, fill..color = withHover(s, target))
+        ..restore();
     }
     for (final s in map.shapes) {
       canvas.drawPath(s.path, border);

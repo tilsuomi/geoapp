@@ -15,8 +15,9 @@ import 'theme/motion.dart';
 
 GoRouter buildRouter() => GoRouter(
       routes: [
-        StatefulShellRoute.indexedStack(
+        StatefulShellRoute(
           builder: (context, state, shell) => AppShell(shell: shell),
+          navigatorContainerBuilder: (context, shell, children) => TabFade(index: shell.currentIndex, children: children),
           branches: [
             StatefulShellBranch(routes: [GoRoute(path: '/', builder: (_, _) => const HomeScreen())]),
             StatefulShellBranch(routes: [GoRoute(path: '/maps', builder: (_, _) => const MapsScreen())]),
