@@ -51,4 +51,15 @@ void main() {
     // Middle of the Pacific.
     expect(map.hitTest(const Offset(30, 500), 1), isNull);
   });
+
+  test('detailed outlines line up with the light ones', () {
+    for (final s in map.shapes.where((s) => s.inQuiz)) {
+      final a = s.bounds, b = s.detail.getBounds();
+      // The detailed level only adds (small islands, e.g. Easter Island for Chile).
+      final grown = b.inflate(3);
+      expect(grown.contains(a.topLeft) && grown.contains(a.bottomRight), isTrue, reason: '${s.id} $a $b');
+    }
+    expect(map.byId['NOR']!.pathAt(0.5), same(map.byId['NOR']!.path));
+    expect(map.byId['NOR']!.pathAt(4), same(map.byId['NOR']!.detail));
+  });
 }

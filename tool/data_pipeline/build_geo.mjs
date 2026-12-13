@@ -7,11 +7,16 @@
 //
 // Source: Natural Earth 1:10m admin 0 via the world-atlas package (public domain).
 //
+// Two levels of detail per shape: a light outline for the world view and a
+// detailed one the app switches to when zoomed in (a continent quiz), so
+// coasts stay smooth up close without slowing the world view.
+//
 // Binary layout, little endian:
-//   u32 shapeCount, f32 worldWidth, f32 worldHeight
+//   u32 magic 'GEO2', u32 shapeCount, f32 worldWidth, f32 worldHeight
 //   per shape: u8 idLength, id (ASCII), f32 labelX, f32 labelY,
 //              f32 capitalX, f32 capitalY (NaN for non-quiz land),
 //              f32 mainLeft, mainTop, mainRight, mainBottom (bounds of its largest polygon),
+//              then twice (light, detailed):
 //              u32 ringCount, per ring: u32 pointCount, pointCount x (f32 x, f32 y)
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
@@ -45,7 +50,10 @@ execFileSync(join(here, 'node_modules', '.bin', 'mapshaper'), [
 const rawCollection = JSON.parse(readFileSync(raw, 'utf8'));
 for (const f of rawCollection.features) if (f.geometry) f.geometry = cutAntimeridian(f.geometry);
 writeFileSync(raw, JSON.stringify(rawCollection));
-const features = mapshaper(raw, join(tmp, 'countries.json'), '-simplify', '4%', 'keep-shapes');
+// Share of Natural Earth 1:10m points kept (Visvalingam): about 26k and 141k points.
+const LIGHT = '4%', DETAILED = '25%';
+const features = mapshaper(raw, join(tmp, 'countries.json'), '-simplify', LIGHT, 'keep-shapes');
+const detailedFeatures = mapshaper(raw, join(tmp, 'countries-detailed.json'), '-simplify', DETAILED, 'keep-shapes');
 // shortcut: world-atlas gives Vatican no usable outline (its only arc is shared
 // with San Marino), so it becomes a small square inside Rome. Microstates are
 // tapped through a circle target, so the exact outline never shows.
@@ -54,7 +62,9 @@ writeFileSync(join(tmp, 'vatican.json'), JSON.stringify({
   type: 'Feature', id: '336', properties: { name: 'Vatican' },
   geometry: { type: 'Polygon', coordinates: [[[lon - d, lat - d], [lon + d, lat - d], [lon + d, lat + d], [lon - d, lat + d], [lon - d, lat - d]]] },
 }));
-features.push(...mapshaper(join(tmp, 'vatican.json'), join(tmp, 'vatican-projected.json')));
+const vatican = mapshaper(join(tmp, 'vatican.json'), join(tmp, 'vatican-projected.json'));
+features.push(...vatican);
+detailedFeatures.push(...vatican);
 
 function cutAntimeridian(geometry) {
   const polys = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
@@ -139,18 +149,23 @@ const toWorld = ([x, y]) => [x * scale + 1000, halfHeight - y * scale];
 const capitalOf = Object.fromEntries(capitalPoints.map((f) => [f.properties.id, toWorld(f.geometry.coordinates)]));
 
 // 4. Group polygons by id, project, and compute label point and main bounds.
-const shapes = new Map(); // id -> polygons (array of rings)
 const idOf = (f) => {
   const alpha3 = numericToAlpha3[f.id] ?? byName[f.properties.name];
   return quizIds.has(alpha3) ? alpha3 : `x:${f.properties.name}`;
 };
-function add(f) {
-  const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
-  const list = shapes.get(idOf(f)) ?? [];
-  for (const poly of polys) list.push(poly.map((ring) => ring.map(toWorld)));
-  shapes.set(idOf(f), list);
+function group(list) {
+  const shapes = new Map(); // id -> polygons (array of rings)
+  for (const f of list) {
+    if (!f.geometry) continue;
+    const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+    const polygons = shapes.get(idOf(f)) ?? [];
+    for (const poly of polys) polygons.push(poly.map((ring) => ring.map(toWorld)));
+    shapes.set(idOf(f), polygons);
+  }
+  return shapes;
 }
-for (const f of features) if (f.geometry) add(f);
+const shapes = group(features);
+const detailed = group(detailedFeatures);
 
 function ringArea(ring) {
   let a = 0;
@@ -167,36 +182,42 @@ function centroid(ring) {
   return [cx / (3 * a), cy / (3 * a)];
 }
 
-const missing = [...quizIds].filter((id) => !shapes.has(id));
+const missing = [...quizIds].filter((id) => !shapes.has(id) || !detailed.has(id));
 if (missing.length) throw new Error(`quiz countries without a shape: ${missing}`);
 
 // 5. Write the binary.
 const chunks = [];
-const header = Buffer.alloc(12);
-header.writeUInt32LE(shapes.size, 0);
-header.writeFloatLE(2000, 4);
-header.writeFloatLE(halfHeight * 2, 8);
+const header = Buffer.alloc(16);
+header.write('GEO2', 0, 'ascii');
+header.writeUInt32LE(shapes.size, 4);
+header.writeFloatLE(2000, 8);
+header.writeFloatLE(halfHeight * 2, 12);
 chunks.push(header);
 let points = 0;
 for (const [id, polys] of shapes) {
   const main = polys.reduce((best, p) => (ringArea(p[0]) > ringArea(best[0]) ? p : best));
   const [lx, ly] = centroid(main[0]);
   const xs = main[0].map((p) => p[0]), ys = main[0].map((p) => p[1]);
-  const rings = polys.flat();
   const idBytes = Buffer.from(id, 'utf8');
-  const meta = Buffer.alloc(1 + idBytes.length + 8 * 4 + 4);
+  const meta = Buffer.alloc(1 + idBytes.length + 8 * 4);
   let o = meta.writeUInt8(idBytes.length, 0);
   o += idBytes.copy(meta, o);
   const [cx, cy] = capitalOf[id] ?? [NaN, NaN];
   for (const v of [lx, ly, cx, cy, Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]) o = meta.writeFloatLE(v, o);
-  meta.writeUInt32LE(rings.length, o);
   chunks.push(meta);
-  for (const ring of rings) {
-    const buf = Buffer.alloc(4 + ring.length * 8);
-    buf.writeUInt32LE(ring.length, 0);
-    ring.forEach(([x, y], i) => { buf.writeFloatLE(x, 4 + i * 8); buf.writeFloatLE(y, 8 + i * 8); });
-    chunks.push(buf);
-    points += ring.length;
+  // Shapes missing from the detailed level (none today) reuse the light outline.
+  for (const level of [polys, detailed.get(id) ?? polys]) {
+    const rings = level.flat();
+    const count = Buffer.alloc(4);
+    count.writeUInt32LE(rings.length, 0);
+    chunks.push(count);
+    for (const ring of rings) {
+      const buf = Buffer.alloc(4 + ring.length * 8);
+      buf.writeUInt32LE(ring.length, 0);
+      ring.forEach(([x, y], i) => { buf.writeFloatLE(x, 4 + i * 8); buf.writeFloatLE(y, 8 + i * 8); });
+      chunks.push(buf);
+      points += ring.length;
+    }
   }
 }
 const out = Buffer.concat(chunks);

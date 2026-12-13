@@ -5,12 +5,23 @@ import 'package:flutter/services.dart' show rootBundle;
 
 /// One country (or non-quiz territory) outline, pre-projected to world units.
 class MapShape {
-  MapShape(this.id, this.path, this.label, this.mainBounds, [this.capital]) : bounds = path.getBounds();
+  MapShape(this.id, this.path, this.detail, this.label, this.mainBounds, [this.capital]) : bounds = path.getBounds();
 
   /// Quiz id (ISO alpha-3), or `x:<name>` for land that is not in the quiz.
   final String id;
+
+  /// Light outline for the world view.
   final Path path;
+
+  /// About five times the points of [path]: drawn and hit-tested once a
+  /// world unit covers a screen pixel or more, so zoomed-in coasts stay smooth.
+  final Path detail;
   final Rect bounds;
+
+  /// Zoom at which [detail] takes over from [path].
+  static const detailScale = 1.0;
+
+  Path pathAt(double scale) => scale >= detailScale ? detail : path;
 
   /// Centre of the largest polygon; where small countries get a tap circle.
   final Offset label;
@@ -44,12 +55,16 @@ class WorldMap {
 
   static Future<WorldMap> load() async => parse(await rootBundle.load('assets/data/world.bin'));
 
+  /// 'GEO2' in little-endian ASCII.
+  static const _magic = 0x324F4547;
+
   /// Reads the layout written by tool/data_pipeline/build_geo.mjs.
   static WorldMap parse(ByteData data) {
     var o = 0;
     int u32() => data.getUint32((o += 4) - 4, Endian.little);
     double f32() => data.getFloat32((o += 4) - 4, Endian.little);
 
+    if (u32() != _magic) throw const FormatException('world.bin: expected the GEO2 layout; rerun build_geo.mjs');
     final count = u32();
     final size = Size(f32(), f32());
     final shapes = <MapShape>[];
@@ -59,17 +74,22 @@ class WorldMap {
       final label = Offset(f32(), f32());
       final cx = f32(), cy = f32();
       final main = Rect.fromLTRB(f32(), f32(), f32(), f32());
-      final path = Path()..fillType = PathFillType.evenOdd; // holes, e.g. Lesotho inside South Africa
-      final rings = u32();
-      for (var r = 0; r < rings; r++) {
-        final n = u32();
-        for (var p = 0; p < n; p++) {
-          final x = f32(), y = f32();
-          p == 0 ? path.moveTo(x, y) : path.lineTo(x, y);
+      Path readPath() {
+        final path = Path()..fillType = PathFillType.evenOdd; // holes, e.g. Lesotho inside South Africa
+        final rings = u32();
+        for (var r = 0; r < rings; r++) {
+          final n = u32();
+          for (var p = 0; p < n; p++) {
+            final x = f32(), y = f32();
+            p == 0 ? path.moveTo(x, y) : path.lineTo(x, y);
+          }
+          path.close();
         }
-        path.close();
+        return path;
       }
-      shapes.add(MapShape(id, path, label, main, cx.isNaN ? null : Offset(cx, cy)));
+
+      final light = readPath();
+      shapes.add(MapShape(id, light, readPath(), label, main, cx.isNaN ? null : Offset(cx, cy)));
     }
     return WorldMap(size, shapes);
   }
@@ -94,7 +114,7 @@ class WorldMap {
 
     var bestArea = double.infinity;
     for (final s in shapes) {
-      if (!live(s) || !s.bounds.contains(point) || !s.path.contains(point)) continue;
+      if (!live(s) || !s.bounds.contains(point) || !s.pathAt(scale).contains(point)) continue;
       final area = s.bounds.width * s.bounds.height;
       if (area < bestArea) {
         best = s;

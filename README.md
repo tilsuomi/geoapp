@@ -28,7 +28,7 @@ node tool/data_pipeline/build_countries.mjs <path to mledoze countries.json> <pa
 cd tool/data_pipeline && npm install && node build_geo.mjs <path to mledoze countries.json>
 ```
 
-`build_geo.mjs` writes `assets/data/world.bin`: Natural Earth 1:10m borders (via the world-atlas package, public domain), cut at the antimeridian, Equal Earth projected and simplified. Run `build_countries.mjs` first; the map build checks every quiz country has a shape.
+`build_geo.mjs` writes `assets/data/world.bin`: Natural Earth 1:10m borders (via the world-atlas package, public domain), cut at the antimeridian, Equal Earth projected and simplified to two levels of detail: 4% of the points for the world view and 25% for zoomed-in maps (the app switches by zoom and skips countries off screen). Run `build_countries.mjs` first; the map build checks every quiz country has a shape.
 
 Hand-curated answer aliases live in `data/aliases.json`. Add only common or official abbreviations there, never ISO codes.
 

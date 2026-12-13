@@ -157,6 +157,7 @@ class MapViewState extends State<MapView> {
               crossfade: reduceMotion(context),
               transform: _transform,
               hovered: _hovered,
+              viewport: viewport,
             ),
           );
           final nameOf = widget.nameOf;
@@ -286,6 +287,7 @@ class MapViewState extends State<MapView> {
 
 class _MapPainter extends CustomPainter {
   _MapPainter({
+    required this.viewport,
     required this.map,
     required this.palette,
     required this.fills,
@@ -315,18 +317,30 @@ class _MapPainter extends CustomPainter {
   final TransformationController transform;
   final ValueNotifier<String?> hovered;
 
+  /// Screen size of the map, to skip countries out of view.
+  final Size viewport;
+
   static final _grids = <double, Path>{};
 
   @override
   void paint(Canvas canvas, Size size) {
     final scale = transform.value.getMaxScaleOnAxis();
     final t = fade?.value ?? 1;
+    // Zoomed in, the detailed outlines are heavy; draw only what is on screen.
+    final inverse = Matrix4.tryInvert(transform.value);
+    final visible = inverse == null || viewport.isEmpty
+        ? Offset.zero & size
+        : MatrixUtils.transformRect(inverse, Offset.zero & viewport).inflate(8 / scale);
+    final shown = [for (final s in map.shapes) if (s.bounds.overlaps(visible)) s];
+    Path outline(MapShape s) => s.pathAt(scale);
     final fill = Paint()..isAntiAlias = true;
     final border = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth =
           0.8 /
           scale // constant hairline on screen at any zoom
+      // Round joins: sharp coastal corners would otherwise spike past the coast.
+      ..strokeJoin = StrokeJoin.round
       ..color = palette.mapBorder;
     final hover = hovered.value;
 
@@ -349,20 +363,20 @@ class _MapPainter extends CustomPainter {
     // Fresh answers spread like ink from the country's centre; the radius
     // eases out so the fill lands fast and settles at the coast.
     final spread = Curves.easeOutCubic.transform(t);
-    for (final s in map.shapes) {
+    for (final s in shown) {
       final target = fills[s.id];
       if (target == null || !fresh.contains(s.id) || t >= 1) {
-        canvas.drawPath(s.path, fill..color = colorOf(s));
+        canvas.drawPath(outline(s), fill..color = colorOf(s));
         continue;
       }
       if (crossfade) {
         canvas.drawPath(
-          s.path,
+          outline(s),
           fill..color = withHover(s, Color.lerp(landOf(s), target, t)!),
         );
         continue;
       }
-      canvas.drawPath(s.path, fill..color = withHover(s, landOf(s)));
+      canvas.drawPath(outline(s), fill..color = withHover(s, landOf(s)));
       final b = s.bounds;
       final reach = [
         b.topLeft,
@@ -376,11 +390,11 @@ class _MapPainter extends CustomPainter {
           Path()
             ..addOval(Rect.fromCircle(center: s.label, radius: reach * spread)),
         )
-        ..drawPath(s.path, fill..color = withHover(s, target))
+        ..drawPath(outline(s), fill..color = withHover(s, target))
         ..restore();
     }
-    for (final s in map.shapes) {
-      canvas.drawPath(s.path, border);
+    for (final s in shown) {
+      canvas.drawPath(outline(s), border);
     }
 
     if (capitals) {
@@ -421,5 +435,6 @@ class _MapPainter extends CustomPainter {
       old.palette != palette ||
       old.map != map ||
       old.active != active ||
-      old.capitals != capitals;
+      old.capitals != capitals ||
+      old.viewport != viewport;
 }
