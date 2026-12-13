@@ -126,6 +126,8 @@ class _MapQuizScreenState extends State<MapQuizScreen> with SingleTickerProvider
                 padding: const EdgeInsets.symmetric(horizontal: Space.l),
                 child: ResultsView.of(
                   _session,
+                  mode: widget.capitals ? QuizMode.capitalFind : QuizMode.mapFind,
+                  continent: widget.continent,
                   showCapitals: widget.capitals,
                   onRetry: () => setState(_start),
                   onDone: () => context.pop(),

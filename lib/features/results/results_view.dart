@@ -1,16 +1,22 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/app.dart';
 import '../../app/theme/tokens.dart';
 import '../../core/data/country.dart';
+import '../../core/data/stats_store.dart';
+import '../../quiz/mode_spec.dart';
 import '../../quiz/quiz_session.dart';
 import '../../ui/flag_image.dart';
 import '../../ui/pressable.dart';
 import '../flags/flag_quiz_screen.dart' show formatDuration;
 
-/// End of a quiz: the score, big, then what was missed.
-class ResultsView extends StatelessWidget {
+/// End of a quiz: the score, big, then what was missed. Showing it records
+/// the result once.
+class ResultsView extends StatefulWidget {
   const ResultsView({
     super.key,
+    required this.mode,
+    required this.continent,
     required this.score,
     required this.total,
     required this.elapsed,
@@ -23,10 +29,14 @@ class ResultsView extends StatelessWidget {
   ResultsView.of(
     QuizSession session, {
     Key? key,
+    required QuizMode mode,
+    required String? continent,
     bool showCapitals = false,
     required VoidCallback onRetry,
     required VoidCallback onDone,
   }) : this(
+          mode: mode,
+          continent: continent,
           showCapitals: showCapitals,
           key: key,
           score: session.correctCount,
@@ -37,6 +47,8 @@ class ResultsView extends StatelessWidget {
           onDone: onDone,
         );
 
+  final QuizMode mode;
+  final String? continent;
   final int score;
   final int total;
   final Duration elapsed;
@@ -48,8 +60,45 @@ class ResultsView extends StatelessWidget {
   final VoidCallback onDone;
 
   @override
+  State<ResultsView> createState() => _ResultsViewState();
+}
+
+class _ResultsViewState extends State<ResultsView> {
+  /// Best earlier result, read before this one is saved.
+  QuizRecord? _previousBest;
+
+  @override
+  void initState() {
+    super.initState();
+    final w = widget;
+    final stats = context.getInheritedWidgetOfExactType<AppScope>()!.stats;
+    _previousBest = stats.best(w.mode, w.continent);
+    stats.add(QuizRecord(
+      mode: w.mode,
+      continent: w.continent,
+      score: w.score,
+      total: w.total,
+      elapsed: w.elapsed,
+      at: DateTime.now(),
+      missed: [for (final c in w.missed) c.id],
+    ));
+  }
+
+  String get _bestLine {
+    final b = _previousBest;
+    final w = widget;
+    if (b == null) return 'Finished in ${formatDuration(w.elapsed)}';
+    final ratio = w.total == 0 ? 0 : w.score / w.total;
+    final better = ratio > b.ratio || ratio == b.ratio && w.elapsed < b.elapsed;
+    return better
+        ? 'New best · ${formatDuration(w.elapsed)}'
+        : 'Finished in ${formatDuration(w.elapsed)} · best ${b.score} / ${b.total} in ${formatDuration(b.elapsed)}';
+  }
+
+  @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
+    final ResultsView(:score, :total, :missed, :showCapitals, :onRetry, :onDone) = widget;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -66,7 +115,7 @@ class ResultsView extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: Space.s),
-              Text('Finished in ${formatDuration(elapsed)}', style: TextStyles.callout.copyWith(color: p.secondaryLabel)),
+              Text(_bestLine, style: TextStyles.callout.copyWith(color: p.secondaryLabel)),
               const SizedBox(height: Space.xxl),
               if (missed.isNotEmpty) ...[
                 Text('To review', style: TextStyles.footnote.copyWith(color: p.secondaryLabel, fontWeight: FontWeight.w600)),

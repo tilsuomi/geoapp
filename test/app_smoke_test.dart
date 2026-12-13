@@ -90,5 +90,10 @@ void main() {
     await tester.tap(find.text('Give up'));
     await tester.pumpAndSettle();
     expect(find.text('Try again'), findsOneWidget);
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Stats').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Capitals · Name them all'), findsOneWidget);
   });
 }

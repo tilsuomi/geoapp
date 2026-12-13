@@ -8,6 +8,7 @@ import '../features/home/home_screen.dart';
 import '../features/maps/map_quiz_screen.dart';
 import '../features/maps/maps_screen.dart';
 import '../features/maps/name_all_screen.dart';
+import '../features/stats/stats_screen.dart';
 import '../quiz/mode_spec.dart';
 import 'shell.dart';
 import 'theme/motion.dart';
@@ -21,6 +22,7 @@ GoRouter buildRouter() => GoRouter(
             StatefulShellBranch(routes: [GoRoute(path: '/maps', builder: (_, _) => const MapsScreen())]),
             StatefulShellBranch(routes: [GoRoute(path: '/flags', builder: (_, _) => const FlagsScreen())]),
             StatefulShellBranch(routes: [GoRoute(path: '/capitals', builder: (_, _) => const CapitalsScreen())]),
+            StatefulShellBranch(routes: [GoRoute(path: '/stats', builder: (_, _) => const StatsScreen())]),
           ],
         ),
         // Quizzes sit above the shell, so the tab bar or sidebar is hidden.

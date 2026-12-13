@@ -140,6 +140,8 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
                               ? ResultsView.of(
                                   _session,
                                   key: const ValueKey('results'),
+                                  mode: widget.mode,
+                                  continent: widget.continent,
                                   showCapitals: widget.mode.capitals,
                                   onRetry: () => setState(_start),
                                   onDone: () => context.pop(),

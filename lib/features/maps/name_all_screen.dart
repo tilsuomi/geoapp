@@ -127,6 +127,8 @@ class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProvider
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: Space.l),
                 child: ResultsView(
+                  mode: widget.capitals ? QuizMode.capitalTypeAll : QuizMode.mapTypeAll,
+                  continent: widget.continent,
                   score: _session.named.length,
                   total: _session.region.length,
                   elapsed: _session.elapsed,
