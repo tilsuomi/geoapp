@@ -79,7 +79,30 @@ Rejected:
 | Windows | Microsoft Store (MSIX) | The Store signs the package, so there are no SmartScreen warnings. Individual developer registration has been free recently; check the current terms. |
 | Windows | GitHub Releases (MSIX/EXE) | Unsigned builds trigger SmartScreen "unknown publisher" warnings. A code-signing certificate costs about $100–300/yr. |
 
-Recommendation: App Store, a notarized DMG on GitHub, and the Microsoft Store. Bonus: `flutter build web` gives a free web build for sharing test builds with friends.
+**Decided: free distribution first, paid stores later.**
+
+1. **Free Windows and Mac downloads on GitHub Releases.**
+   - A GitHub Actions workflow builds both on GitHub's own Windows and macOS machines. These runners are free for public repos.
+   - It runs when a version tag such as `v0.2.0` is pushed and attaches `geoapp-windows.zip` and `geoapp-macos.zip` to the release.
+   - The builds are unsigned, so first launch shows a warning:
+     - **Windows:** SmartScreen shows "Windows protected your PC"; the user clicks "More info", then "Run anyway".
+     - **Mac:** the first open is blocked; the user goes to System Settings, then Privacy & Security, then "Open Anyway". This is a real barrier for non-technical users.
+   - The release notes must carry these steps.
+2. **Free offline phone app: an installable web app on GitHub Pages.**
+   - A GitHub Actions workflow deploys `flutter build web` to GitHub Pages on each release.
+   - On iPhone: Safari, then Share, then "Add to Home Screen". It gets an icon and opens full screen.
+   - Offline use needs every asset cached on the device.
+     - Check at the start of P6 whether current Flutter still ships a working offline service worker.
+     - If it does not, add a small hand-written one that caches the build output.
+     - Test in airplane mode.
+   - **Trade-off:** less smooth than native. Mobile Safari often caps web animation at 60 Hz, startup is slower, and the map phases will show it most. Quizzes stay fine.
+   - Web build flags: `--no-web-resources-cdn`, so CanvasKit is bundled and works offline, and `--base-href /geoapp/` for the Pages URL.
+3. **Later, if the app is worth it: the $99/yr Apple Developer Program.**
+   - It covers a signed, notarized Mac DMG with no warnings, the iOS App Store and TestFlight.
+   - Windows signing: the Microsoft Store (check current fees) or a code-signing certificate.
+   - The same Actions workflows gain a signing step, with the certificates stored as GitHub secrets.
+
+The free-tier choices change nothing in the app's code.
 
 ---
 
@@ -227,7 +250,7 @@ Each phase ends with something runnable. Run **ponytail-review** on every phase 
 | **P3 Map: name them all** | Type-all mode with the prefix-delay rule; filled countries animate in | Reuses the matcher. |
 | **P4 Capitals** | All four capital modes | Mostly ModeSpec entries plus capital-dot rendering. |
 | **P5 Polish and progress** | drift-backed stats, Stats tab, curated flag groups, dark mode, reduce-motion, full motion pass | Run **impeccable-motion-reviewer** and a full apple-design audit. |
-| **P6 Distribution** | Signing, notarization, Store listings, About/attributions (ODbL) | |
+| **P6 Distribution** | App icon and name, About/credits screen (ODbL attribution), GitHub Actions release workflow (Windows + macOS zips on Releases), installable web app on GitHub Pages with offline caching | Free tier first (see §1). Paid signing, notarization and store listings come later, only if the $99 Apple membership is bought. |
 | **P7 Draw the flag** | Drawing canvas, proxy, AI grader | Use the claude-api skill. |
 
 ---
