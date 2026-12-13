@@ -44,4 +44,14 @@ void main() {
     expect(matcher.mightBeLonger('United States', (id) => id != 'UMI'), isFalse);
     expect(matcher.mightBeLonger('Chad', (_) => true), isFalse);
   });
+
+  test('forgives one typo on longer names, never when ambiguous or short', () {
+    expect(matcher.lookup('Columbia'), isNull);
+    expect(matcher.near('Columbia'), 'COL');
+    expect(matcher.near('Argnetina'), 'ARG'); // swapped letters
+    expect(matcher.near('Venezula'), 'VEN'); // dropped letter
+    expect(matcher.near('Sambia'), isNull); // Gambia or Zambia
+    expect(matcher.near('Irak'), isNull); // too short to guess
+    expect(matcher.near('Clmbia'), isNull); // two letters off
+  });
 }

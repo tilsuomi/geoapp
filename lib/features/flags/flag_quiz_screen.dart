@@ -13,7 +13,10 @@ import '../../quiz/grader.dart';
 import '../../quiz/mode_spec.dart';
 import '../../quiz/question.dart';
 import '../../quiz/quiz_session.dart';
+import '../../ui/announce.dart';
+import '../../ui/atlas_background.dart';
 import '../../ui/flag_image.dart';
+import '../../ui/progress_line.dart';
 import '../../ui/confirm_dialog.dart';
 import '../../ui/pressable.dart';
 import '../results/results_view.dart';
@@ -35,20 +38,28 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
   late AnswerMatcher<String> _matcher;
   Timer? _advance;
 
-  Duration get _switchDuration => reduceMotion(context) ? Timing.fade : const Duration(milliseconds: 320);
+  Duration get _switchDuration =>
+      reduceMotion(context) ? Timing.fade : const Duration(milliseconds: 320);
   String? _picked;
+
+  /// The last typed answer was accepted with a typo forgiven.
+  bool _closeEnough = false;
 
   @override
   void initState() {
     super.initState();
     final scope = context.getInheritedWidgetOfExactType<AppScope>()!;
     _matcher = AnswerMatcher({
-      for (final c in scope.countries) c.id: widget.mode.capitals ? c.capitalAliases : c.aliases,
+      for (final c in scope.countries)
+        c.id: widget.mode.capitals ? c.capitalAliases : c.aliases,
     });
     _start();
     // After the frame: Home listens to this, and must not rebuild mid-build.
     WidgetsBinding.instance.addPostFrameCallback(
-      (_) => scope.lastPlayed.value = (mode: widget.mode, continent: widget.continent),
+      (_) => scope.lastPlayed.value = (
+        mode: widget.mode,
+        continent: widget.continent,
+      ),
     );
   }
 
@@ -68,18 +79,40 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
     super.dispose();
   }
 
-  Future<void> _answer(String? id) async {
+  /// The right answer as the player gives it: a capital or a country name.
+  String get _answerText {
+    final t = _session.current.target;
+    return widget.mode == QuizMode.capitalTyped ? t.capital : t.name;
+  }
+
+  Future<void> _answer(String? id, {bool near = false}) async {
     final result = await _session.submit(id);
     if (result == null || !mounted) return;
     HapticFeedback.lightImpact();
-    setState(() => _picked = id);
-    _advance = Timer(result.correct ? Timing.revealCorrect : Timing.revealWrong, _next);
+    announce(
+      context,
+      result.correct ? 'Correct, $_answerText' : 'Wrong. It’s $_answerText',
+    );
+    setState(() {
+      _picked = id;
+      _closeEnough = near && result.correct;
+    });
+    _advance = Timer(
+      result.correct ? Timing.revealCorrect : Timing.revealWrong,
+      _next,
+    );
   }
 
   /// Close the quiz; once anything is answered, ask first.
   Future<void> _leave() async {
-    if (!_session.isDone && (_session.index > 0 || _session.currentResult != null) &&
-        !await confirm(context, title: 'End quiz?', message: 'Answers so far are not saved.', action: 'End quiz')) {
+    if (!_session.isDone &&
+        (_session.index > 0 || _session.currentResult != null) &&
+        !await confirm(
+          context,
+          title: 'End quiz?',
+          message: 'Answers so far are not saved.',
+          action: 'End quiz',
+        )) {
       return;
     }
     if (mounted) context.pop();
@@ -91,79 +124,102 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
     setState(() {
       _session.next();
       _picked = null;
+      _closeEnough = false;
     });
-
   }
 
   void _onTyped(String text) {
     // Auto-submit only on the right answer; a wrong but valid name waits for
     // Enter, since the player may still be typing a longer one.
-    if (_matcher.lookup(text) == _session.current.target.id) _answer(_session.current.target.id);
+    if (_matcher.lookup(text) == _session.current.target.id) {
+      _answer(_session.current.target.id);
+    }
   }
 
   void _onEnter(String text) {
     if (_session.currentResult != null) return _next();
-    _answer(_matcher.lookup(text));
+    final exact = _matcher.lookup(text);
+    _answer(exact ?? _matcher.near(text), near: exact == null);
   }
 
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
     return Scaffold(
-      body: SafeArea(
-        child: CallbackShortcuts(
-          bindings: {
-            const SingleActivator(LogicalKeyboardKey.escape): _leave,
-            if (widget.mode.choices > 0)
-              for (var i = 0; i < widget.mode.choices; i++)
-                SingleActivator(LogicalKeyboardKey(LogicalKeyboardKey.digit1.keyId + i)): () {
-                  if (!_session.isDone && _session.currentResult == null) _answer(_session.current.choices[i].id);
-                },
-          },
-          child: Focus(
-            autofocus: widget.mode.choices > 0,
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 640),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: Space.l),
-                  child: Column(
-                    children: [
-                      _TopBar(session: _session, onClose: _leave),
-                      Expanded(
-                        child: AnimatedSwitcher(
-                          duration: _switchDuration,
-                          switchInCurve: Curves.easeOutCubic,
-                          switchOutCurve: Curves.easeInCubic,
-                          transitionBuilder: (child, anim) => FadeTransition(
-                            opacity: anim,
-                            child: reduceMotion(context)
-                                ? child
-                                : SlideTransition(
-                                    position: Tween(begin: const Offset(0.04, 0), end: Offset.zero).animate(anim),
-                                    child: child,
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: AtlasBackground(
+              focus: _atlasFocus[widget.continent] ?? const Offset(15, 30),
+            ),
+          ),
+          SafeArea(
+            child: CallbackShortcuts(
+              bindings: {
+                const SingleActivator(LogicalKeyboardKey.escape): _leave,
+                if (widget.mode.choices > 0)
+                  for (var i = 0; i < widget.mode.choices; i++)
+                    SingleActivator(
+                      LogicalKeyboardKey(LogicalKeyboardKey.digit1.keyId + i),
+                    ): () {
+                      if (!_session.isDone && _session.currentResult == null) {
+                        _answer(_session.current.choices[i].id);
+                      }
+                    },
+              },
+              child: Focus(
+                autofocus: widget.mode.choices > 0,
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 640),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: Space.l),
+                      child: Column(
+                        children: [
+                          _TopBar(session: _session, onClose: _leave),
+                          Expanded(
+                            child: AnimatedSwitcher(
+                              duration: _switchDuration,
+                              switchInCurve: Curves.easeOutCubic,
+                              switchOutCurve: Curves.easeInCubic,
+                              transitionBuilder: (child, anim) =>
+                                  FadeTransition(
+                                    opacity: anim,
+                                    child: reduceMotion(context)
+                                        ? child
+                                        : SlideTransition(
+                                            position: Tween(
+                                              begin: const Offset(0.04, 0),
+                                              end: Offset.zero,
+                                            ).animate(anim),
+                                            child: child,
+                                          ),
                                   ),
+                              child: _session.isDone
+                                  ? ResultsView.of(
+                                      _session,
+                                      key: const ValueKey('results'),
+                                      mode: widget.mode,
+                                      continent: widget.continent,
+                                      showCapitals: widget.mode.capitals,
+                                      onRetry: () => setState(_start),
+                                      onDone: () => context.pop(),
+                                    )
+                                  : KeyedSubtree(
+                                      key: ValueKey(_session.index),
+                                      child: _questionBody(p),
+                                    ),
+                            ),
                           ),
-                          child: _session.isDone
-                              ? ResultsView.of(
-                                  _session,
-                                  key: const ValueKey('results'),
-                                  mode: widget.mode,
-                                  continent: widget.continent,
-                                  showCapitals: widget.mode.capitals,
-                                  onRetry: () => setState(_start),
-                                  onDone: () => context.pop(),
-                                )
-                              : KeyedSubtree(key: ValueKey(_session.index), child: _questionBody(p)),
-                        ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -172,17 +228,16 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
     final q = _session.current;
     final result = _session.currentResult;
     final compact = MediaQuery.sizeOf(context).height < 700;
+    // Prompt and answers sit together so the eye does not travel between
+    // them; typed answers stay low, next to the on-screen keyboard.
+    final typed = widget.mode.choices == 0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Expanded(
-          child: Center(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: Space.xl),
-              child: _prompt(p, q.target, compact),
-            ),
-          ),
-        ),
+        const Spacer(flex: 2),
+        Center(child: _prompt(p, q.target, compact)),
+        SizedBox(height: compact ? Space.l : Space.xxl),
+        if (typed) const Spacer(flex: 3),
         if (widget.mode.choices > 0)
           for (final c in q.choices)
             Padding(
@@ -192,10 +247,10 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
                 state: result == null
                     ? _OptionState.idle
                     : c.id == q.target.id
-                        ? _OptionState.correct
-                        : c.id == _picked
-                            ? _OptionState.wrong
-                            : _OptionState.dimmed,
+                    ? _OptionState.correct
+                    : c.id == _picked
+                    ? _OptionState.wrong
+                    : _OptionState.dimmed,
                 onTap: result == null ? () => _answer(c.id) : _next,
               ),
             )
@@ -204,9 +259,11 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
             result: result,
             answer: widget.mode.capitals ? q.target.capital : q.target.name,
             hint: widget.mode.capitals ? 'Capital city' : 'Country name',
+            closeEnough: _closeEnough,
             onChanged: _onTyped,
             onEnter: _onEnter,
           ),
+        if (!typed) const Spacer(flex: 3),
         const SizedBox(height: Space.xl),
       ],
     );
@@ -214,26 +271,58 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
 }
 
 extension on _FlagQuizScreenState {
-  Widget _prompt(Palette p, Country target, bool compact) => switch (widget.mode) {
+  Widget _prompt(Palette p, Country target, bool compact) =>
+      switch (widget.mode) {
         QuizMode.capitalTyped => Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              FlagImage(target, height: compact ? 64 : 88, width: 160, radius: 4),
-              const SizedBox(height: Space.l),
-              Text(target.name, textAlign: TextAlign.center, style: TextStyles.largeTitle.copyWith(color: p.label)),
-              const SizedBox(height: Space.xs),
-              Text('What is the capital?', style: TextStyles.callout.copyWith(color: p.secondaryLabel)),
-            ],
-          ),
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            FlagImage(target, height: compact ? 64 : 88, width: 160, radius: 4),
+            const SizedBox(height: Space.l),
+            Text(
+              target.name,
+              textAlign: TextAlign.center,
+              style: TextStyles.largeTitle.copyWith(color: p.label),
+            ),
+            const SizedBox(height: Space.xs),
+            Text(
+              'What is the capital?',
+              style: TextStyles.callout.copyWith(color: p.secondaryLabel),
+            ),
+          ],
+        ),
         QuizMode.capitalChoice => Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(target.capital, textAlign: TextAlign.center, style: TextStyles.largeTitle.copyWith(color: p.label)),
-              const SizedBox(height: Space.xs),
-              Text('Capital of which country?', style: TextStyles.callout.copyWith(color: p.secondaryLabel)),
-            ],
-          ),
-        _ => FlagImage(target, height: compact ? 160 : 220, width: 420, radius: 6),
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              target.capital,
+              textAlign: TextAlign.center,
+              style: TextStyles.largeTitle.copyWith(color: p.label),
+            ),
+            const SizedBox(height: Space.xs),
+            Text(
+              'Capital of which country?',
+              style: TextStyles.callout.copyWith(color: p.secondaryLabel),
+            ),
+          ],
+        ),
+        _ => Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            FlagImage(
+              target,
+              height: compact ? 140 : 200,
+              width: 400,
+              radius: 6,
+            ),
+            const SizedBox(height: Space.l),
+            Text(
+              widget.mode == QuizMode.flagChoice
+                  ? 'Which country is this?'
+                  : 'Name this country',
+              style: TextStyles.callout.copyWith(color: p.secondaryLabel),
+            ),
+          ],
+        ),
       };
 }
 
@@ -247,7 +336,8 @@ class _TopBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = Palette.of(context);
     final total = session.questions.length;
-    final done = (session.index + (session.currentResultOrNull != null ? 1 : 0)).clamp(0, total);
+    final done = (session.index + (session.currentResultOrNull != null ? 1 : 0))
+        .clamp(0, total);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: Space.m),
       child: Row(
@@ -256,31 +346,24 @@ class _TopBar extends StatelessWidget {
             onTap: onClose,
             semanticLabel: 'Close quiz',
             pressedScale: 0.9,
-            child: SizedBox.square(dimension: 36, child: Icon(Icons.close_rounded, size: 24, color: p.secondaryLabel)),
+            child: SizedBox.square(
+              dimension: 36,
+              child: Icon(
+                Icons.close_rounded,
+                size: 24,
+                color: p.secondaryLabel,
+              ),
+            ),
           ),
           const SizedBox(width: Space.m),
-          Expanded(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(2),
-              child: SizedBox(
-                height: 4,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    ColoredBox(color: p.separator),
-                    TweenAnimationBuilder<double>(
-                      tween: Tween(end: total == 0 ? 0 : done / total),
-                      duration: const Duration(milliseconds: 420),
-                      curve: SpringCurve(AppSprings.smooth, const Duration(milliseconds: 420)),
-                      builder: (context, v, _) => Transform.scale(
-                        scaleX: v,
-                        alignment: Alignment.centerLeft,
-                        child: ColoredBox(color: p.accent),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+          Expanded(child: ProgressLine(value: total == 0 ? 0 : done / total)),
+          const SizedBox(width: Space.m),
+          Text(
+            '${(session.index + 1).clamp(1, total)} / $total',
+            style: TextStyles.numeric.copyWith(
+              color: p.label,
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
             ),
           ),
           const SizedBox(width: Space.m),
@@ -321,17 +404,35 @@ class _ClockState extends State<_Clock> {
 
   @override
   Widget build(BuildContext context) => Text(
-        formatDuration(widget.session.elapsed),
-        style: TextStyles.numeric.copyWith(color: Palette.of(context).secondaryLabel, fontSize: 15),
-      );
+    formatDuration(widget.session.elapsed),
+    style: TextStyles.numeric.copyWith(
+      color: Palette.of(context).secondaryLabel,
+      fontSize: 15,
+    ),
+  );
 }
 
-String formatDuration(Duration d) => '${d.inMinutes}:${(d.inSeconds % 60).toString().padLeft(2, '0')}';
+/// Where the atlas behind the quiz is centred, per region: (longitude, latitude).
+const _atlasFocus = {
+  'Africa': Offset(20, 5),
+  'Asia': Offset(95, 35),
+  'Europe': Offset(15, 50),
+  'North America': Offset(-100, 40),
+  'South America': Offset(-60, -15),
+  'Oceania': Offset(145, -25),
+};
+
+String formatDuration(Duration d) =>
+    '${d.inMinutes}:${(d.inSeconds % 60).toString().padLeft(2, '0')}';
 
 enum _OptionState { idle, correct, wrong, dimmed }
 
 class _Option extends StatelessWidget {
-  const _Option({required this.country, required this.state, required this.onTap});
+  const _Option({
+    required this.country,
+    required this.state,
+    required this.onTap,
+  });
 
   final Country country;
   final _OptionState state;
@@ -351,13 +452,38 @@ class _Option extends StatelessWidget {
       semanticLabel: country.name,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.l - 1),
+        padding: const EdgeInsets.symmetric(
+          horizontal: Space.l,
+          vertical: Space.l - 1,
+        ),
         decoration: BoxDecoration(
           color: bg,
           borderRadius: BorderRadius.circular(Radii.row),
-          border: Border.all(color: state == _OptionState.idle || state == _OptionState.dimmed ? p.separator : bg, width: 0.5),
+          border: Border.all(
+            color: state == _OptionState.idle || state == _OptionState.dimmed
+                ? p.separator
+                : bg,
+            width: 0.5,
+          ),
         ),
-        child: Text(country.name, style: TextStyles.body.copyWith(color: fg, fontWeight: FontWeight.w500)),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                country.name,
+                style: TextStyles.body.copyWith(
+                  color: fg,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+            // A mark as well as a colour, so the result never rests on colour alone.
+            if (state == _OptionState.correct)
+              Icon(Icons.check_rounded, size: 20, color: fg),
+            if (state == _OptionState.wrong)
+              Icon(Icons.close_rounded, size: 20, color: fg),
+          ],
+        ),
       ),
     );
     if (state != _OptionState.correct || reduceMotion(context)) return row;
@@ -380,11 +506,14 @@ class _TypedAnswer extends StatefulWidget {
     required this.result,
     required this.answer,
     required this.hint,
+    required this.closeEnough,
     required this.onChanged,
     required this.onEnter,
   });
 
   final GradeResult? result;
+  final bool closeEnough;
+
   /// The right answer, shown once graded.
   final String answer;
   final String hint;
@@ -418,9 +547,18 @@ class _TypedAnswerState extends State<_TypedAnswer> {
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
-    final _TypedAnswer(:result, :answer, :hint, :onChanged, :onEnter) = widget;
+    final _TypedAnswer(
+      :result,
+      :answer,
+      :hint,
+      :closeEnough,
+      :onChanged,
+      :onEnter,
+    ) = widget;
     final r = result;
-    final border = r == null ? Colors.transparent : (r.correct ? p.correct : p.wrong);
+    final border = r == null
+        ? Colors.transparent
+        : (r.correct ? p.correct : p.wrong);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -429,9 +567,27 @@ class _TypedAnswerState extends State<_TypedAnswer> {
           child: AnimatedOpacity(
             opacity: r == null ? 0 : 1,
             duration: Timing.fade,
-            child: Text(
-              r == null ? '' : (r.correct ? answer : 'It’s $answer'),
-              style: TextStyles.bodyStrong.copyWith(color: r?.correct ?? false ? p.correct : p.wrong),
+            child: Row(
+              children: [
+                if (r != null) ...[
+                  Icon(
+                    r.correct ? Icons.check_rounded : Icons.close_rounded,
+                    size: 18,
+                    color: r.correct ? p.correct : p.wrong,
+                  ),
+                  const SizedBox(width: Space.xs),
+                ],
+                Text(
+                  r == null
+                      ? ''
+                      : (r.correct
+                            ? (closeEnough ? 'Close enough: $answer' : answer)
+                            : 'It’s $answer'),
+                  style: TextStyles.bodyStrong.copyWith(
+                    color: r?.correct ?? false ? p.correct : p.wrong,
+                  ),
+                ),
+              ],
             ),
           ),
         ),
@@ -462,13 +618,16 @@ class _TypedAnswerState extends State<_TypedAnswer> {
               hintText: hint,
               hintStyle: TextStyles.body.copyWith(color: p.tertiaryLabel),
               border: InputBorder.none,
-              contentPadding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.l - 1),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: Space.l,
+                vertical: Space.l - 1,
+              ),
             ),
           ),
         ),
         const SizedBox(height: Space.s),
         Text(
-          r == null ? 'Press Enter to skip' : 'Press Enter to continue',
+          '${submitKey(context)} to ${r == null ? 'skip' : 'continue'}',
           style: TextStyles.footnote.copyWith(color: p.tertiaryLabel),
         ),
       ],

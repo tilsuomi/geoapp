@@ -34,17 +34,20 @@ class NameAllSession {
 
   /// Checks [input]. With [force] (Enter, or the pause after [NameOutcome.waiting])
   /// a valid answer is accepted even if a longer one could still follow.
-  ({NameOutcome outcome, String? id}) check(String input, {bool force = false}) {
-    final id = matcher.lookup(input);
-    if (id == null || isDone) return (outcome: NameOutcome.none, id: null);
-    if (!_ids.contains(id)) return (outcome: NameOutcome.notInRegion, id: id);
-    if (named.contains(id)) return (outcome: NameOutcome.alreadyNamed, id: id);
+  /// [near] is true when a typo was forgiven, which only happens with [force].
+  ({NameOutcome outcome, String? id, bool near}) check(String input, {bool force = false}) {
+    final exact = matcher.lookup(input);
+    final id = exact ?? (force ? matcher.near(input) : null);
+    final near = exact == null;
+    if (id == null || isDone) return (outcome: NameOutcome.none, id: null, near: false);
+    if (!_ids.contains(id)) return (outcome: NameOutcome.notInRegion, id: id, near: near);
+    if (named.contains(id)) return (outcome: NameOutcome.alreadyNamed, id: id, near: near);
     if (!force && matcher.mightBeLonger(input, (other) => _ids.contains(other) && !named.contains(other))) {
-      return (outcome: NameOutcome.waiting, id: id);
+      return (outcome: NameOutcome.waiting, id: id, near: near);
     }
     named.add(id);
     if (isDone) _clock.stop();
-    return (outcome: NameOutcome.accepted, id: id);
+    return (outcome: NameOutcome.accepted, id: id, near: near);
   }
 
   void giveUp() {

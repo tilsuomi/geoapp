@@ -10,7 +10,9 @@ import '../../app/theme/tokens.dart';
 import '../../core/text/answer_matcher.dart';
 import '../../quiz/mode_spec.dart';
 import '../../quiz/name_all_session.dart';
+import '../../ui/announce.dart';
 import '../../ui/confirm_dialog.dart';
+import '../../ui/progress_line.dart';
 import '../../ui/pressable.dart';
 import '../../ui/round_button.dart';
 import '../flags/flag_quiz_screen.dart' show formatDuration;
@@ -20,7 +22,11 @@ import 'map_view.dart';
 /// Type every country (or capital) in a region from memory; each fills in on
 /// the map the moment its full name (or an accepted abbreviation) is typed.
 class NameAllScreen extends StatefulWidget {
-  const NameAllScreen({super.key, required this.continent, this.capitals = false});
+  const NameAllScreen({
+    super.key,
+    required this.continent,
+    this.capitals = false,
+  });
 
   final String? continent;
   final bool capitals;
@@ -29,13 +35,19 @@ class NameAllScreen extends StatefulWidget {
   State<NameAllScreen> createState() => _NameAllScreenState();
 }
 
-class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProviderStateMixin {
-  late final AppScope _scope = context.getInheritedWidgetOfExactType<AppScope>()!;
+class _NameAllScreenState extends State<NameAllScreen>
+    with SingleTickerProviderStateMixin {
+  late final AppScope _scope = context
+      .getInheritedWidgetOfExactType<AppScope>()!;
   late final AnswerMatcher<String> _matcher = AnswerMatcher({
-    for (final c in _scope.countries) c.id: widget.capitals ? c.capitalAliases : c.aliases,
+    for (final c in _scope.countries)
+      c.id: widget.capitals ? c.capitalAliases : c.aliases,
   });
   late NameAllSession _session;
-  late final _fade = AnimationController(vsync: this, duration: Timing.inkSpread);
+  late final _fade = AnimationController(
+    vsync: this,
+    duration: Timing.inkSpread,
+  );
   final _input = TextEditingController();
   final _focus = FocusNode();
   final _mapKey = GlobalKey<MapViewState>();
@@ -53,7 +65,10 @@ class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProvider
     _start();
     _tick = Timer.periodic(const Duration(seconds: 1), (_) => setState(() {}));
     WidgetsBinding.instance.addPostFrameCallback(
-      (_) => _scope.lastPlayed.value = (mode: widget.capitals ? QuizMode.capitalTypeAll : QuizMode.mapTypeAll, continent: widget.continent),
+      (_) => _scope.lastPlayed.value = (
+        mode: widget.capitals ? QuizMode.capitalTypeAll : QuizMode.mapTypeAll,
+        continent: widget.continent,
+      ),
     );
   }
 
@@ -78,7 +93,9 @@ class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProvider
   void _onChanged(String text, {bool force = false}) {
     _pause?.cancel();
     final r = _session.check(text, force: force);
-    final country = r.id == null ? null : _scope.countries.firstWhere((c) => c.id == r.id);
+    final country = r.id == null
+        ? null
+        : _scope.countries.firstWhere((c) => c.id == r.id);
     final name = widget.capitals ? country?.capital : country?.name;
     setState(() {
       switch (r.outcome) {
@@ -87,7 +104,12 @@ class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProvider
           _fresh = {r.id!};
           _fade.forward(from: 0);
           _input.clear();
-          _setHint(widget.capitals ? '$name, ${country!.name}' : name, error: false);
+          final label = widget.capitals ? '$name, ${country!.name}' : name!;
+          _setHint(r.near ? 'Close enough: $label' : label, error: false);
+          announce(
+            context,
+            '$label. ${_session.named.length} of ${_session.region.length}',
+          );
         case NameOutcome.waiting:
           _setHint(null, error: false);
           _pause = Timer(const Duration(milliseconds: 600), () {
@@ -98,7 +120,14 @@ class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProvider
         case NameOutcome.notInRegion:
           _setHint('$name is not in $_regionName', error: true);
         case NameOutcome.none:
-          _setHint(force && text.trim().isNotEmpty ? widget.capitals ? 'Not a capital' : 'Not a country name' : null, error: true);
+          _setHint(
+            force && text.trim().isNotEmpty
+                ? widget.capitals
+                      ? 'Not a capital'
+                      : 'Not a country name'
+                : null,
+            error: true,
+          );
       }
     });
   }
@@ -110,8 +139,14 @@ class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProvider
 
   /// Close the quiz; once anything is answered, ask first.
   Future<void> _leave() async {
-    if (!_session.isDone && _session.named.isNotEmpty &&
-        !await confirm(context, title: 'End quiz?', message: 'Answers so far are not saved.', action: 'End quiz')) {
+    if (!_session.isDone &&
+        _session.named.isNotEmpty &&
+        !await confirm(
+          context,
+          title: 'End quiz?',
+          message: 'Answers so far are not saved.',
+          action: 'End quiz',
+        )) {
       return;
     }
     if (mounted) context.pop();
@@ -134,12 +169,15 @@ class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProvider
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: Space.l),
                 child: ResultsView(
-                  mode: widget.capitals ? QuizMode.capitalTypeAll : QuizMode.mapTypeAll,
+                  mode: widget.capitals
+                      ? QuizMode.capitalTypeAll
+                      : QuizMode.mapTypeAll,
                   continent: widget.continent,
                   score: _session.named.length,
                   total: _session.region.length,
                   elapsed: _session.elapsed,
                   missed: _session.missed,
+                  asked: [for (final c in _session.region) c.id],
                   showCapitals: widget.capitals,
                   onRetry: () => setState(_start),
                   onDone: () => context.pop(),
@@ -165,10 +203,15 @@ class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProvider
                       child: MapView(
                         key: _mapKey,
                         map: map,
-                        focus: widget.continent == null ? map.worldFrame : map.frame(ids),
+                        focus: widget.continent == null
+                            ? map.worldFrame
+                            : map.frame(ids),
                         active: ids,
                         capitals: widget.capitals,
-                        fills: {for (final id in _session.named) id: p.correct.withValues(alpha: 0.85)},
+                        fills: {
+                          for (final id in _session.named)
+                            id: p.correct.withValues(alpha: 0.6),
+                        },
                         fresh: _fresh,
                         fade: _fade,
                         insets: EdgeInsets.only(top: top + 88),
@@ -183,7 +226,8 @@ class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProvider
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 560),
                         child: _TopBar(
-                          title: 'Name every ${widget.capitals ? 'capital' : 'country'} in $_regionName',
+                          title:
+                              'Name every ${widget.capitals ? 'capital' : 'country'} in $_regionName',
                           named: _session.named.length,
                           total: _session.region.length,
                           elapsed: _session.elapsed,
@@ -206,7 +250,9 @@ class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProvider
               ),
             ),
             _InputBar(
-              placeholder: widget.capitals ? 'Type a capital' : 'Type a country',
+              placeholder: widget.capitals
+                  ? 'Type a capital'
+                  : 'Type a country',
               controller: _input,
               focusNode: _focus,
               hint: _hint,
@@ -249,42 +295,106 @@ class _TopBar extends StatelessWidget {
       decoration: BoxDecoration(
         color: p.surface,
         borderRadius: BorderRadius.circular(Radii.panel),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.10), blurRadius: 24, offset: const Offset(0, 8))],
-      ),
-      child: Row(
-        children: [
-          Pressable(
-            onTap: onClose,
-            semanticLabel: 'Close quiz',
-            pressedScale: 0.9,
-            child: SizedBox.square(dimension: 44, child: Icon(Icons.close_rounded, size: 22, color: p.secondaryLabel)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.10),
+            blurRadius: 24,
+            offset: const Offset(0, 8),
           ),
-          const SizedBox(width: Space.xs),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyles.footnote.copyWith(color: p.secondaryLabel, fontWeight: FontWeight.w600)),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  textBaseline: TextBaseline.alphabetic,
+        ],
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              Pressable(
+                onTap: onClose,
+                semanticLabel: 'Close quiz',
+                pressedScale: 0.9,
+                child: SizedBox.square(
+                  dimension: 44,
+                  child: Icon(
+                    Icons.close_rounded,
+                    size: 22,
+                    color: p.secondaryLabel,
+                  ),
+                ),
+              ),
+              const SizedBox(width: Space.xs),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text('$named', style: TextStyles.title2.copyWith(color: p.label, fontFeatures: const [FontFeature.tabularFigures()])),
-                    Text(' / $total', style: TextStyles.callout.copyWith(color: p.tertiaryLabel)),
-                    const SizedBox(width: Space.m),
-                    Text(formatDuration(elapsed), style: TextStyles.numeric.copyWith(color: p.secondaryLabel, fontSize: 13)),
+                    Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyles.footnote.copyWith(
+                        color: p.secondaryLabel,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.baseline,
+                      textBaseline: TextBaseline.alphabetic,
+                      children: [
+                        Text(
+                          '$named',
+                          style: TextStyles.title2.copyWith(
+                            color: p.label,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                        Text(
+                          ' / $total',
+                          style: TextStyles.callout.copyWith(
+                            color: p.tertiaryLabel,
+                          ),
+                        ),
+                        const SizedBox(width: Space.m),
+                        Text(
+                          formatDuration(elapsed),
+                          style: TextStyles.numeric.copyWith(
+                            color: p.secondaryLabel,
+                            fontSize: 13,
+                          ),
+                        ),
+                      ],
+                    ),
                   ],
                 ),
-              ],
-            ),
+              ),
+              Pressable(
+                onTap: onGiveUp,
+                semanticLabel: 'Give up',
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: Space.m,
+                    vertical: Space.m,
+                  ),
+                  child: Text(
+                    'Give up',
+                    style: TextStyles.callout.copyWith(
+                      color: p.accent,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
-          Pressable(
-            onTap: onGiveUp,
-            semanticLabel: 'Give up',
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Space.m, vertical: Space.m),
-              child: Text('Give up', style: TextStyles.callout.copyWith(color: p.accent, fontWeight: FontWeight.w600)),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              Space.s,
+              Space.xs,
+              Space.s,
+              Space.xs,
+            ),
+            child: ProgressLine(
+              value: total == 0 ? 0 : named / total,
+              height: 3,
             ),
           ),
         ],
@@ -316,14 +426,22 @@ class _InputBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = Palette.of(context);
     return DecoratedBox(
-      decoration: BoxDecoration(color: p.surface, border: Border(top: BorderSide(color: p.separator, width: 0.5))),
+      decoration: BoxDecoration(
+        color: p.surface,
+        border: Border(top: BorderSide(color: p.separator, width: 0.5)),
+      ),
       child: SafeArea(
         top: false,
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 560),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(Space.l, Space.m, Space.l, Space.m),
+              padding: const EdgeInsets.fromLTRB(
+                Space.l,
+                Space.m,
+                Space.l,
+                Space.m,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
@@ -332,7 +450,10 @@ class _InputBar extends StatelessWidget {
                     height: 20,
                     child: AnimatedSwitcher(
                       duration: Timing.fade,
-                      layoutBuilder: (current, previous) => Stack(alignment: Alignment.centerLeft, children: [...previous, ?current]),
+                      layoutBuilder: (current, previous) => Stack(
+                        alignment: Alignment.centerLeft,
+                        children: [...previous, ?current],
+                      ),
                       child: Text(
                         hint ?? '',
                         key: ValueKey(hint),
@@ -345,7 +466,10 @@ class _InputBar extends StatelessWidget {
                   ),
                   const SizedBox(height: Space.xs),
                   DecoratedBox(
-                    decoration: BoxDecoration(color: p.background, borderRadius: BorderRadius.circular(Radii.row)),
+                    decoration: BoxDecoration(
+                      color: p.background,
+                      borderRadius: BorderRadius.circular(Radii.row),
+                    ),
                     child: TextField(
                       controller: controller,
                       focusNode: focusNode,
@@ -359,9 +483,14 @@ class _InputBar extends StatelessWidget {
                       style: TextStyles.body.copyWith(color: p.label),
                       decoration: InputDecoration(
                         hintText: placeholder,
-                        hintStyle: TextStyles.body.copyWith(color: p.tertiaryLabel),
+                        hintStyle: TextStyles.body.copyWith(
+                          color: p.tertiaryLabel,
+                        ),
                         border: InputBorder.none,
-                        contentPadding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.l - 1),
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: Space.l,
+                          vertical: Space.l - 1,
+                        ),
                       ),
                     ),
                   ),

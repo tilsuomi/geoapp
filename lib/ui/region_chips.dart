@@ -5,7 +5,9 @@ import '../core/data/country.dart';
 import 'pressable.dart';
 
 /// "All" plus one chip per continent (or per [options]). [selected] null
-/// means all; with [allLabel] null there is no "All" chip.
+/// means all; with [allLabel] null there is no "All" chip. [more] adds one
+/// last chip that opens a menu of further regions (flag groups), so a long
+/// list never becomes a wall of chips.
 class RegionChips extends StatelessWidget {
   const RegionChips({
     super.key,
@@ -13,7 +15,13 @@ class RegionChips extends StatelessWidget {
     required this.onSelect,
     this.allLabel = 'All',
     this.options = Country.continents,
+    this.more = const {},
+    this.moreLabel = 'Groups',
   });
+
+  /// Menu regions with their country counts.
+  final Map<String, int> more;
+  final String moreLabel;
 
   final String? selected;
   final ValueChanged<String?> onSelect;
@@ -30,16 +38,63 @@ class RegionChips extends StatelessWidget {
       children: [
         for (final c in [if (allLabel != null) null, ...options])
           _Chip(label: c ?? allLabel!, selected: c == selected, onTap: () => onSelect(c)),
+        if (more.isNotEmpty)
+          Builder(
+            builder: (context) {
+              final picked = more.containsKey(selected);
+              return _Chip(
+                label: picked ? selected! : moreLabel,
+                selected: picked,
+                menu: true,
+                onTap: () => _openMenu(context),
+              );
+            },
+          ),
       ],
     );
+  }
+
+  Future<void> _openMenu(BuildContext chip) async {
+    final p = Palette.of(chip);
+    final box = chip.findRenderObject()! as RenderBox;
+    final overlay = Overlay.of(chip).context.findRenderObject()! as RenderBox;
+    final rect = Rect.fromPoints(
+      box.localToGlobal(box.size.bottomLeft(Offset.zero), ancestor: overlay),
+      box.localToGlobal(box.size.bottomRight(Offset.zero), ancestor: overlay),
+    );
+    final choice = await showMenu<String>(
+      context: chip,
+      position: RelativeRect.fromRect(rect.shift(const Offset(0, Space.xs)), Offset.zero & overlay.size),
+      color: p.surface,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.control), side: BorderSide(color: p.separator, width: 0.5)),
+      items: [
+        for (final e in more.entries)
+          PopupMenuItem(
+            value: e.key,
+            child: Row(
+              children: [
+                SizedBox(width: 24, child: e.key == selected ? Icon(Icons.check_rounded, size: 18, color: p.accent) : null),
+                Expanded(child: Text(e.key, style: TextStyles.body.copyWith(color: p.label))),
+                const SizedBox(width: Space.l),
+                Text('${e.value}', style: TextStyles.numeric.copyWith(color: p.tertiaryLabel, fontSize: 13)),
+              ],
+            ),
+          ),
+      ],
+    );
+    // Picking the selected group again clears it.
+    if (choice != null) onSelect(choice == selected ? null : choice);
   }
 }
 
 class _Chip extends StatelessWidget {
-  const _Chip({required this.label, required this.selected, required this.onTap});
+  const _Chip({required this.label, required this.selected, required this.onTap, this.menu = false});
 
   final String label;
   final bool selected;
+
+  /// Opens a menu: shows a disclosure arrow.
+  final bool menu;
   final VoidCallback onTap;
 
   @override
@@ -57,12 +112,21 @@ class _Chip extends StatelessWidget {
           borderRadius: BorderRadius.circular(999),
           border: Border.all(color: selected ? p.accent : p.separator, width: 0.5),
         ),
-        child: Text(
-          label,
-          style: TextStyles.callout.copyWith(
-            color: selected ? p.onAccent : p.label,
-            fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
-          ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              label,
+              style: TextStyles.callout.copyWith(
+                color: selected ? p.onAccent : p.label,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+              ),
+            ),
+            if (menu) ...[
+              const SizedBox(width: 2),
+              Icon(Icons.expand_more_rounded, size: 18, color: selected ? p.onAccent : p.secondaryLabel),
+            ],
+          ],
         ),
       ),
     );

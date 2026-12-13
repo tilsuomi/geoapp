@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,8 +12,16 @@ const _destinations = <_Destination>[
   (label: 'Home', icon: Icons.home_outlined, selectedIcon: Icons.home_rounded),
   (label: 'Maps', icon: Icons.map_outlined, selectedIcon: Icons.map_rounded),
   (label: 'Flags', icon: Icons.flag_outlined, selectedIcon: Icons.flag_rounded),
-  (label: 'Capitals', icon: Icons.location_city_outlined, selectedIcon: Icons.location_city_rounded),
-  (label: 'Stats', icon: Icons.bar_chart_outlined, selectedIcon: Icons.bar_chart_rounded),
+  (
+    label: 'Capitals',
+    icon: Icons.location_city_outlined,
+    selectedIcon: Icons.location_city_rounded,
+  ),
+  (
+    label: 'Stats',
+    icon: Icons.bar_chart_outlined,
+    selectedIcon: Icons.bar_chart_rounded,
+  ),
 ];
 
 /// Bottom tab bar on narrow windows (phones), sidebar on wide ones (Mac, Windows, iPad).
@@ -27,13 +36,38 @@ class AppShell extends StatelessWidget {
     // Tapping the tab you are on scrolls it back to the top.
     final scroll = tabScrollControllers[i];
     if (i == shell.currentIndex && scroll.hasClients) {
-      scroll.animateTo(0, duration: const Duration(milliseconds: 420), curve: Curves.easeOutCubic);
+      scroll.animateTo(
+        0,
+        duration: const Duration(milliseconds: 420),
+        curve: Curves.easeOutCubic,
+      );
     }
     shell.goBranch(i, initialLocation: i == shell.currentIndex);
   }
 
   @override
   Widget build(BuildContext context) {
+    // Cmd+1 to Cmd+5 (Ctrl on Windows) switch tabs, like a Mac app's windows.
+    return CallbackShortcuts(
+      bindings: {
+        for (final (i, _) in _destinations.indexed) ...{
+          SingleActivator(
+            LogicalKeyboardKey(LogicalKeyboardKey.digit1.keyId + i),
+            meta: true,
+          ): () =>
+              _select(i),
+          SingleActivator(
+            LogicalKeyboardKey(LogicalKeyboardKey.digit1.keyId + i),
+            control: true,
+          ): () =>
+              _select(i),
+        },
+      },
+      child: Focus(autofocus: true, child: _layout(context)),
+    );
+  }
+
+  Widget _layout(BuildContext context) {
     final p = Palette.of(context);
     final wide = MediaQuery.sizeOf(context).width >= sidebarBreakpoint;
     final hairline = BorderSide(color: p.separator, width: 0.5);
@@ -44,11 +78,19 @@ class AppShell extends StatelessWidget {
           children: [
             Container(
               width: 232,
-              decoration: BoxDecoration(color: p.surface, border: Border(right: hairline)),
+              decoration: BoxDecoration(
+                color: p.surface,
+                border: Border(right: hairline),
+              ),
               child: SafeArea(
                 right: false,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(Space.m, Space.xxl, Space.m, Space.m),
+                  padding: const EdgeInsets.fromLTRB(
+                    Space.m,
+                    Space.xxl,
+                    Space.m,
+                    Space.m,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -61,7 +103,10 @@ class AppShell extends StatelessWidget {
                               duration: const Duration(milliseconds: 420),
                               curve: reduceMotion(context)
                                   ? Curves.easeOut
-                                  : SpringCurve(AppSprings.snappy, const Duration(milliseconds: 420)),
+                                  : SpringCurve(
+                                      AppSprings.snappy,
+                                      const Duration(milliseconds: 420),
+                                    ),
                               top: shell.currentIndex * _SidebarItem.height,
                               left: 0,
                               right: 0,
@@ -69,7 +114,9 @@ class AppShell extends StatelessWidget {
                               child: DecoratedBox(
                                 decoration: BoxDecoration(
                                   color: p.surfacePressed,
-                                  borderRadius: BorderRadius.circular(Radii.control),
+                                  borderRadius: BorderRadius.circular(
+                                    Radii.control,
+                                  ),
                                 ),
                               ),
                             ),
@@ -77,7 +124,12 @@ class AppShell extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
                                 for (final (i, d) in _destinations.indexed)
-                                  _SidebarItem(destination: d, selected: i == shell.currentIndex, onTap: () => _select(i)),
+                                  _SidebarItem(
+                                    key: ValueKey('nav ${d.label}'),
+                                    destination: d,
+                                    selected: i == shell.currentIndex,
+                                    onTap: () => _select(i),
+                                  ),
                               ],
                             ),
                           ],
@@ -85,7 +137,12 @@ class AppShell extends StatelessWidget {
                       ),
                       const Spacer(),
                       _SidebarItem(
-                        destination: (label: 'Settings', icon: Icons.settings_outlined, selectedIcon: Icons.settings_rounded),
+                        key: const ValueKey('nav Settings'),
+                        destination: (
+                          label: 'Settings',
+                          icon: Icons.settings_outlined,
+                          selectedIcon: Icons.settings_rounded,
+                        ),
                         selected: false,
                         onTap: () => context.push('/settings'),
                       ),
@@ -103,7 +160,10 @@ class AppShell extends StatelessWidget {
     return Scaffold(
       body: shell,
       bottomNavigationBar: DecoratedBox(
-        decoration: BoxDecoration(color: p.surface, border: Border(top: hairline)),
+        decoration: BoxDecoration(
+          color: p.surface,
+          border: Border(top: hairline),
+        ),
         child: SafeArea(
           top: false,
           child: SizedBox(
@@ -111,7 +171,14 @@ class AppShell extends StatelessWidget {
             child: Row(
               children: [
                 for (final (i, d) in _destinations.indexed)
-                  Expanded(child: _TabItem(destination: d, selected: i == shell.currentIndex, onTap: () => _select(i))),
+                  Expanded(
+                    child: _TabItem(
+                      key: ValueKey('nav ${d.label}'),
+                      destination: d,
+                      selected: i == shell.currentIndex,
+                      onTap: () => _select(i),
+                    ),
+                  ),
               ],
             ),
           ),
@@ -122,7 +189,12 @@ class AppShell extends StatelessWidget {
 }
 
 class _TabItem extends StatelessWidget {
-  const _TabItem({required this.destination, required this.selected, required this.onTap});
+  const _TabItem({
+    super.key,
+    required this.destination,
+    required this.selected,
+    required this.onTap,
+  });
 
   final _Destination destination;
   final bool selected;
@@ -139,9 +211,20 @@ class _TabItem extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(selected ? destination.selectedIcon : destination.icon, size: 24, color: color),
+          Icon(
+            selected ? destination.selectedIcon : destination.icon,
+            size: 24,
+            color: color,
+          ),
           const SizedBox(height: 2),
-          Text(destination.label, style: TextStyles.footnote.copyWith(fontSize: 10, fontWeight: FontWeight.w600, color: color)),
+          Text(
+            destination.label,
+            style: TextStyles.footnote.copyWith(
+              fontSize: 10,
+              fontWeight: FontWeight.w600,
+              color: color,
+            ),
+          ),
         ],
       ),
     );
@@ -149,7 +232,12 @@ class _TabItem extends StatelessWidget {
 }
 
 class _SidebarItem extends StatelessWidget {
-  const _SidebarItem({required this.destination, required this.selected, required this.onTap});
+  const _SidebarItem({
+    super.key,
+    required this.destination,
+    required this.selected,
+    required this.onTap,
+  });
 
   final _Destination destination;
   final bool selected;
@@ -170,9 +258,19 @@ class _SidebarItem extends StatelessWidget {
         color: Colors.transparent,
         child: Row(
           children: [
-            Icon(selected ? destination.selectedIcon : destination.icon, size: 20, color: selected ? p.accent : p.secondaryLabel),
+            Icon(
+              selected ? destination.selectedIcon : destination.icon,
+              size: 20,
+              color: selected ? p.accent : p.secondaryLabel,
+            ),
             const SizedBox(width: Space.m),
-            Text(destination.label, style: TextStyles.callout.copyWith(color: p.label, fontWeight: selected ? FontWeight.w600 : FontWeight.w400)),
+            Text(
+              destination.label,
+              style: TextStyles.callout.copyWith(
+                color: p.label,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+              ),
+            ),
           ],
         ),
       ),
@@ -182,7 +280,10 @@ class _SidebarItem extends StatelessWidget {
 
 /// One per tab, for scroll-to-top on reselect. The tab pages use it as their
 /// primary scroll controller.
-final tabScrollControllers = List.generate(_destinations.length, (_) => ScrollController());
+final tabScrollControllers = List.generate(
+  _destinations.length,
+  (_) => ScrollController(),
+);
 
 /// Branch container: keeps every tab alive, fades the newly selected one in.
 /// Opacity only, short; a tab switch should feel instant, not travel.
@@ -197,7 +298,11 @@ class TabFade extends StatefulWidget {
 }
 
 class _TabFadeState extends State<TabFade> with SingleTickerProviderStateMixin {
-  late final _fade = AnimationController(vsync: this, duration: const Duration(milliseconds: 200), value: 1);
+  late final _fade = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 200),
+    value: 1,
+  );
 
   @override
   void didUpdateWidget(TabFade old) {
@@ -225,7 +330,10 @@ class _TabFadeState extends State<TabFade> with SingleTickerProviderStateMixin {
               // Same wrapper for every branch so switching never rebuilds a tab's state.
               child: FadeTransition(
                 opacity: i == widget.index ? curved : kAlwaysCompleteAnimation,
-                child: PrimaryScrollController(controller: tabScrollControllers[i], child: child),
+                child: PrimaryScrollController(
+                  controller: tabScrollControllers[i],
+                  child: child,
+                ),
               ),
             ),
           ),

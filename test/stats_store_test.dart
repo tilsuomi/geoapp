@@ -68,4 +68,37 @@ void main() {
     expect(playedOn(DateTime(2026, 3, 2), now), '2 Mar');
     expect(playedOn(DateTime(2025, 3, 2), now), '2 Mar 2025');
   });
+
+  test('knowledge keeps the latest answer per country, per skill', () {
+    final s = StatsStore()
+      ..add(_r(1, missed: ['FRA']).copyWithAsked(['FRA', 'DEU']))
+      ..add(_r(1).copyWithAsked(['FRA']))
+      ..add(QuizRecord(
+        mode: QuizMode.mapFind,
+        continent: 'Asia',
+        score: 0,
+        total: 1,
+        elapsed: Duration.zero,
+        at: DateTime(2026),
+        missed: const ['JPN'],
+      ));
+    final flags = s.knowledge(QuizTab.flags, (_) => const []);
+    expect(flags, {'FRA': true, 'DEU': true});
+    // Older results without the asked list fall back to the region.
+    final maps = s.knowledge(QuizTab.maps, (r) => r == 'Asia' ? const ['JPN', 'CHN'] : const []);
+    expect(maps, {'JPN': false, 'CHN': true});
+  });
+}
+
+extension on QuizRecord {
+  QuizRecord copyWithAsked(List<String> asked) => QuizRecord(
+        mode: mode,
+        continent: continent,
+        score: score,
+        total: total,
+        elapsed: elapsed,
+        at: at,
+        missed: missed,
+        asked: asked,
+      );
 }

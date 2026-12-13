@@ -369,3 +369,12 @@ The reference video (https://www.tiktok.com/t/ZPFFkYFub/, "20 features to tell C
 | 18 | UTM tracking | Not applicable: no analytics. |
 | 19 | Error state | Done: a clear screen with Try again if the bundled data fails to load; quiz input errors were already shown inline. |
 | 20 | Success state | Done: results screen, "New best". |
+
+## Design review, December 2026
+
+An `/impeccable critique` of the whole app scored 27/40 (snapshot in `.impeccable/critique/`). Fixed in the pass that followed:
+- Home starts first-time players on one quiz ("Start here") and shows **Your atlas**: the world shaded by what you know per skill (Maps, Flags, Capitals). Stats adds known / total per continent; reset moved to the bottom.
+- Answers carry a ✓ or ✗ as well as colour, and are read out by VoiceOver/TalkBack.
+- Typed answers forgive one typo on names of five letters or more, unless two countries are that close ("Sambia"), and say "Close enough".
+- Flag and capital quizzes: prompt and answers grouped, "Which country is this?", a count in the header, the atlas behind. Every quiz header now shares the progress line.
+- Flag groups sit behind one "Groups" chip. Dark map contrast raised, lighter green for named countries, Cmd+1–5 switch tabs, arrow keys step through country names on study maps, wording per device (Enter or Done).

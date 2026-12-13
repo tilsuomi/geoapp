@@ -36,16 +36,10 @@ class _FlagsScreenState extends State<FlagsScreen> {
       title: 'Flags',
       slivers: [
         SliverToBoxAdapter(
-          child: RegionChips(selected: _continent, onSelect: (c) => setState(() => _continent = c)),
-        ),
-        const SliverToBoxAdapter(child: SizedBox(height: Space.s)),
-        SliverToBoxAdapter(
           child: RegionChips(
             selected: _continent,
-            allLabel: null,
-            options: AppScope.of(context).groups.keys.toList(),
-            // Tapping the selected group again clears it.
-            onSelect: (g) => setState(() => _continent = g == _continent ? null : g),
+            more: {for (final g in AppScope.of(context).groups.keys) g: AppScope.of(context).inRegion(g).length},
+            onSelect: (c) => setState(() => _continent = c),
           ),
         ),
         const SliverToBoxAdapter(child: SizedBox(height: Space.xl)),

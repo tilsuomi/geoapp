@@ -18,6 +18,7 @@ class QuizRecord {
     required this.elapsed,
     required this.at,
     required this.missed,
+    this.asked,
   });
 
   factory QuizRecord.fromJson(Map<String, dynamic> j) => QuizRecord(
@@ -28,6 +29,7 @@ class QuizRecord {
         elapsed: Duration(milliseconds: j['ms'] as int),
         at: DateTime.fromMillisecondsSinceEpoch(j['at'] as int),
         missed: (j['missed'] as List).cast<String>(),
+        asked: (j['asked'] as List?)?.cast<String>(),
       );
 
   final QuizMode mode;
@@ -40,6 +42,10 @@ class QuizRecord {
   /// Country ids answered wrong or not named.
   final List<String> missed;
 
+  /// Every country id in the quiz. Null on results saved before this was
+  /// recorded; readers fall back to the region's countries.
+  final List<String>? asked;
+
   double get ratio => total == 0 ? 0 : score / total;
 
   Map<String, dynamic> toJson() => {
@@ -50,6 +56,7 @@ class QuizRecord {
         'ms': elapsed.inMilliseconds,
         'at': at.millisecondsSinceEpoch,
         'missed': missed,
+        'asked': ?asked,
       };
 }
 
@@ -115,6 +122,21 @@ class StatsStore extends ChangeNotifier {
       if (best == null || r.ratio > best.ratio || r.ratio == best.ratio && r.elapsed < best.elapsed) best = r;
     }
     return best;
+  }
+
+  /// What the player knows in one skill: for each country ever asked in a
+  /// [tab] quiz, true if its latest answer was right. [regionIds] stands in
+  /// for [QuizRecord.asked] on older results.
+  Map<String, bool> knowledge(QuizTab tab, Iterable<String> Function(String? region) regionIds) {
+    final known = <String, bool>{};
+    for (final r in records) {
+      if (r.mode.tab != tab) continue;
+      final missed = r.missed.toSet();
+      for (final id in r.asked ?? regionIds(r.continent)) {
+        known[id] = !missed.contains(id);
+      }
+    }
+    return known;
   }
 
   /// Country ids missed most often across every quiz, most first.

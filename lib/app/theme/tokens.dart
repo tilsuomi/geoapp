@@ -91,10 +91,10 @@ class Palette {
     onAccent: Color(0xFF0B1A2C),
     correct: Color(0xFF5CC489),
     wrong: Color(0xFFF07C62),
-    mapWater: Color(0xFF0B1118),
-    mapLand: Color(0xFF253140),
-    mapMuted: Color(0xFF19222D),
-    mapBorder: Color(0xFF4A5A6C),
+    mapWater: Color(0xFF0A1017),
+    mapLand: Color(0xFF34445A),
+    mapMuted: Color(0xFF1E2935),
+    mapBorder: Color(0xFF7487A0),
     grid: Color(0xFF82B4E9),
   );
 

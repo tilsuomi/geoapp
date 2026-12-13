@@ -22,6 +22,7 @@ class ResultsView extends StatefulWidget {
     required this.total,
     required this.elapsed,
     required this.missed,
+    required this.asked,
     this.showCapitals = false,
     required this.onRetry,
     required this.onDone,
@@ -44,6 +45,7 @@ class ResultsView extends StatefulWidget {
           total: session.questions.length,
           elapsed: session.elapsed,
           missed: [for (final q in session.missed) q.target],
+          asked: [for (final q in session.questions) q.target.id],
           onRetry: onRetry,
           onDone: onDone,
         );
@@ -54,6 +56,9 @@ class ResultsView extends StatefulWidget {
   final int total;
   final Duration elapsed;
   final List<Country> missed;
+
+  /// Ids of every country in the quiz, saved for the progress map.
+  final List<String> asked;
 
   /// List each missed country with its capital.
   final bool showCapitals;
@@ -74,7 +79,7 @@ class _ResultsViewState extends State<ResultsView> {
     final w = widget;
     final stats = context.getInheritedWidgetOfExactType<AppScope>()!.stats;
     _previousBest = stats.best(w.mode, w.continent);
-    stats.add(QuizRecord(
+    final record = QuizRecord(
       mode: w.mode,
       continent: w.continent,
       score: w.score,
@@ -82,7 +87,10 @@ class _ResultsViewState extends State<ResultsView> {
       elapsed: w.elapsed,
       at: DateTime.now(),
       missed: [for (final c in w.missed) c.id],
-    ));
+      asked: w.asked,
+    );
+    // After this frame: Home and Stats listen, and must not rebuild mid-build.
+    WidgetsBinding.instance.addPostFrameCallback((_) => stats.add(record));
   }
 
   String get _bestLine {

@@ -3,12 +3,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/app.dart';
 import '../../app/theme/tokens.dart';
-import '../../ui/flag_image.dart';
 import '../maps/map_view.dart';
 import '../../ui/list_row.dart';
 import '../../ui/pressable.dart';
 import '../../ui/tab_page.dart';
+import '../../quiz/mode_spec.dart';
 import '../flags/flags_screen.dart';
+import '../stats/knowledge_atlas.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -17,7 +18,6 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final scope = AppScope.of(context);
     final countries = scope.countries;
-    final sample = countries[DateTime.now().day % countries.length];
 
     return TabPage(
       atlas: const Offset(15, 45),
@@ -26,32 +26,61 @@ class HomeScreen extends StatelessWidget {
         onTap: () => context.push('/settings'),
         semanticLabel: 'Settings',
         pressedScale: 0.9,
-        child: SizedBox.square(dimension: 44, child: Icon(Icons.settings_outlined, size: 24, color: Palette.of(context).secondaryLabel)),
+        child: SizedBox.square(
+          dimension: 44,
+          child: Icon(
+            Icons.settings_outlined,
+            size: 24,
+            color: Palette.of(context).secondaryLabel,
+          ),
+        ),
       ),
       subtitle: '${countries.length} countries to learn',
       slivers: [
         SliverToBoxAdapter(
           child: ValueListenableBuilder(
             valueListenable: scope.lastPlayed,
-            builder: (context, last, _) => last == null
-                ? const SizedBox.shrink()
-                : Padding(
-                    padding: const EdgeInsets.only(bottom: Space.xl),
-                    child: _ContinueCard(
+            builder: (context, last, _) => Padding(
+              padding: const EdgeInsets.only(bottom: Space.xl),
+              // First launch: one clear place to begin instead of a menu.
+              child: last == null
+                  ? _ContinueCard(
+                      label: 'Start here',
+                      title: 'Flags of Europe',
+                      detail:
+                          'Multiple choice, ${scope.idsIn('Europe').length} flags',
+                      continent: 'Europe',
+                      onTap: () => context.push(
+                        quizLocation(QuizMode.flagChoice, 'Europe'),
+                      ),
+                    )
+                  : _ContinueCard(
+                      label: 'Continue',
                       title: '${last.mode.tab.label} · ${last.mode.title}',
                       detail: last.continent ?? 'All continents',
                       continent: last.continent,
-                      onTap: () => context.push(quizLocation(last.mode, last.continent)),
+                      onTap: () =>
+                          context.push(quizLocation(last.mode, last.continent)),
                     ),
-                  ),
+            ),
           ),
         ),
+        const SliverToBoxAdapter(child: SectionLabel('Your atlas')),
+        const SliverToBoxAdapter(child: KnowledgeAtlas()),
+        const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
         const SliverToBoxAdapter(child: SectionLabel('Practice')),
         SliverToBoxAdapter(
           child: ListRow(
             title: 'Maps',
             subtitle: 'Find every country, continent by continent',
-            leading: SizedBox(width: 36, child: Icon(Icons.map_rounded, size: 24, color: Palette.of(context).accent)),
+            leading: SizedBox(
+              width: 36,
+              child: Icon(
+                Icons.map_rounded,
+                size: 24,
+                color: Palette.of(context).accent,
+              ),
+            ),
             onTap: () => context.go('/maps'),
           ),
         ),
@@ -60,7 +89,14 @@ class HomeScreen extends StatelessWidget {
           child: ListRow(
             title: 'Flags',
             subtitle: 'Multiple choice or typed, by continent',
-            leading: SizedBox(width: 36, child: Center(child: FlagImage(sample, height: 24, width: 36, radius: 3))),
+            leading: SizedBox(
+              width: 36,
+              child: Icon(
+                Icons.flag_rounded,
+                size: 24,
+                color: Palette.of(context).accent,
+              ),
+            ),
             onTap: () => context.go('/flags'),
           ),
         ),
@@ -69,7 +105,14 @@ class HomeScreen extends StatelessWidget {
           child: ListRow(
             title: 'Capitals',
             subtitle: 'Type, pick or find every capital',
-            leading: SizedBox(width: 36, child: Icon(Icons.location_city_rounded, size: 24, color: Palette.of(context).accent)),
+            leading: SizedBox(
+              width: 36,
+              child: Icon(
+                Icons.location_city_rounded,
+                size: 24,
+                color: Palette.of(context).accent,
+              ),
+            ),
             onTap: () => context.go('/capitals'),
           ),
         ),
@@ -79,8 +122,15 @@ class HomeScreen extends StatelessWidget {
 }
 
 class _ContinueCard extends StatelessWidget {
-  const _ContinueCard({required this.title, required this.detail, required this.continent, required this.onTap});
+  const _ContinueCard({
+    required this.label,
+    required this.title,
+    required this.detail,
+    required this.continent,
+    required this.onTap,
+  });
 
+  final String label;
   final String title;
   final String detail;
   final String? continent;
@@ -91,21 +141,38 @@ class _ContinueCard extends StatelessWidget {
     final p = Palette.of(context);
     return Pressable(
       onTap: onTap,
-      semanticLabel: 'Continue $title',
+      semanticLabel: '$label: $title',
       child: Container(
         padding: const EdgeInsets.all(Space.xl),
-        decoration: BoxDecoration(color: p.accent, borderRadius: BorderRadius.circular(Radii.panel)),
+        decoration: BoxDecoration(
+          color: p.accent,
+          borderRadius: BorderRadius.circular(Radii.panel),
+        ),
         child: Row(
           children: [
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Continue', style: TextStyles.footnote.copyWith(color: p.onAccent.withValues(alpha: 0.75), fontWeight: FontWeight.w600)),
+                  Text(
+                    label,
+                    style: TextStyles.footnote.copyWith(
+                      color: p.onAccent.withValues(alpha: 0.75),
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                   const SizedBox(height: Space.xs),
-                  Text(title, style: TextStyles.title2.copyWith(color: p.onAccent)),
+                  Text(
+                    title,
+                    style: TextStyles.title2.copyWith(color: p.onAccent),
+                  ),
                   const SizedBox(height: 2),
-                  Text(detail, style: TextStyles.callout.copyWith(color: p.onAccent.withValues(alpha: 0.75))),
+                  Text(
+                    detail,
+                    style: TextStyles.callout.copyWith(
+                      color: p.onAccent.withValues(alpha: 0.75),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -129,7 +196,6 @@ class _RegionInset extends StatelessWidget {
     final scope = AppScope.of(context);
     final map = scope.worldMap;
     final ids = scope.idsIn(continent);
-    final p = Palette.of(context);
     return ClipRRect(
       borderRadius: BorderRadius.circular(Radii.control),
       child: SizedBox(
@@ -140,7 +206,7 @@ class _RegionInset extends StatelessWidget {
             map: map,
             focus: continent == null ? map.worldFrame : map.frame(ids),
             active: ids,
-            fills: {for (final id in ids) id: p.surface},
+            fills: {for (final id in ids) id: Colors.white},
             interactive: false,
           ),
         ),

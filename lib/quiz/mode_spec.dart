@@ -4,7 +4,7 @@ enum QuizMode {
   mapFind(
     tab: QuizTab.maps,
     title: 'Find on map',
-    subtitle: 'Tap each country as it is named',
+    subtitle: 'Each country is named; find it on the map',
   ),
   mapTypeAll(
     tab: QuizTab.maps,
@@ -20,12 +20,12 @@ enum QuizMode {
   flagTyped(
     tab: QuizTab.flags,
     title: 'Type the name',
-    subtitle: 'Common abbreviations like DRC or UAE count',
+    subtitle: 'DRC or UAE count, and small typos are forgiven',
   ),
   capitalTyped(
     tab: QuizTab.capitals,
     title: 'Type the capital',
-    subtitle: 'See a country, name its capital',
+    subtitle: 'See a country, name its capital; small typos are forgiven',
   ),
   capitalChoice(
     tab: QuizTab.capitals,
@@ -36,7 +36,7 @@ enum QuizMode {
   capitalFind(
     tab: QuizTab.capitals,
     title: 'Find on map',
-    subtitle: 'Tap each capital as it is named',
+    subtitle: 'Each capital is named; find it on the map',
   ),
   capitalTypeAll(
     tab: QuizTab.capitals,

@@ -2,7 +2,10 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import 'package:flutter/services.dart';
+
 import '../../app/theme/motion.dart';
+import '../../ui/announce.dart';
 import '../../app/theme/tokens.dart';
 import '../../core/data/graticule.dart';
 import '../../core/data/world_map.dart';
@@ -63,6 +66,39 @@ class MapViewState extends State<MapView> {
 
   /// Name label for study mode, at a viewport position.
   final _label = ValueNotifier<(String, Offset)?>(null);
+
+  /// Study mode by keyboard: the country the arrow keys have reached.
+  int _keyIndex = -1;
+  bool _focused = false;
+
+  /// Arrow keys step through the countries in play, alphabetically, showing
+  /// and announcing each name: the keyboard and screen-reader way to study.
+  KeyEventResult _onKey(FocusNode _, KeyEvent e) {
+    final nameOf = widget.nameOf;
+    if (nameOf == null || e is KeyUpEvent) return KeyEventResult.ignored;
+    final step = switch (e.logicalKey) {
+      LogicalKeyboardKey.arrowRight || LogicalKeyboardKey.arrowDown => 1,
+      LogicalKeyboardKey.arrowLeft || LogicalKeyboardKey.arrowUp => -1,
+      _ => 0,
+    };
+    if (step == 0) return KeyEventResult.ignored;
+    final shapes = [
+      for (final s in widget.map.shapes)
+        if (s.inQuiz && (widget.active?.contains(s.id) ?? true)) s,
+    ]..sort((a, b) => nameOf(a.id).compareTo(nameOf(b.id)));
+    if (shapes.isEmpty) return KeyEventResult.handled;
+    _keyIndex = (_keyIndex + step) % shapes.length;
+    final s = shapes[_keyIndex];
+    final name = nameOf(s.id);
+    _hovered.value = s.id;
+    _label.value = (
+      name,
+      MatrixUtils.transformPoint(_transform.value, s.label),
+    );
+    announce(context, name);
+    return KeyEventResult.handled;
+  }
+
   Size? _viewport;
   Rect? _framed;
 
@@ -99,103 +135,151 @@ class MapViewState extends State<MapView> {
     final p = Palette.of(context);
     return ColoredBox(
       color: p.mapWater,
-      child: LayoutBuilder(builder: (context, constraints) {
-        final viewport = constraints.biggest;
-        if (viewport != _viewport || widget.focus != _framed) {
-          _viewport = viewport;
-          fit();
-        }
-        Widget canvas = CustomPaint(
-          size: widget.map.size,
-          isComplex: true,
-          painter: _MapPainter(
-            map: widget.map,
-            palette: p,
-            fills: widget.fills,
-            fresh: widget.fresh,
-            fade: widget.fade,
-            active: widget.active,
-            circles: widget.onTap != null && !widget.capitals,
-            capitals: widget.capitals,
-            crossfade: reduceMotion(context),
-            transform: _transform,
-            hovered: _hovered,
-          ),
-        );
-        final nameOf = widget.nameOf;
-        void point(Offset local) {
-          final hit = _hit(local);
-          final id = hit?.inQuiz ?? false ? hit!.id : null;
-          _hovered.value = id;
-          if (nameOf != null) {
-            _label.value = id == null ? null : (nameOf(id), MatrixUtils.transformPoint(_transform.value, local));
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final viewport = constraints.biggest;
+          if (viewport != _viewport || widget.focus != _framed) {
+            _viewport = viewport;
+            fit();
           }
-        }
-
-        void leave() {
-          _hovered.value = null;
-          _label.value = null;
-        }
-
-        if (widget.onTap != null || nameOf != null) {
-          canvas = MouseRegion(
-            cursor: widget.onTap != null ? SystemMouseCursors.click : MouseCursor.defer,
-            onHover: (e) => point(e.localPosition),
-            onExit: (_) => leave(),
-            child: GestureDetector(
-              onTapUp: (d) => widget.onTap != null ? widget.onTap!(_hit(d.localPosition)) : point(d.localPosition),
-              child: canvas,
+          Widget canvas = CustomPaint(
+            size: widget.map.size,
+            isComplex: true,
+            painter: _MapPainter(
+              map: widget.map,
+              palette: p,
+              fills: widget.fills,
+              fresh: widget.fresh,
+              fade: widget.fade,
+              active: widget.active,
+              circles: widget.onTap != null && !widget.capitals,
+              capitals: widget.capitals,
+              crossfade: reduceMotion(context),
+              transform: _transform,
+              hovered: _hovered,
             ),
           );
-        }
-        final viewer = InteractiveViewer(
-          transformationController: _transform,
-          constrained: false,
-          minScale: 0.05,
-          maxScale: 150,
-          boundaryMargin: EdgeInsets.all(viewport.longestSide),
-          panEnabled: widget.interactive,
-          scaleEnabled: widget.interactive,
-          child: canvas,
-        );
-        if (nameOf == null) return viewer;
-        return Stack(
-          children: [
-            Positioned.fill(child: viewer),
-            ValueListenableBuilder(
-              valueListenable: _label,
-              builder: (context, label, _) {
-                if (label == null) return const SizedBox.shrink();
-                final (name, at) = label;
-                // Above the pointer, nudged inside the map's edges.
-                return Positioned(
-                  left: (at.dx - 80).clamp(Space.s, viewport.width - 160 - Space.s),
-                  top: (at.dy - 44).clamp(Space.s, viewport.height - 36),
-                  width: 160,
-                  child: IgnorePointer(
-                    child: Center(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: Space.m, vertical: Space.xs + 2),
-                        decoration: BoxDecoration(
-                          color: p.label,
-                          borderRadius: BorderRadius.circular(Radii.control),
-                          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.15), blurRadius: 10, offset: const Offset(0, 3))],
-                        ),
-                        child: Text(
-                          name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyles.footnote.copyWith(color: p.background, fontWeight: FontWeight.w600),
+          final nameOf = widget.nameOf;
+          void point(Offset local) {
+            final hit = _hit(local);
+            final id = hit?.inQuiz ?? false ? hit!.id : null;
+            _hovered.value = id;
+            if (nameOf != null) {
+              _label.value = id == null
+                  ? null
+                  : (
+                      nameOf(id),
+                      MatrixUtils.transformPoint(_transform.value, local),
+                    );
+            }
+          }
+
+          void leave() {
+            _hovered.value = null;
+            _label.value = null;
+          }
+
+          if (widget.onTap != null || nameOf != null) {
+            canvas = MouseRegion(
+              cursor: widget.onTap != null
+                  ? SystemMouseCursors.click
+                  : MouseCursor.defer,
+              onHover: (e) => point(e.localPosition),
+              onExit: (_) => leave(),
+              child: GestureDetector(
+                onTapUp: (d) => widget.onTap != null
+                    ? widget.onTap!(_hit(d.localPosition))
+                    : point(d.localPosition),
+                child: canvas,
+              ),
+            );
+          }
+          final viewer = InteractiveViewer(
+            transformationController: _transform,
+            constrained: false,
+            minScale: 0.05,
+            maxScale: 150,
+            boundaryMargin: EdgeInsets.all(viewport.longestSide),
+            panEnabled: widget.interactive,
+            scaleEnabled: widget.interactive,
+            child: canvas,
+          );
+          if (nameOf == null) return viewer;
+          return Focus(
+            onKeyEvent: _onKey,
+            onFocusChange: (f) {
+              setState(() => _focused = f);
+              if (!f) leave();
+            },
+            child: Semantics(
+              label: 'Map. Use the arrow keys to step through country names.',
+              child: Stack(
+                children: [
+                  Positioned.fill(child: viewer),
+                  if (_focused)
+                    Positioned.fill(
+                      child: IgnorePointer(
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            border: Border.all(color: p.accent, width: 2),
+                          ),
                         ),
                       ),
                     ),
+                  ValueListenableBuilder(
+                    valueListenable: _label,
+                    builder: (context, label, _) {
+                      if (label == null) return const SizedBox.shrink();
+                      final (name, at) = label;
+                      // Above the pointer, nudged inside the map's edges.
+                      return Positioned(
+                        left: (at.dx - 80).clamp(
+                          Space.s,
+                          viewport.width - 160 - Space.s,
+                        ),
+                        top: (at.dy - 44).clamp(Space.s, viewport.height - 36),
+                        width: 160,
+                        child: IgnorePointer(
+                          child: Center(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: Space.m,
+                                vertical: Space.xs + 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: p.label,
+                                borderRadius: BorderRadius.circular(
+                                  Radii.control,
+                                ),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withValues(alpha: 0.15),
+                                    blurRadius: 10,
+                                    offset: const Offset(0, 3),
+                                  ),
+                                ],
+                              ),
+                              child: Text(
+                                name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyles.footnote.copyWith(
+                                  color: p.background,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
                   ),
-                );
-              },
+                ],
+              ),
             ),
-          ],
-        );
-      }),
+          );
+        },
+      ),
     );
   }
 }
@@ -240,13 +324,17 @@ class _MapPainter extends CustomPainter {
     final fill = Paint()..isAntiAlias = true;
     final border = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.8 / scale // constant hairline on screen at any zoom
+      ..strokeWidth =
+          0.8 /
+          scale // constant hairline on screen at any zoom
       ..color = palette.mapBorder;
     final hover = hovered.value;
 
-    bool live(MapShape s) => s.inQuiz && (active == null || active!.contains(s.id));
+    bool live(MapShape s) =>
+        s.inQuiz && (active == null || active!.contains(s.id));
 
-    Color withHover(MapShape s, Color c) => s.id == hover ? Color.lerp(c, palette.label, 0.12)! : c;
+    Color withHover(MapShape s, Color c) =>
+        s.id == hover ? Color.lerp(c, palette.label, 0.12)! : c;
     Color landOf(MapShape s) => live(s) ? palette.mapLand : palette.mapMuted;
     Color colorOf(MapShape s) => withHover(s, fills[s.id] ?? landOf(s));
 
@@ -268,15 +356,26 @@ class _MapPainter extends CustomPainter {
         continue;
       }
       if (crossfade) {
-        canvas.drawPath(s.path, fill..color = withHover(s, Color.lerp(landOf(s), target, t)!));
+        canvas.drawPath(
+          s.path,
+          fill..color = withHover(s, Color.lerp(landOf(s), target, t)!),
+        );
         continue;
       }
       canvas.drawPath(s.path, fill..color = withHover(s, landOf(s)));
       final b = s.bounds;
-      final reach = [b.topLeft, b.topRight, b.bottomLeft, b.bottomRight].map((c) => (c - s.label).distance).reduce(math.max);
+      final reach = [
+        b.topLeft,
+        b.topRight,
+        b.bottomLeft,
+        b.bottomRight,
+      ].map((c) => (c - s.label).distance).reduce(math.max);
       canvas
         ..save()
-        ..clipPath(Path()..addOval(Rect.fromCircle(center: s.label, radius: reach * spread)))
+        ..clipPath(
+          Path()
+            ..addOval(Rect.fromCircle(center: s.label, radius: reach * spread)),
+        )
         ..drawPath(s.path, fill..color = withHover(s, target))
         ..restore();
     }
@@ -317,5 +416,10 @@ class _MapPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_MapPainter old) =>
-      old.fills != fills || old.fresh != fresh || old.palette != palette || old.map != map || old.active != active || old.capitals != capitals;
+      old.fills != fills ||
+      old.fresh != fresh ||
+      old.palette != palette ||
+      old.map != map ||
+      old.active != active ||
+      old.capitals != capitals;
 }

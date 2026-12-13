@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart' show Size, TextField, TextInputAction;
+import 'package:material_ui/material_ui.dart' show Icons, Size, TextField, TextInputAction, ValueKey;
 import 'package:geo_quiz/app/app.dart';
 import 'package:geo_quiz/core/data/country.dart';
 import 'package:geo_quiz/core/data/world_map.dart';
@@ -15,7 +15,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Geography'), findsOneWidget);
 
-    await tester.tap(find.text('Flags').last);
+    await tester.tap(find.byKey(const ValueKey('nav Flags')));
     await tester.pumpAndSettle();
     expect(find.text('Multiple choice'), findsOneWidget);
 
@@ -34,7 +34,7 @@ void main() {
     final worldMap = await tester.runAsync(WorldMap.load);
     await tester.pumpWidget(GeoQuizApp(countries: countries!, worldMap: worldMap!));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Maps').last);
+    await tester.tap(find.byKey(const ValueKey('nav Maps')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Europe'));
     await tester.pumpAndSettle();
@@ -54,7 +54,7 @@ void main() {
     final worldMap = await tester.runAsync(WorldMap.load);
     await tester.pumpWidget(GeoQuizApp(countries: countries!, worldMap: worldMap!));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Maps').last);
+    await tester.tap(find.byKey(const ValueKey('nav Maps')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Africa'));
     await tester.pumpAndSettle();
@@ -76,7 +76,7 @@ void main() {
     final worldMap = await tester.runAsync(WorldMap.load);
     await tester.pumpWidget(GeoQuizApp(countries: countries!, worldMap: worldMap!));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Capitals').last);
+    await tester.tap(find.byKey(const ValueKey('nav Capitals')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Europe'));
     await tester.pumpAndSettle();
@@ -95,7 +95,7 @@ void main() {
     expect(find.text('Try again'), findsOneWidget);
     await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Stats').last);
+    await tester.tap(find.byKey(const ValueKey('nav Stats')));
     await tester.pumpAndSettle();
     expect(find.text('Capitals · Name them all'), findsOneWidget);
   });
@@ -109,14 +109,16 @@ void main() {
     final worldMap = await tester.runAsync(WorldMap.load);
     await tester.pumpWidget(GeoQuizApp(countries: countries!, groups: groups!, worldMap: worldMap!));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Flags').last);
+    await tester.tap(find.byKey(const ValueKey('nav Flags')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Nordic cross'));
+    await tester.tap(find.byIcon(Icons.expand_more_rounded));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Nordic cross').last);
     await tester.pumpAndSettle();
     expect(find.text('QUIZ · 5 FLAGS'), findsOneWidget);
     await tester.tap(find.text('Type the name'));
     await tester.pumpAndSettle();
-    expect(find.text('Press Enter to skip'), findsOneWidget);
+    expect(find.textContaining('to skip'), findsOneWidget);
     for (var i = 0; i < 5; i++) {
       // Enter skips the flag; it advances on its own after the reveal.
       await tester.enterText(find.byType(TextField), 'x');
@@ -137,17 +139,21 @@ void main() {
     final worldMap = await tester.runAsync(WorldMap.load);
     await tester.pumpWidget(GeoQuizApp(countries: countries!, groups: groups!, worldMap: worldMap!));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Flags').last);
+    await tester.tap(find.byKey(const ValueKey('nav Flags')));
     await tester.pumpAndSettle();
     // The last chips used to sit past the page edge, drawn but not tappable.
-    await tester.tap(find.text('Landlocked'));
+    await tester.tap(find.byIcon(Icons.expand_more_rounded));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Landlocked').last);
     await tester.pumpAndSettle();
     expect(find.textContaining('QUIZ · 45 FLAGS'), findsOneWidget);
-    await tester.tap(find.text('Pan-Arab colours'));
+    await tester.tap(find.byIcon(Icons.expand_more_rounded));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Pan-Arab colours').last);
     await tester.pumpAndSettle();
     expect(find.text('QUIZ · 9 FLAGS'), findsOneWidget);
 
-    await tester.tap(find.text('Settings').last);
+    await tester.tap(find.byKey(const ValueKey('nav Settings')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Dark'));
     await tester.tap(find.text('UN member states only'));
@@ -165,7 +171,7 @@ void main() {
     final worldMap = await tester.runAsync(WorldMap.load);
     await tester.pumpWidget(GeoQuizApp(countries: countries!, worldMap: worldMap!));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Capitals').last);
+    await tester.tap(find.byKey(const ValueKey('nav Capitals')));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'bogota');
     await tester.pumpAndSettle();
@@ -181,7 +187,7 @@ void main() {
     final worldMap = await tester.runAsync(WorldMap.load);
     await tester.pumpWidget(GeoQuizApp(countries: countries!, worldMap: worldMap!));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Flags').last);
+    await tester.tap(find.byKey(const ValueKey('nav Flags')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Multiple choice'));
     await tester.pumpAndSettle();
@@ -204,7 +210,7 @@ void main() {
     final worldMap = await tester.runAsync(WorldMap.load);
     await tester.pumpWidget(GeoQuizApp(countries: countries!, worldMap: worldMap!));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Maps').last);
+    await tester.tap(find.byKey(const ValueKey('nav Maps')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('South America'));
     await tester.pumpAndSettle();
@@ -212,5 +218,23 @@ void main() {
     await tester.tapAt(tester.getCenter(find.byType(MapView)));
     await tester.pumpAndSettle();
     expect(find.text('Bolivia'), findsOneWidget);
+  });
+
+  testWidgets('first launch offers a starting quiz; Cmd+3 opens Flags', (tester) async {
+    tester.view.physicalSize = const Size(1280, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final countries = await tester.runAsync(Country.loadAll);
+    final worldMap = await tester.runAsync(WorldMap.load);
+    await tester.pumpWidget(GeoQuizApp(countries: countries!, worldMap: worldMap!));
+    await tester.pumpAndSettle();
+    expect(find.text('Start here'), findsOneWidget);
+    expect(find.text('197 not asked yet'), findsOneWidget);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.metaLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit3);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.metaLeft);
+    await tester.pumpAndSettle();
+    expect(find.text('Which country is this?'), findsNothing);
+    expect(find.textContaining('QUIZ · 197 FLAGS'), findsOneWidget);
   });
 }

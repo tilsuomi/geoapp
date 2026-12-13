@@ -9,6 +9,7 @@ import '../../ui/list_row.dart';
 import '../../ui/confirm_dialog.dart';
 import '../../ui/pressable.dart';
 import '../../ui/tab_page.dart';
+import 'knowledge_atlas.dart';
 import '../flags/flag_quiz_screen.dart' show formatDuration;
 import '../flags/flags_screen.dart' show quizLocation;
 
@@ -38,27 +39,93 @@ class StatsScreen extends StatelessWidget {
         final missed = stats.mostMissed();
 
         return TabPage(
-      atlas: const Offset(140, -25),
+          atlas: const Offset(140, -25),
           title: 'Stats',
-          subtitle: stats.records.isEmpty ? null : '${stats.records.length} ${stats.records.length == 1 ? 'quiz' : 'quizzes'} finished',
+          subtitle: stats.records.isEmpty
+              ? null
+              : '${stats.records.length} ${stats.records.length == 1 ? 'quiz' : 'quizzes'} finished',
           slivers: [
-            if (stats.records.isEmpty)
+            const SliverToBoxAdapter(child: SectionLabel('Your atlas')),
+            const SliverToBoxAdapter(child: KnowledgeAtlas(byContinent: true)),
+            if (stats.records.isEmpty) ...[
+              const SliverToBoxAdapter(child: SizedBox(height: Space.l)),
               SliverToBoxAdapter(
-                child: Text('Finish a quiz to see your results here.', style: TextStyles.body.copyWith(color: p.secondaryLabel)),
+                child: Text(
+                  'Countries fill in as you play: green when you get them right, red when they need another look.',
+                  style: TextStyles.body.copyWith(color: p.secondaryLabel),
+                ),
               ),
+            ],
             if (played.isNotEmpty) ...[
+              const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
               const SliverToBoxAdapter(child: SectionLabel('Best results')),
               SliverList.separated(
                 itemCount: played.length,
                 separatorBuilder: (_, _) => const SizedBox(height: Space.s),
                 itemBuilder: (context, i) {
-                  final (key, plays) = (played.keys.elementAt(i), played.values.elementAt(i));
+                  final (key, plays) = (
+                    played.keys.elementAt(i),
+                    played.values.elementAt(i),
+                  );
                   final best = stats.best(key.mode, key.continent)!;
                   return ListRow(
                     title: '${key.mode.tab.label} · ${key.mode.title}',
-                    subtitle: '${key.continent ?? 'All continents'} · best ${best.score} / ${best.total} '
+                    subtitle:
+                        '${key.continent ?? 'All continents'} · best ${best.score} / ${best.total} '
                         'in ${formatDuration(best.elapsed)} · played $plays×, last ${playedOn(lastAt[key]!, now)}',
-                    onTap: () => context.push(quizLocation(key.mode, key.continent)),
+                    onTap: () =>
+                        context.push(quizLocation(key.mode, key.continent)),
+                  );
+                },
+              ),
+            ],
+            if (missed.isNotEmpty) ...[
+              const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
+              const SliverToBoxAdapter(
+                child: SectionLabel('Missed most often'),
+              ),
+              SliverList.builder(
+                itemCount: missed.length,
+                itemBuilder: (context, i) {
+                  final (id, count) = missed[i];
+                  final c = byId[id];
+                  if (c == null) return const SizedBox.shrink();
+                  return Container(
+                    padding: const EdgeInsets.symmetric(vertical: Space.m),
+                    decoration: BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(color: p.separator, width: 0.5),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        SizedBox(
+                          width: 44,
+                          child: Center(
+                            child: FlagImage(
+                              c,
+                              height: 28,
+                              width: 44,
+                              radius: 3,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: Space.m),
+                        Expanded(
+                          child: Text(
+                            c.name,
+                            style: TextStyles.body.copyWith(color: p.label),
+                          ),
+                        ),
+                        Text(
+                          '$count×',
+                          style: TextStyles.numeric.copyWith(
+                            color: p.secondaryLabel,
+                            fontSize: 15,
+                          ),
+                        ),
+                      ],
+                    ),
                   );
                 },
               ),
@@ -71,7 +138,9 @@ class StatsScreen extends StatelessWidget {
                     Expanded(
                       child: Text(
                         'Saved on this device only.',
-                        style: TextStyles.footnote.copyWith(color: p.secondaryLabel),
+                        style: TextStyles.footnote.copyWith(
+                          color: p.secondaryLabel,
+                        ),
                       ),
                     ),
                     Pressable(
@@ -79,35 +148,17 @@ class StatsScreen extends StatelessWidget {
                       semanticLabel: 'Reset stats',
                       child: Padding(
                         padding: const EdgeInsets.all(Space.m),
-                        child: Text('Reset stats', style: TextStyles.callout.copyWith(color: p.wrong, fontWeight: FontWeight.w600)),
+                        child: Text(
+                          'Reset stats',
+                          style: TextStyles.callout.copyWith(
+                            color: p.wrong,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ),
                     ),
                   ],
                 ),
-              ),
-            ],
-            if (missed.isNotEmpty) ...[
-              const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
-              const SliverToBoxAdapter(child: SectionLabel('Missed most often')),
-              SliverList.builder(
-                itemCount: missed.length,
-                itemBuilder: (context, i) {
-                  final (id, count) = missed[i];
-                  final c = byId[id];
-                  if (c == null) return const SizedBox.shrink();
-                  return Container(
-                    padding: const EdgeInsets.symmetric(vertical: Space.m),
-                    decoration: BoxDecoration(border: Border(bottom: BorderSide(color: p.separator, width: 0.5))),
-                    child: Row(
-                      children: [
-                        SizedBox(width: 44, child: Center(child: FlagImage(c, height: 28, width: 44, radius: 3))),
-                        const SizedBox(width: Space.m),
-                        Expanded(child: Text(c.name, style: TextStyles.body.copyWith(color: p.label))),
-                        Text('$count×', style: TextStyles.numeric.copyWith(color: p.secondaryLabel, fontSize: 15)),
-                      ],
-                    ),
-                  );
-                },
               ),
             ],
           ],
@@ -127,7 +178,20 @@ Future<void> _confirmReset(BuildContext context, StatsStore stats) async {
   if (ok) stats.reset();
 }
 
-const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const _months = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
 
 /// "today", "yesterday", "12 Dec" or "12 Dec 2025".
 String playedOn(DateTime at, DateTime now) {
