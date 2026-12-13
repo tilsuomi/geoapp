@@ -249,7 +249,7 @@ Each phase ends with something runnable. Run **ponytail-review** on every phase 
 | **P2 Map: find on map** | Binary geometry loader, `MapPainter`, pan/zoom, hit testing, one continent, then all | Profile on a real 120 Hz device before adding features. |
 | **P3 Map: name them all** | Type-all mode with the prefix-delay rule; filled countries animate in | Reuses the matcher. |
 | **P4 Capitals** | All four capital modes | Mostly ModeSpec entries plus capital-dot rendering. |
-| **P5 Polish and progress** | drift-backed stats, Stats tab, curated flag groups, dark mode, reduce-motion, full motion pass | Run **impeccable-motion-reviewer** and a full apple-design audit. |
+| **P5 Polish and progress** | drift-backed stats, Stats tab, curated flag groups, dark mode, reduce-motion, full motion pass | Run **impeccable-motion-reviewer** and a full apple-design audit.  Also start on the UI ideas from the user's reference video (https://www.tiktok.com/t/ZPFFkYFub/). The cloud session cannot open TikTok, so the specific techniques are still to be described by the user (screenshots or a short list) before this item is scoped. |
 | **P6 Distribution** | App icon and name, About/credits screen (ODbL attribution), GitHub Actions release workflow (Windows + macOS zips on Releases), installable web app on GitHub Pages with offline caching | Free tier first (see §1). Paid signing, notarization and store listings come later, only if the $99 Apple membership is bought. |
 | **P7 Draw the flag** | Drawing canvas, proxy, AI grader | Use the claude-api skill. |
 
