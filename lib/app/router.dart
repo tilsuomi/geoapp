@@ -8,6 +8,7 @@ import '../features/home/home_screen.dart';
 import '../features/maps/map_quiz_screen.dart';
 import '../features/maps/maps_screen.dart';
 import '../features/maps/name_all_screen.dart';
+import '../features/settings/settings_screen.dart';
 import '../features/stats/stats_screen.dart';
 import '../quiz/mode_spec.dart';
 import 'shell.dart';
@@ -26,6 +27,7 @@ GoRouter buildRouter() => GoRouter(
             StatefulShellBranch(routes: [GoRoute(path: '/stats', builder: (_, _) => const StatsScreen())]),
           ],
         ),
+        GoRoute(path: '/settings', pageBuilder: (context, state) => _springPage(state, const SettingsScreen())),
         // Quizzes sit above the shell, so the tab bar or sidebar is hidden.
         GoRoute(
           path: '/quiz/:mode',

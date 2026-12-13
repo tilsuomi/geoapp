@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app/theme/tokens.dart';
 import 'atlas_background.dart';
+import 'pressable.dart';
 
 /// Scrolling page with a large title, content capped at a readable width and
 /// kept left-aligned on wide windows.
@@ -12,7 +13,15 @@ class TabPage extends StatelessWidget {
     this.subtitle,
     required this.atlas,
     required this.slivers,
+    this.trailing,
+    this.onBack,
   });
+
+  /// Beside the title, e.g. a settings button.
+  final Widget? trailing;
+
+  /// Shows a back button above the title (pages pushed over the tabs).
+  final VoidCallback? onBack;
 
   final String title;
   final String? subtitle;
@@ -52,11 +61,26 @@ class TabPage extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            title,
-                            style: TextStyles.largeTitle.copyWith(
-                              color: p.label,
+                          if (onBack != null)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: Space.s),
+                              child: Pressable(
+                                onTap: onBack,
+                                semanticLabel: 'Back',
+                                pressedScale: 0.9,
+                                child: Icon(Icons.arrow_back_rounded, size: 24, color: p.accent),
+                              ),
                             ),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  title,
+                                  style: TextStyles.largeTitle.copyWith(color: p.label),
+                                ),
+                              ),
+                              ?trailing,
+                            ],
                           ),
                           if (subtitle != null) ...[
                             const SizedBox(height: Space.xs),

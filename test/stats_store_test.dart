@@ -47,4 +47,16 @@ void main() {
     SharedPreferences.setMockInitialValues({'records.v1': 'not json'});
     expect((await StatsStore.load()).records, isEmpty);
   });
+
+  test('reset forgets results and the continue target, also after restart', () async {
+    SharedPreferences.setMockInitialValues({});
+    final s = await StatsStore.load();
+    s.add(_r(3));
+    s.lastPlayed.value = (mode: QuizMode.flagTyped, continent: 'Asia');
+    s.reset();
+    expect(s.records, isEmpty);
+    final again = await StatsStore.load();
+    expect(again.records, isEmpty);
+    expect(again.lastPlayed.value, isNull);
+  });
 }

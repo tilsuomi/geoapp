@@ -22,18 +22,15 @@ class RegionChips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      clipBehavior: Clip.none,
-      child: Row(
-        children: [
-          for (final c in [if (allLabel != null) null, ...options])
-            Padding(
-              padding: const EdgeInsets.only(right: Space.s),
-              child: _Chip(label: c ?? allLabel!, selected: c == selected, onTap: () => onSelect(c)),
-            ),
-        ],
-      ),
+    // Wraps rather than scrolling sideways: a sideways row drew chips past
+    // the page edge where they could not be tapped, and mice cannot swipe it.
+    return Wrap(
+      spacing: Space.s,
+      runSpacing: Space.s,
+      children: [
+        for (final c in [if (allLabel != null) null, ...options])
+          _Chip(label: c ?? allLabel!, selected: c == selected, onTap: () => onSelect(c)),
+      ],
     );
   }
 }

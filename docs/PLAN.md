@@ -234,7 +234,7 @@ geo_quiz/
   - Not included: "type all capitals with no country list". It is an unfair prompt.
 - **Quiz screen:** a full-screen route pushed above the shell; the tab bar hides. It has a timer, a progress count, the prompt and the input.
 - **Results:** a sheet on iOS and a centred panel on desktop. It shows score, time, missed items, and Retry / Review on map.
-- **Settings:** partially recognized states, territories, reduce motion, sound.
+- **Settings** (done, Phase 5, opened from the gear on Home or the sidebar): appearance (system, light, dark), reduce motion, UN member states only. Later: territories, sound, account sign-in (P8).
 
 ---
 
@@ -252,6 +252,7 @@ Each phase ends with something runnable. Run **ponytail-review** on every phase 
 | **P5 Polish and progress** | Stats saved on device, Stats tab (done). Cartographic visual pass (started): paper-atlas palette, Newsreader display serif, atlas plate behind each tab, graticule on maps, ink-spread fill for correct map answers, sliding sidebar highlight, tab fade. Curated flag groups (done: `assets/data/groups.json`, plus Landlocked from the data) and a results map of missed countries (done). Still to do: dark-mode review on device; UI ideas from the user's reference video (https://www.tiktok.com/t/ZPFFkYFub/), which tools cannot read, so the user sends screenshots or a list first; and more visual appeal: a paper grain texture on the background, a compass or scale-bar detail on Home, a region picker drawn as a small map instead of chips, and missed microstates drawn as circles on the results map. | Run **impeccable** (polish, animate with motion capture) and an **apple-design** review on each step. |
 | **P6 Distribution** | App icon and name, About/credits screen (ODbL attribution), GitHub Actions release workflow (Windows + macOS zips on Releases), installable web app on GitHub Pages with offline caching | Free tier first (see §1). Paid signing, notarization and store listings come later, only if the $99 Apple membership is bought. |
 | **P7 Draw the flag** | Drawing canvas, proxy, AI grader | Use the claude-api skill. |
+| **P8 Accounts and sync** | Sign in with Apple and with Google; stats, best scores and settings sync across devices. Until then everything stays on the device (`StatsStore`, `AppSettings` in shared_preferences, already shaped as JSON records so they can upload as-is). | Needs a backend: Firebase Auth + Firestore or Supabase, both with free tiers. Sign in with Apple in a native iOS/macOS build needs the paid Apple Developer membership; on the web app it works through the backend's OAuth. Merge rule on first sign-in: keep the union of local and cloud records. |
 
 ---
 

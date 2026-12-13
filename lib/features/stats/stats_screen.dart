@@ -6,6 +6,7 @@ import '../../app/theme/tokens.dart';
 import '../../core/data/stats_store.dart';
 import '../../ui/flag_image.dart';
 import '../../ui/list_row.dart';
+import '../../ui/pressable.dart';
 import '../../ui/tab_page.dart';
 import '../flags/flag_quiz_screen.dart' show formatDuration;
 import '../flags/flags_screen.dart' show quizLocation;
@@ -58,6 +59,29 @@ class StatsScreen extends StatelessWidget {
                 },
               ),
             ],
+            if (stats.records.isNotEmpty) ...[
+              const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
+              SliverToBoxAdapter(
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Saved on this device only.',
+                        style: TextStyles.footnote.copyWith(color: p.secondaryLabel),
+                      ),
+                    ),
+                    Pressable(
+                      onTap: () => _confirmReset(context, stats),
+                      semanticLabel: 'Reset stats',
+                      child: Padding(
+                        padding: const EdgeInsets.all(Space.m),
+                        child: Text('Reset stats', style: TextStyles.callout.copyWith(color: p.wrong, fontWeight: FontWeight.w600)),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
             if (missed.isNotEmpty) ...[
               const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
               const SliverToBoxAdapter(child: SectionLabel('Missed most often')),
@@ -87,4 +111,31 @@ class StatsScreen extends StatelessWidget {
       },
     );
   }
+}
+
+Future<void> _confirmReset(BuildContext context, StatsStore stats) async {
+  final p = Palette.of(context);
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      backgroundColor: p.surface,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.panel)),
+      title: Text('Reset stats?', style: TextStyles.title2.copyWith(color: p.label)),
+      content: Text(
+        'Every quiz result and best score on this device is deleted. This cannot be undone.',
+        style: TextStyles.body.copyWith(color: p.secondaryLabel),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context, false),
+          child: Text('Cancel', style: TextStyles.callout.copyWith(color: p.accent)),
+        ),
+        TextButton(
+          onPressed: () => Navigator.pop(context, true),
+          child: Text('Reset', style: TextStyles.callout.copyWith(color: p.wrong, fontWeight: FontWeight.w600)),
+        ),
+      ],
+    ),
+  );
+  if (ok ?? false) stats.reset();
 }

@@ -27,6 +27,9 @@ void main() {
   });
 
   testWidgets('maps tab opens a find-on-map quiz', (tester) async {
+    tester.view.physicalSize = const Size(1200, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     final countries = await tester.runAsync(Country.loadAll);
     final worldMap = await tester.runAsync(WorldMap.load);
     await tester.pumpWidget(GeoQuizApp(countries: countries!, worldMap: worldMap!));
@@ -123,5 +126,34 @@ void main() {
     }
     expect(find.text('Try again'), findsOneWidget);
     expect(find.byType(MapView), findsOneWidget);
+  });
+
+  testWidgets('every group chip is tappable, settings switch theme and UN-only', (tester) async {
+    tester.view.physicalSize = const Size(1280, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final countries = await tester.runAsync(Country.loadAll);
+    final groups = await tester.runAsync(Country.loadGroups);
+    final worldMap = await tester.runAsync(WorldMap.load);
+    await tester.pumpWidget(GeoQuizApp(countries: countries!, groups: groups!, worldMap: worldMap!));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Flags').last);
+    await tester.pumpAndSettle();
+    // The last chips used to sit past the page edge, drawn but not tappable.
+    await tester.tap(find.text('Landlocked'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('QUIZ · 45 FLAGS'), findsOneWidget);
+    await tester.tap(find.text('Pan-Arab colours'));
+    await tester.pumpAndSettle();
+    expect(find.text('QUIZ · 9 FLAGS'), findsOneWidget);
+
+    await tester.tap(find.text('Settings').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Dark'));
+    await tester.tap(find.text('UN member states only'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Back'));
+    await tester.pumpAndSettle();
+    expect(find.text('QUIZ · 8 FLAGS'), findsOneWidget); // Palestine left out
   });
 }

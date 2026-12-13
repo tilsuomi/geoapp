@@ -22,6 +22,12 @@ class HomeScreen extends StatelessWidget {
     return TabPage(
       atlas: const Offset(15, 45),
       title: 'Geography',
+      trailing: Pressable(
+        onTap: () => context.push('/settings'),
+        semanticLabel: 'Settings',
+        pressedScale: 0.9,
+        child: SizedBox.square(dimension: 44, child: Icon(Icons.settings_outlined, size: 24, color: Palette.of(context).secondaryLabel)),
+      ),
       subtitle: '${countries.length} countries to learn',
       slivers: [
         SliverToBoxAdapter(

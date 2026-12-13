@@ -76,6 +76,12 @@ class AppShell extends StatelessWidget {
                           ],
                         ),
                       ),
+                      const Spacer(),
+                      _SidebarItem(
+                        destination: (label: 'Settings', icon: Icons.settings_outlined, selectedIcon: Icons.settings_rounded),
+                        selected: false,
+                        onTap: () => context.push('/settings'),
+                      ),
                     ],
                   ),
                 ),

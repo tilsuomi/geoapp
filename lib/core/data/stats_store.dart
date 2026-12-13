@@ -98,6 +98,15 @@ class StatsStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Forget every result and the Continue target.
+  void reset() {
+    records.clear();
+    lastPlayed.value = null;
+    _prefs?.remove(_recordsKey);
+    _prefs?.remove(_lastKey);
+    notifyListeners();
+  }
+
   /// Best earlier result for the same mode and region, by score ratio then time.
   QuizRecord? best(QuizMode mode, String? continent) {
     QuizRecord? best;
