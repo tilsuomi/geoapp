@@ -23,7 +23,7 @@ class _MapsScreenState extends State<MapsScreen> {
   @override
   Widget build(BuildContext context) {
     final scope = AppScope.of(context);
-    final ids = scope.countries.where((c) => _continent == null || c.continent == _continent).map((c) => c.id).toList();
+    final ids = scope.idsIn(_continent);
     final modes = QuizMode.of(QuizTab.maps);
 
     return TabPage(
@@ -46,7 +46,7 @@ class _MapsScreenState extends State<MapsScreen> {
               child: MapView(
                 map: scope.worldMap,
                 focus: _continent == null ? scope.worldMap.worldFrame : scope.worldMap.frame(ids),
-                active: ids.toSet(),
+                active: ids,
                 interactive: false,
               ),
             ),

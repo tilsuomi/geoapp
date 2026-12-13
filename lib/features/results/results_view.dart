@@ -7,6 +7,7 @@ import '../../core/data/stats_store.dart';
 import '../../quiz/mode_spec.dart';
 import '../../quiz/quiz_session.dart';
 import '../../ui/flag_image.dart';
+import '../maps/map_view.dart';
 import '../../ui/pressable.dart';
 import '../flags/flag_quiz_screen.dart' show formatDuration;
 
@@ -118,7 +119,9 @@ class _ResultsViewState extends State<ResultsView> {
               Text(_bestLine, style: TextStyles.callout.copyWith(color: p.secondaryLabel)),
               const SizedBox(height: Space.xxl),
               if (missed.isNotEmpty) ...[
-                Text('To review', style: TextStyles.footnote.copyWith(color: p.secondaryLabel, fontWeight: FontWeight.w600)),
+                _MissedMap(region: widget.continent, missed: {for (final c in missed) c.id}),
+                const SizedBox(height: Space.xl),
+                Text('TO REVIEW', style: TextStyles.legend.copyWith(color: p.secondaryLabel)),
                 const SizedBox(height: Space.s),
                 DecoratedBox(
                   decoration: BoxDecoration(color: p.surface, borderRadius: BorderRadius.circular(Radii.row)),
@@ -179,6 +182,36 @@ class _Button extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(color: primary ? p.accent : p.surface, borderRadius: BorderRadius.circular(Radii.row)),
         child: Text(label, style: TextStyles.bodyStrong.copyWith(color: primary ? p.onAccent : p.label)),
+      ),
+    );
+  }
+}
+
+/// The quiz region with every missed country marked, so misses read as places.
+class _MissedMap extends StatelessWidget {
+  const _MissedMap({required this.region, required this.missed});
+
+  final String? region;
+  final Set<String> missed;
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = AppScope.of(context);
+    final p = Palette.of(context);
+    final ids = scope.idsIn(region);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(Radii.panel),
+      child: SizedBox(
+        height: 200,
+        child: IgnorePointer(
+          child: MapView(
+            map: scope.worldMap,
+            focus: region == null ? scope.worldMap.worldFrame : scope.worldMap.frame(ids),
+            active: ids,
+            fills: {for (final id in missed) id: p.wrong.withValues(alpha: 0.8)},
+            interactive: false,
+          ),
+        ),
       ),
     );
   }

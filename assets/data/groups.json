@@ -1,0 +1,10 @@
+[
+  {"name": "European Union", "ids": ["AUT","BEL","BGR","HRV","CYP","CZE","DNK","EST","FIN","FRA","DEU","GRC","HUN","IRL","ITA","LVA","LTU","LUX","MLT","NLD","POL","PRT","ROU","SVK","SVN","ESP","SWE"]},
+  {"name": "G20", "ids": ["ARG","AUS","BRA","CAN","CHN","FRA","DEU","IND","IDN","ITA","JPN","KOR","MEX","RUS","SAU","ZAF","TUR","GBR","USA"]},
+  {"name": "Nordic cross", "ids": ["DNK","FIN","ISL","NOR","SWE"]},
+  {"name": "Tricolours", "ids": ["FRA","ITA","IRL","BEL","ROU","TCD","MLI","GIN","CIV","NGA","PER","MEX","AND","MDA","DEU","NLD","AUT","RUS","LUX","HUN","BGR","EST","LTU","ARM","YEM","SLE","GAB","IND","NER","EGY","SYR","IRQ"]},
+  {"name": "Crescent", "ids": ["TUR","TUN","DZA","LBY","MRT","PAK","MYS","SGP","AZE","UZB","TKM","MDV","COM"]},
+  {"name": "Union Jack", "ids": ["GBR","AUS","NZL","TUV","FJI"]},
+  {"name": "Pan-African colours", "ids": ["ETH","GHA","SEN","MLI","GIN","CMR","TGO","BEN","BFA","GNB","COG"]},
+  {"name": "Pan-Arab colours", "ids": ["JOR","PSE","SDN","ARE","KWT","EGY","SYR","IRQ","YEM"]}
+]

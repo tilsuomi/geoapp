@@ -25,8 +25,7 @@ class _FlagsScreenState extends State<FlagsScreen> {
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
-    final all = AppScope.of(context).countries;
-    final pool = _continent == null ? all : all.where((c) => c.continent == _continent).toList();
+    final pool = AppScope.of(context).inRegion(_continent);
     final modes = QuizMode.of(QuizTab.flags);
 
     return TabPage(
@@ -35,6 +34,16 @@ class _FlagsScreenState extends State<FlagsScreen> {
       slivers: [
         SliverToBoxAdapter(
           child: RegionChips(selected: _continent, onSelect: (c) => setState(() => _continent = c)),
+        ),
+        const SliverToBoxAdapter(child: SizedBox(height: Space.s)),
+        SliverToBoxAdapter(
+          child: RegionChips(
+            selected: _continent,
+            allLabel: null,
+            options: AppScope.of(context).groups.keys.toList(),
+            // Tapping the selected group again clears it.
+            onSelect: (g) => setState(() => _continent = g == _continent ? null : g),
+          ),
         ),
         const SliverToBoxAdapter(child: SizedBox(height: Space.xl)),
         SliverToBoxAdapter(child: SectionLabel('Quiz · ${pool.length} flags')),

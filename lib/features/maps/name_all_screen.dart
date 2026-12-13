@@ -57,10 +57,7 @@ class _NameAllScreenState extends State<NameAllScreen> with SingleTickerProvider
   }
 
   void _start() {
-    final region = [
-      for (final c in _scope.countries)
-        if (widget.continent == null || c.continent == widget.continent) c,
-    ];
+    final region = _scope.inRegion(widget.continent);
     _session = NameAllSession(region: region, matcher: _matcher);
     _fresh = {};
     _hint = null;

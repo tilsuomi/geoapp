@@ -122,10 +122,7 @@ class _RegionInset extends StatelessWidget {
   Widget build(BuildContext context) {
     final scope = AppScope.of(context);
     final map = scope.worldMap;
-    final ids = {
-      for (final c in scope.countries)
-        if (continent == null || c.continent == continent) c.id,
-    };
+    final ids = scope.idsIn(continent);
     final p = Palette.of(context);
     return ClipRRect(
       borderRadius: BorderRadius.circular(Radii.control),

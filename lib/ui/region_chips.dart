@@ -4,13 +4,21 @@ import '../app/theme/tokens.dart';
 import '../core/data/country.dart';
 import 'pressable.dart';
 
-/// "All" plus one chip per continent. [selected] null means all.
+/// "All" plus one chip per continent (or per [options]). [selected] null
+/// means all; with [allLabel] null there is no "All" chip.
 class RegionChips extends StatelessWidget {
-  const RegionChips({super.key, required this.selected, required this.onSelect, this.allLabel = 'All'});
+  const RegionChips({
+    super.key,
+    required this.selected,
+    required this.onSelect,
+    this.allLabel = 'All',
+    this.options = Country.continents,
+  });
 
   final String? selected;
   final ValueChanged<String?> onSelect;
-  final String allLabel;
+  final String? allLabel;
+  final List<String> options;
 
   @override
   Widget build(BuildContext context) {
@@ -19,10 +27,10 @@ class RegionChips extends StatelessWidget {
       clipBehavior: Clip.none,
       child: Row(
         children: [
-          for (final c in [null, ...Country.continents])
+          for (final c in [if (allLabel != null) null, ...options])
             Padding(
               padding: const EdgeInsets.only(right: Space.s),
-              child: _Chip(label: c ?? allLabel, selected: c == selected, onTap: () => onSelect(c)),
+              child: _Chip(label: c ?? allLabel!, selected: c == selected, onTap: () => onSelect(c)),
             ),
         ],
       ),

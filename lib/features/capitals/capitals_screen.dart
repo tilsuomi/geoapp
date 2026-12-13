@@ -22,8 +22,7 @@ class _CapitalsScreenState extends State<CapitalsScreen> {
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
-    final all = AppScope.of(context).countries;
-    final pool = (_continent == null ? all : all.where((c) => c.continent == _continent)).toList()
+    final pool = [...AppScope.of(context).inRegion(_continent)]
       ..sort((a, b) => a.name.compareTo(b.name));
     final modes = QuizMode.of(QuizTab.capitals);
 

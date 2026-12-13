@@ -32,9 +32,9 @@ class FlagQuizScreen extends StatefulWidget {
 class _FlagQuizScreenState extends State<FlagQuizScreen> {
   late QuizSession<String?> _session;
   late AnswerMatcher<String> _matcher;
-  final _input = TextEditingController();
-  final _inputFocus = FocusNode();
   Timer? _advance;
+
+  Duration get _switchDuration => reduceMotion(context) ? Timing.fade : const Duration(milliseconds: 320);
   String? _picked;
 
   @override
@@ -52,8 +52,9 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
   }
 
   void _start() {
-    final all = context.getInheritedWidgetOfExactType<AppScope>()!.countries;
-    final pool = widget.continent == null ? all : all.where((c) => c.continent == widget.continent).toList();
+    final scope = context.getInheritedWidgetOfExactType<AppScope>()!;
+    final all = scope.countries;
+    final pool = scope.inRegion(widget.continent);
     _session = QuizSession(
       questions: buildQuestions(pool, all, choiceCount: widget.mode.choices),
       grader: const IdGrader(),
@@ -63,8 +64,6 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
   @override
   void dispose() {
     _advance?.cancel();
-    _input.dispose();
-    _inputFocus.dispose();
     super.dispose();
   }
 
@@ -82,9 +81,8 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
     setState(() {
       _session.next();
       _picked = null;
-      _input.clear();
     });
-    if (widget.mode.choices == 0) _inputFocus.requestFocus();
+
   }
 
   void _onTyped(String text) {
@@ -93,9 +91,9 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
     if (_matcher.lookup(text) == _session.current.target.id) _answer(_session.current.target.id);
   }
 
-  void _onEnter() {
+  void _onEnter(String text) {
     if (_session.currentResult != null) return _next();
-    _answer(_matcher.lookup(_input.text));
+    _answer(_matcher.lookup(text));
   }
 
   @override
@@ -124,7 +122,7 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
                       _TopBar(session: _session, onClose: () => context.pop()),
                       Expanded(
                         child: AnimatedSwitcher(
-                          duration: reduceMotion(context) ? Timing.fade : const Duration(milliseconds: 320),
+                          duration: _switchDuration,
                           switchInCurve: Curves.easeOutCubic,
                           switchOutCurve: Curves.easeInCubic,
                           transitionBuilder: (child, anim) => FadeTransition(
@@ -193,8 +191,6 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
             )
         else
           _TypedAnswer(
-            controller: _input,
-            focusNode: _inputFocus,
             result: result,
             answer: widget.mode.capitals ? q.target.capital : q.target.name,
             hint: widget.mode.capitals ? 'Capital city' : 'Country name',
@@ -366,10 +362,11 @@ class _Option extends StatelessWidget {
   }
 }
 
-class _TypedAnswer extends StatelessWidget {
+/// Each question gets a fresh field with its own controller and focus: the
+/// outgoing field lives on during the switch animation, and sharing either
+/// with it sends keystrokes to the field being removed.
+class _TypedAnswer extends StatefulWidget {
   const _TypedAnswer({
-    required this.controller,
-    required this.focusNode,
     required this.result,
     required this.answer,
     required this.hint,
@@ -377,18 +374,41 @@ class _TypedAnswer extends StatelessWidget {
     required this.onEnter,
   });
 
-  final TextEditingController controller;
-  final FocusNode focusNode;
   final GradeResult? result;
   /// The right answer, shown once graded.
   final String answer;
   final String hint;
   final ValueChanged<String> onChanged;
-  final VoidCallback onEnter;
+  final ValueChanged<String> onEnter;
+
+  @override
+  State<_TypedAnswer> createState() => _TypedAnswerState();
+}
+
+class _TypedAnswerState extends State<_TypedAnswer> {
+  final controller = TextEditingController();
+  final focusNode = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    // autofocus is skipped while the outgoing field still holds focus, so ask directly.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) focusNode.requestFocus();
+    });
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    focusNode.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
+    final _TypedAnswer(:result, :answer, :hint, :onChanged, :onEnter) = widget;
     final r = result;
     final border = r == null ? Colors.transparent : (r.correct ? p.correct : p.wrong);
     return Column(
@@ -423,8 +443,8 @@ class _TypedAnswer extends StatelessWidget {
             textCapitalization: TextCapitalization.words,
             textInputAction: TextInputAction.done,
             onChanged: onChanged,
-            onSubmitted: (_) {
-              onEnter();
+            onSubmitted: (text) {
+              onEnter(text);
               focusNode.requestFocus();
             },
             style: TextStyles.body.copyWith(color: p.label),

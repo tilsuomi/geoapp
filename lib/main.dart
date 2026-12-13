@@ -7,6 +7,7 @@ import 'core/data/world_map.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final (countries, worldMap, stats) = await (Country.loadAll(), WorldMap.load(), StatsStore.load()).wait;
-  runApp(GeoQuizApp(countries: countries, worldMap: worldMap, stats: stats));
+  final (countries, groups, worldMap, stats) =
+      await (Country.loadAll(), Country.loadGroups(), WorldMap.load(), StatsStore.load()).wait;
+  runApp(GeoQuizApp(countries: countries, groups: groups, worldMap: worldMap, stats: stats));
 }

@@ -51,14 +51,11 @@ class _MapQuizScreenState extends State<MapQuizScreen> with SingleTickerProvider
     );
   }
 
-  late final Set<String> _regionIds = {
-    for (final c in _scope.countries)
-      if (widget.continent == null || c.continent == widget.continent) c.id,
-  };
+  late final Set<String> _regionIds = _scope.idsIn(widget.continent);
 
   void _start() {
     final all = _scope.countries;
-    final pool = widget.continent == null ? all : all.where((c) => c.continent == widget.continent).toList();
+    final pool = _scope.inRegion(widget.continent);
     _session = QuizSession(questions: buildQuestions(pool, all, count: pool.length), grader: const IdGrader());
     _fills.clear();
     _fresh = {};

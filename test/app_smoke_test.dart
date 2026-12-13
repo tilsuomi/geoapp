@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart' show Size, TextField;
+import 'package:material_ui/material_ui.dart' show Size, TextField, TextInputAction;
 import 'package:geo_quiz/app/app.dart';
 import 'package:geo_quiz/core/data/country.dart';
 import 'package:geo_quiz/core/data/world_map.dart';
@@ -95,5 +95,33 @@ void main() {
     await tester.tap(find.text('Stats').last);
     await tester.pumpAndSettle();
     expect(find.text('Capitals · Name them all'), findsOneWidget);
+  });
+
+  testWidgets('a flag group filters the flags quiz, and results map the misses', (tester) async {
+    tester.view.physicalSize = const Size(1200, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final countries = await tester.runAsync(Country.loadAll);
+    final groups = await tester.runAsync(Country.loadGroups);
+    final worldMap = await tester.runAsync(WorldMap.load);
+    await tester.pumpWidget(GeoQuizApp(countries: countries!, groups: groups!, worldMap: worldMap!));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Flags').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Nordic cross'));
+    await tester.pumpAndSettle();
+    expect(find.text('QUIZ · 5 FLAGS'), findsOneWidget);
+    await tester.tap(find.text('Type the name'));
+    await tester.pumpAndSettle();
+    expect(find.text('Press Enter to skip'), findsOneWidget);
+    for (var i = 0; i < 5; i++) {
+      // Enter skips the flag; it advances on its own after the reveal.
+      await tester.enterText(find.byType(TextField), 'x');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('Try again'), findsOneWidget);
+    expect(find.byType(MapView), findsOneWidget);
   });
 }

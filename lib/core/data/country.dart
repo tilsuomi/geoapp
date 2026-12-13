@@ -56,6 +56,15 @@ class Country {
 
   static const continents = ['Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania'];
 
+  /// Curated flag groups (EU, Nordic cross...): name to country ids.
+  static Future<Map<String, Set<String>>> loadGroups() async {
+    final raw = await rootBundle.loadString('assets/data/groups.json');
+    return {
+      for (final g in (jsonDecode(raw) as List).cast<Map<String, dynamic>>())
+        g['name'] as String: (g['ids'] as List).cast<String>().toSet(),
+    };
+  }
+
   static Future<List<Country>> loadAll() async {
     final raw = await rootBundle.loadString('assets/data/countries.json');
     return (jsonDecode(raw) as List).cast<Map<String, dynamic>>().map(Country.fromJson).toList(growable: false);
