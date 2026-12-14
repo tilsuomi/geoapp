@@ -20,3 +20,13 @@ String formatCount(num n) {
 String formatArea(num km2) => km2 < 10 ? '${_trim(km2.toStringAsFixed(1))} km²' : '${groupThousands(km2)} km²';
 
 String _trim(String s) => s.contains('.') ? s.replaceFirst(RegExp(r'\.?0+$'), '') : s;
+
+const _days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/// "2026-12-13" → "Sun 13 Dec 2026"; without [year], "Sun 13 Dec".
+String formatDay(String iso, {bool year = true}) {
+  final d = DateTime.tryParse(iso);
+  if (d == null) return iso;
+  return '${_days[d.weekday - 1]} ${d.day} ${_months[d.month - 1]}${year ? ' ${d.year}' : ''}';
+}

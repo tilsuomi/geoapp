@@ -33,6 +33,8 @@ class StatsScreen extends StatelessWidget {
         final played = <QuizKey, int>{};
         final lastAt = <QuizKey, DateTime>{};
         for (final r in stats.records.reversed) {
+          // Every Daily is its own board; they share one row, to the Daily page.
+          if (r.mode == QuizMode.daily) continue;
           final key = r.key;
           played[key] = (played[key] ?? 0) + 1;
           lastAt.putIfAbsent(key, () => r.at);
@@ -58,9 +60,24 @@ class StatsScreen extends StatelessWidget {
                 ),
               ),
             ],
-            if (played.isNotEmpty) ...[
+            if (played.isNotEmpty || stats.dailyHistory.isNotEmpty) ...[
               const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
               const SliverToBoxAdapter(child: SectionLabel('High scores')),
+              if (stats.dailyHistory.isNotEmpty) ...[
+                SliverToBoxAdapter(
+                  child: ListRow(
+                    title: 'Daily Geoniac',
+                    subtitle: () {
+                      final h = stats.dailyHistory;
+                      final best = h.reduce((a, b) => b.beats(a) ? b : a);
+                      return '${h.length} ${h.length == 1 ? 'day' : 'days'} played · '
+                          'best ${best.score} / ${best.total} in ${formatDuration(best.elapsed)}';
+                    }(),
+                    onTap: () => context.push('/daily'),
+                  ),
+                ),
+                const SliverToBoxAdapter(child: SizedBox(height: Space.s)),
+              ],
               SliverList.separated(
                 itemCount: played.length,
                 separatorBuilder: (_, _) => const SizedBox(height: Space.s),

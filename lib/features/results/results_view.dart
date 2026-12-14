@@ -34,7 +34,7 @@ class ResultsView extends StatefulWidget {
     Key? key,
     required QuizKey quiz,
     bool showCapitals = false,
-    required VoidCallback onRetry,
+    required VoidCallback? onRetry,
     required VoidCallback onDone,
   }) : this(
          quiz: quiz,
@@ -61,7 +61,8 @@ class ResultsView extends StatefulWidget {
 
   /// List each missed country with its capital.
   final bool showCapitals;
-  final VoidCallback onRetry;
+  /// Null when there is no second try (the Daily Geoniac).
+  final VoidCallback? onRetry;
   final VoidCallback onDone;
 
   @override
@@ -197,12 +198,14 @@ class _ResultsViewState extends State<ResultsView> {
         Row(
           children: [
             Expanded(
-              child: _Button(label: 'Done', onTap: onDone, primary: false),
+              child: _Button(label: onRetry == null ? 'Continue' : 'Done', onTap: onDone, primary: onRetry == null),
             ),
-            const SizedBox(width: Space.m),
-            Expanded(
-              child: _Button(label: 'Try again', onTap: onRetry, primary: true),
-            ),
+            if (onRetry case final retry?) ...[
+              const SizedBox(width: Space.m),
+              Expanded(
+                child: _Button(label: 'Try again', onTap: retry, primary: true),
+              ),
+            ],
           ],
         ),
         const SizedBox(height: Space.xl),

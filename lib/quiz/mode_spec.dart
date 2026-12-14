@@ -1,4 +1,5 @@
 import '../core/data/atlas.dart';
+import '../core/text/format.dart';
 
 /// Every playable mode. Home and the tabs read this list, so adding a mode
 /// (capitals, drawn flags) is one entry plus its quiz screen.
@@ -69,10 +70,10 @@ enum QuizMode {
     subtitle: 'See a name, pick its outline from four',
     choices: 4,
   ),
-  mixed(
+  daily(
     tab: QuizTab.games,
-    title: 'Mixed quiz',
-    subtitle: 'Flags, capitals and shapes, 20 questions',
+    title: 'Daily Geoniac',
+    subtitle: '15 questions, easy to hard, the same for everyone. One try a day',
     choices: 4,
   ),
   higherPopulation(
@@ -184,7 +185,10 @@ extension QuizKeyText on QuizKey {
 
   /// "Europe · Hard · No borders", or "All continents".
   String get detail => [
-    if (!mode.streak) continent ?? (atlas == AtlasId.us ? 'All states' : 'All continents'),
+    if (mode == QuizMode.daily)
+      formatDay(continent ?? '')
+    else if (!mode.streak)
+      continent ?? (atlas == AtlasId.us ? 'All states' : 'All continents'),
     if (difficulty != Difficulty.medium) difficulty.label,
     if (!borders) 'No borders',
   ].join(' · ');

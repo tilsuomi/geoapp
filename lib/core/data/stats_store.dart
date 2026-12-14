@@ -105,8 +105,16 @@ class StatsStore extends ChangeNotifier {
     try {
       final raw = prefs.getString(_recordsKey);
       if (raw != null) {
-        records.addAll((jsonDecode(raw) as List).cast<Map<String, dynamic>>().map(QuizRecord.fromJson));
+        for (final j in (jsonDecode(raw) as List).cast<Map<String, dynamic>>()) {
+          // One record of a mode since removed must not lose the others.
+          try {
+            records.add(QuizRecord.fromJson(j));
+          } on Object catch (e) {
+            debugPrint('stats: skipping a stored result ($e)');
+          }
+        }
       }
+      dailyStarted = prefs.getString(_dailyKey);
       final last = prefs.getString(_lastKey);
       if (last != null) {
         lastPlayed.value = _keyFromJson(jsonDecode(last) as Map<String, dynamic>);
@@ -127,6 +135,7 @@ class StatsStore extends ChangeNotifier {
 
   static const _recordsKey = 'records.v1';
   static const _lastKey = 'lastPlayed.v1';
+  static const _dailyKey = 'daily.started';
 
   /// Oldest first; capped so storage stays small.
   static const maxRecords = 500;
@@ -142,12 +151,55 @@ class StatsStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// The last day a Daily Geoniac was started ("2026-12-13"). Starting is
+  /// the one try: quitting, or closing the app, does not give another.
+  String? dailyStarted;
+
+  void startDaily(String day) {
+    dailyStarted = day;
+    _prefs?.setString(_dailyKey, day);
+    notifyListeners();
+  }
+
+  /// That day's Daily Geoniac result, if finished.
+  QuizRecord? daily(String day) {
+    for (final r in records) {
+      if (r.mode == QuizMode.daily && r.continent == day) return r;
+    }
+    return null;
+  }
+
+  /// Every Daily Geoniac played, newest first.
+  List<QuizRecord> get dailyHistory => [
+    for (final r in records.reversed)
+      if (r.mode == QuizMode.daily) r,
+  ];
+
+  /// Days in a row with a Daily played, up to [today] (or yesterday, when
+  /// today is not played yet).
+  int dailyStreak(String today) {
+    final days = {for (final r in dailyHistory) r.continent};
+    var d = DateTime.parse(today);
+    if (!days.contains(today)) d = d.subtract(const Duration(days: 1));
+    var n = 0;
+    while (days.contains(_iso(d))) {
+      n++;
+      d = DateTime(d.year, d.month, d.day - 1);
+    }
+    return n;
+  }
+
+  static String _iso(DateTime t) =>
+      '${t.year.toString().padLeft(4, '0')}-${t.month.toString().padLeft(2, '0')}-${t.day.toString().padLeft(2, '0')}';
+
   /// Forget every result and the Continue target.
   void reset() {
     records.clear();
     lastPlayed.value = null;
+    dailyStarted = null;
     _prefs?.remove(_recordsKey);
     _prefs?.remove(_lastKey);
+    _prefs?.remove(_dailyKey);
     notifyListeners();
   }
 

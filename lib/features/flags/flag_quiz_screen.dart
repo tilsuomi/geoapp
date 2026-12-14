@@ -11,6 +11,8 @@ import '../../app/theme/tokens.dart';
 import '../../core/data/country.dart';
 import '../../core/data/world_map.dart';
 import '../../core/text/answer_matcher.dart';
+import '../../core/data/stats_store.dart';
+import '../../quiz/daily.dart';
 import '../../quiz/grader.dart';
 import '../../quiz/mode_spec.dart';
 import '../../quiz/question.dart';
@@ -66,23 +68,19 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
     });
     _start();
     // After the frame: Home listens to this, and must not rebuild mid-build.
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => scope.lastPlayed.value = widget.quiz,
-    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      scope.lastPlayed.value = widget.quiz;
+      // Opening the Daily is its one try.
+      if (_daily) scope.stats.startDaily(widget.continent!);
+    });
   }
+
+  /// The Daily Geoniac; its day is in [QuizKey.continent].
+  bool get _daily => widget.mode == QuizMode.daily;
 
   late final AppScope _scope = context
       .getInheritedWidgetOfExactType<AppScope>()!;
   late final Atlas _atlas = _scope.atlas(widget.atlas);
-
-  /// Kinds the mixed quiz draws from.
-  static const _mixedKinds = [
-    QuizMode.flagChoice,
-    QuizMode.capitalChoice,
-    QuizMode.outlineChoice,
-    QuizMode.outlineFlag,
-    QuizMode.outlinePick,
-  ];
 
   /// Big enough to recognise as an outline: microstates and small islands
   /// (under 1,000 km²) are specks at any size, so shape questions skip them.
@@ -97,6 +95,13 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
   MapShape? _outline(Country c) => _scope.outlines?.byId[c.id] ?? _atlas.map.byId[c.id];
 
   void _start() {
+    if (_daily) {
+      _session = QuizSession(
+        questions: Daily.build(widget.continent!, _scope.countries, _scope.extras, _drawable),
+        grader: const IdGrader(),
+      );
+      return;
+    }
     final all = _atlas.places;
     var pool = _atlas.inRegion(widget.continent);
     final mode = widget.mode;
@@ -111,24 +116,8 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
       choiceCount: mode.choices,
       difficulty: widget.quiz.difficulty,
       extras: _scope.extras,
-      kinds: mode == QuizMode.mixed ? _mixedKinds : const [],
     );
-    _session = QuizSession(
-      questions: [
-        for (final q in questions)
-          // Mixed: a speck of an island gets a flag question instead of a shape.
-          q.kind != null &&
-                  q.kind!.tab == QuizTab.outlines &&
-                  !q.choices.every(_drawable)
-              ? Question(
-                  q.target,
-                  choices: q.choices,
-                  kind: QuizMode.flagChoice,
-                )
-              : q,
-      ],
-      grader: const IdGrader(),
-    );
+    _session = QuizSession(questions: questions, grader: const IdGrader());
   }
 
   @override
@@ -165,6 +154,7 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
 
   /// Close the quiz; once anything is answered, ask first.
   Future<void> _leave() async {
+    if (_daily && !_session.isDone) return _leaveDaily();
     if (!_session.isDone &&
         (_session.index > 0 || _session.currentResult != null) &&
         !await confirm(
@@ -176,6 +166,35 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
       return;
     }
     if (mounted) context.pop();
+  }
+
+  /// Leaving the Daily ends it: what is answered counts, the rest is wrong,
+  /// and there is no second try today.
+  Future<void> _leaveDaily() async {
+    if (!await confirm(
+      context,
+      title: 'End today’s Daily?',
+      message: 'You get one try a day. Answers so far count; the rest are marked wrong.',
+      action: 'End Daily',
+    )) {
+      return;
+    }
+    if (!mounted) return;
+    _advance?.cancel();
+    final s = _session;
+    _scope.stats.add(
+      QuizRecord(
+        mode: QuizMode.daily,
+        continent: widget.continent,
+        score: s.correctCount,
+        total: s.questions.length,
+        elapsed: s.elapsed,
+        at: DateTime.now(),
+        missed: [for (final q in s.missed) q.target.id],
+        asked: [for (final q in s.questions) q.target.id],
+      ),
+    );
+    context.pop();
   }
 
   void _next() {
@@ -262,8 +281,8 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
                                       key: const ValueKey('results'),
                                       quiz: widget.quiz,
                                       showCapitals: widget.mode.capitals,
-                                      onRetry: () => setState(_start),
-                                      onDone: () => context.pop(),
+                                      onRetry: _daily ? null : () => setState(_start),
+                                      onDone: _daily ? () => context.pop() : () => context.pop(),
                                     )
                                   : KeyedSubtree(
                                       key: ValueKey(_session.index),
@@ -303,6 +322,11 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Spacer(flex: 2),
+        if (q.level case final level?)
+          Padding(
+            padding: const EdgeInsets.only(bottom: Space.m),
+            child: Center(child: _LevelTag(level)),
+          ),
         Center(child: _prompt(p, q.target, kind, compact)),
         SizedBox(height: compact ? Space.l : Space.xxl),
         if (typed) const Spacer(flex: 3),
@@ -545,6 +569,34 @@ String formatDuration(Duration d) =>
     '${d.inMinutes}:${(d.inSeconds % 60).toString().padLeft(2, '0')}';
 
 enum _OptionState { idle, correct, wrong, dimmed }
+
+/// "Easy", "Medium" or "Hard" over a Daily question.
+class _LevelTag extends StatelessWidget {
+  const _LevelTag(this.level);
+
+  final Difficulty level;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final color = switch (level) {
+      Difficulty.easy => p.correct,
+      Difficulty.medium => p.accent,
+      Difficulty.hard => p.wrong,
+    };
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: Space.m, vertical: Space.xs),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(Radii.control),
+      ),
+      child: Text(
+        level.label.toUpperCase(),
+        style: TextStyles.legend.copyWith(color: color),
+      ),
+    );
+  }
+}
 
 /// Four picture options, two by two: flags or outlines. Once answered, each
 /// tile names its place, so a wrong pick still teaches something.

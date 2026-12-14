@@ -10,6 +10,7 @@ import '../../ui/pressable.dart';
 import '../../ui/tab_page.dart';
 import '../../core/data/atlas.dart';
 import '../../core/facts.dart';
+import '../daily/daily_screen.dart' show DailyCard;
 import '../../ui/flag_image.dart';
 import '../../quiz/mode_spec.dart';
 import '../flags/flags_screen.dart';
@@ -25,7 +26,7 @@ class HomeScreen extends StatelessWidget {
 
     return TabPage(
       atlas: const Offset(15, 45),
-      title: 'Geography',
+      title: 'Geoniac',
       trailing: Pressable(
         onTap: () => context.push('/settings'),
         semanticLabel: 'Settings',
@@ -71,6 +72,8 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
         if (scope.extras.byId.isNotEmpty) ...[
+          const SliverToBoxAdapter(child: DailyCard()),
+          const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
           const SliverToBoxAdapter(child: SectionLabel('Fact of the day')),
           const SliverToBoxAdapter(child: _FactCard()),
           const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
@@ -148,10 +151,10 @@ class HomeScreen extends StatelessWidget {
           const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
           const SliverToBoxAdapter(child: SectionLabel('Games')),
           SliverList.separated(
-            itemCount: QuizMode.of(QuizTab.games).length,
+            itemCount: _games.length,
             separatorBuilder: (_, _) => const SizedBox(height: Space.s),
             itemBuilder: (context, i) {
-              final mode = QuizMode.of(QuizTab.games)[i];
+              final mode = _games[i];
               return ListRow(
                 title: mode.title,
                 subtitle: mode.subtitle,
@@ -355,3 +358,6 @@ class _RegionInset extends StatelessWidget {
     );
   }
 }
+
+/// The Daily has its own card at the top of Home.
+final _games = [for (final m in QuizMode.of(QuizTab.games)) if (m != QuizMode.daily) m];

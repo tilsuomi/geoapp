@@ -1,11 +1,11 @@
 {
-    "name": "geo_quiz",
-    "short_name": "geo_quiz",
+    "name": "Geoniac",
+    "short_name": "Geoniac",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Learn every country: maps, flags, capitals and shapes, with a daily quiz.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

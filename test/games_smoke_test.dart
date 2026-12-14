@@ -5,7 +5,9 @@ import 'package:geo_quiz/core/data/country.dart';
 import 'package:geo_quiz/core/data/extras.dart';
 import 'package:geo_quiz/core/data/stats_store.dart';
 import 'package:geo_quiz/core/data/world_map.dart';
+import 'package:geo_quiz/features/flags/flag_quiz_screen.dart' show formatDuration;
 import 'package:geo_quiz/features/maps/map_view.dart';
+import 'package:geo_quiz/quiz/daily.dart';
 import 'package:geo_quiz/quiz/mode_spec.dart';
 import 'package:material_ui/material_ui.dart' show Axis, Scrollable, Size, ValueKey;
 
@@ -48,16 +50,26 @@ void main() {
     expect(stats.best(quizKey(QuizMode.higherPopulation, null)), same(run));
   });
 
-  testWidgets('the mixed quiz runs 20 questions of several kinds to the results', (tester) async {
+  testWidgets('the Daily: 15 questions once, then today’s result and no second try', (tester) async {
     final stats = await _app(tester);
-    await _open(tester, 'Mixed quiz');
-    for (var i = 0; i < 20; i++) {
+    await _open(tester, 'Today’s 15 questions');
+    expect(find.text('Daily Geoniac'), findsWidgets);
+    await tester.tap(find.text('Today’s 15 questions'));
+    await tester.pumpAndSettle();
+    expect(find.text('EASY'), findsOneWidget);
+    for (var i = 0; i < 15; i++) {
       await tester.sendKeyEvent(LogicalKeyboardKey.digit1);
       await tester.pump(const Duration(seconds: 2));
     }
     await tester.pumpAndSettle();
-    expect(find.text(' / 20'), findsOneWidget);
-    expect(stats.records.single.mode, QuizMode.mixed);
+    expect(find.text(' / 15'), findsOneWidget);
+    expect(find.text('Try again'), findsNothing);
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    final run = stats.daily(Daily.today)!;
+    expect(find.text('${run.score} / 15 in ${formatDuration(run.elapsed)}'), findsOneWidget);
+    expect(find.text('Back tomorrow for a new one'), findsOneWidget);
+    expect(stats.dailyStarted, Daily.today);
   });
 
   testWidgets('hidden borders reach the map quiz and its saved result', (tester) async {

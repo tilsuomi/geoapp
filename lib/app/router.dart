@@ -10,7 +10,11 @@ import '../features/maps/map_quiz_screen.dart';
 import '../features/maps/maps_screen.dart';
 import '../features/maps/name_all_screen.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/daily/daily_screen.dart';
 import '../features/games/higher_lower_screen.dart';
+import '../quiz/daily.dart';
+import 'app.dart';
+
 import '../features/us/us_screen.dart';
 import '../features/stats/stats_screen.dart';
 import '../quiz/mode_spec.dart';
@@ -53,6 +57,10 @@ GoRouter buildRouter() => GoRouter(
       ],
     ),
     GoRoute(
+      path: '/daily',
+      pageBuilder: (context, state) => _springPage(state, const DailyScreen()),
+    ),
+    GoRoute(
       path: '/us',
       pageBuilder: (context, state) => _springPage(state, const UsScreen()),
     ),
@@ -86,6 +94,7 @@ GoRouter buildRouter() => GoRouter(
           QuizMode.capitalTypeAll => NameAllScreen(key: key, quiz: quiz),
           QuizMode.higherPopulation ||
           QuizMode.higherArea => HigherLowerScreen(key: key, mode: quiz.mode),
+          QuizMode.daily => _DailyGate(key: key, quiz: quiz),
           _ => FlagQuizScreen(key: key, quiz: quiz),
         });
       },
@@ -126,3 +135,27 @@ Page<void> _springPage(GoRouterState state, Widget child) =>
         );
       },
     );
+
+/// Only today's Daily, and only once: a link or Continue to another day, or
+/// to one already started, shows the Daily page instead. Decided once, when
+/// the page opens, so a rebuild mid-quiz (the quiz marks the day started)
+/// never swaps the running quiz out.
+class _DailyGate extends StatefulWidget {
+  const _DailyGate({super.key, required this.quiz});
+
+  final QuizKey quiz;
+
+  @override
+  State<_DailyGate> createState() => _DailyGateState();
+}
+
+class _DailyGateState extends State<_DailyGate> {
+  late final bool _play = () {
+    final stats = context.getInheritedWidgetOfExactType<AppScope>()!.stats;
+    final today = Daily.today;
+    return widget.quiz.continent == today && stats.dailyStarted != today && stats.daily(today) == null;
+  }();
+
+  @override
+  Widget build(BuildContext context) => _play ? FlagQuizScreen(quiz: widget.quiz) : const DailyScreen();
+}

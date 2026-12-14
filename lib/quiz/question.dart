@@ -5,7 +5,7 @@ import '../core/data/extras.dart';
 import 'mode_spec.dart';
 
 class Question {
-  const Question(this.target, {this.choices = const [], this.kind});
+  const Question(this.target, {this.choices = const [], this.kind, this.level});
 
   final Country target;
 
@@ -15,6 +15,9 @@ class Question {
   /// In the mixed quiz, the mode this question is asked in; otherwise null
   /// and the quiz's own mode applies.
   final QuizMode? kind;
+
+  /// In the Daily Geoniac, how hard this question is; shown with it.
+  final Difficulty? level;
 }
 
 /// The places a flag quiz at [difficulty] asks about: easy keeps the

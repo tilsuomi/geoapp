@@ -13,7 +13,7 @@ void main() {
     final worldMap = await tester.runAsync(WorldMap.load);
     await tester.pumpWidget(GeoQuizApp(countries: countries!, worldMap: worldMap!));
     await tester.pumpAndSettle();
-    expect(find.text('Geography'), findsOneWidget);
+    expect(find.text('Geoniac'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('nav Flags')));
     await tester.pumpAndSettle();

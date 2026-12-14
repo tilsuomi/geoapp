@@ -150,7 +150,7 @@ class GeoQuizApp extends StatelessWidget {
         stats: stats,
         settings: settings,
         child: MaterialApp.router(
-          title: 'Geography',
+          title: 'Geoniac',
           debugShowCheckedModeBanner: false,
           theme: buildTheme(Brightness.light),
           darkTheme: buildTheme(Brightness.dark),

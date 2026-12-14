@@ -1,4 +1,4 @@
-# Geography
+# Geoniac
 
 A geography learning and quiz app for iOS, macOS and Windows, built with Flutter.
 

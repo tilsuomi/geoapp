@@ -391,3 +391,7 @@ Opened from Home ("United States") or the sidebar. The 50 states (no DC or terri
 - **New modes**: find a flag's country on the map; four shape modes (name the shape, type the shape, pick the shape's flag, pick a name's shape), which skip places under 1,000 km²; a 20-question mixed quiz; and two streak games, higher or lower by population and by area (`lib/quiz/comparison.dart`: one entry per comparison).
 - **High scores and leaderboards**: every result is kept per variant (mode, region, atlas, difficulty, borders: `QuizKey`). Results show this device's five best runs with the new one highlighted; Stats lists high scores and opens each board. `Leaderboard` (`lib/core/data/leaderboard.dart`) is the seam for Phase 8: an online board implements the same two calls, keyed by `QuizKey.boardId`.
 - **Fact of the day** on Home, computed from the data (rankings, neighbours, landlocked countries, capitals, look-alike flags), the same on every device for a given day.
+
+## Daily Geoniac
+
+Fifteen questions a day, the same for everyone: five easy, five medium, five hard (by how well known the country is), each level one flag, capital, shape-to-name, shape-to-flag and name-to-shape question. Built from the date with mulberry32, so a server can rebuild and check any day's quiz. Opening it is the one try; leaving early saves what was answered. Each day is its own board (`world/daily/<date>`). With accounts (Phase 8), the one try becomes per account, enforced by the server, and today's leaderboard shows everyone.
