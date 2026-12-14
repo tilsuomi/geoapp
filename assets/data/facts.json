@@ -1,0 +1,1474 @@
+[
+  {
+    "text": "Russia and the United States are less than 4 km apart: Big Diomede and Little Diomede islands face each other across the Bering Strait, a day apart in time.",
+    "ids": [
+      "RUS",
+      "USA"
+    ],
+    "sources": [
+      {
+        "article": "Diomede Islands",
+        "find": [
+          "3.8 km"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Diomede_Islands",
+        "quote": "At their closest points, the two islands are approximately 2.4 miles (3.8 km) away from each other.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Kiribati is the only country in all four hemispheres: it straddles both the equator and the 180th meridian.",
+    "ids": [
+      "KIR"
+    ],
+    "sources": [
+      {
+        "article": "Kiribati",
+        "find": [
+          "hemisphere"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Kiribati",
+        "quote": "== Geography ==  Kiribati consists of 32 atolls and one solitary island (Banaba), extending into the eastern and western hemispheres, as well as the northern and southern hemispheres.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "In 1995 Kiribati moved the International Date Line far to the east, so the whole country shares one day. Its Line Islands are now among the first places on Earth to see each new day.",
+    "ids": [
+      "KIR"
+    ],
+    "sources": [
+      {
+        "article": "Kiribati",
+        "find": [
+          "1995",
+          "date line"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Kiribati",
+        "quote": "In 1995, Kiribati unilaterally moved the International Date Line far to the east to encompass the Line Islands group, so that the country would no longer be divided by the date line.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Samoa skipped Friday 30 December 2011 entirely: it jumped to the other side of the date line, closer in time to Australia and New Zealand.",
+    "ids": [
+      "WSM"
+    ],
+    "sources": [
+      {
+        "article": "Samoa",
+        "find": [
+          "2011",
+          "date line"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Samoa",
+        "quote": "At the end of December 2011, Samoa changed its time zone offset from UTC−11 to UTC+13, effectively jumping forward by one day, omitting Friday, 30 December from the local calendar.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Only three countries are completely surrounded by a single other country: Lesotho by South Africa, and San Marino and Vatican City by Italy.",
+    "ids": [
+      "LSO",
+      "SMR",
+      "VAT"
+    ],
+    "sources": [
+      {
+        "article": "Enclave and exclave",
+        "find": [
+          "San Marino",
+          "Vatican"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Enclave_and_exclave",
+        "quote": "Three such sovereign states exist globally: Lesotho (enclaved by South Africa), San Marino, and Vatican City (both enclaved by Italy).",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Lesotho lies entirely above 1,000 m. Its lowest point, 1,400 m up, is the highest low point of any country.",
+    "ids": [
+      "LSO"
+    ],
+    "sources": [
+      {
+        "article": "Lesotho",
+        "find": [
+          "highest",
+          "lowest point"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Lesotho",
+        "quote": "Its lowest point of 1,400 metres (4,593 ft) is thus the highest lowest point of any country in the world.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "The Gambia is the smallest country on the African mainland, a thin strip along one river surrounded by Senegal on three sides.",
+    "ids": [
+      "GMB",
+      "SEN"
+    ],
+    "sources": [
+      {
+        "article": "The Gambia",
+        "find": [
+          "surround",
+          "Senegal"
+        ],
+        "url": "https://en.wikipedia.org/wiki/The_Gambia",
+        "quote": "Senegal surrounds the Gambia on three sides, with 80 km (50 mi) of coastline on the Atlantic Ocean marking its western extremity.",
+        "checked": "2026-12-13"
+      },
+      {
+        "article": "The Gambia",
+        "find": [
+          "smallest country"
+        ],
+        "url": "https://en.wikipedia.org/wiki/The_Gambia",
+        "quote": "Geographically, the Gambia is the smallest country in continental Africa; it is bounded by Senegal on all sides except for the western part, which is bordered by the Atlantic Ocean.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Brazil borders every country in South America except two: Ecuador and Chile.",
+    "ids": [
+      "BRA",
+      "ECU",
+      "CHL"
+    ],
+    "sources": [
+      {
+        "article": "Brazil",
+        "find": [
+          "Chile",
+          "Ecuador"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Brazil",
+        "quote": "Covering roughly half of South America's land area, it borders all other countries and territories on the continent except Ecuador and Chile.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Chile stretches over 4,300 km from north to south but is only 350 km across at its widest, and 64 km at its narrowest.",
+    "ids": [
+      "CHL"
+    ],
+    "sources": [
+      {
+        "article": "Chile",
+        "find": [
+          "4,300"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Chile",
+        "quote": "== Geography ==  A long and narrow coastal Southern Cone country on the west side of the Andes Mountains, Chile stretches over 4,300 km (2,670 mi) north to south, but only 350 km (217 mi) at its widest point east to west and 64 km (40 mi) at its narrowest point east to west, with an average width of 175 km (109 mi).",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "The Aleutian Islands cross the 180th meridian, so Alaska holds both the westernmost and the easternmost points of the United States.",
+    "ids": [
+      "USA"
+    ],
+    "sources": [
+      {
+        "article": "Aleutian Islands",
+        "find": [
+          "180"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Aleutian_Islands",
+        "quote": "Crossing longitude 180°, at which point east and west longitude end, the archipelago contains both the westernmost and easternmost parts of the United States, by longitude (Amatignak Island and Semisopochnoi Island, respectively).",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Canada and the United States share the longest international border in the world.",
+    "ids": [
+      "CAN",
+      "USA"
+    ],
+    "sources": [
+      {
+        "article": "Canada–United States border",
+        "find": [
+          "longest international border"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Canada%E2%80%93United_States_border",
+        "quote": "It is the longest international border in the world by total length, and the section between Canada and the contiguous United States is the second-longest continuous international border in the world after the Kazakhstan–Russia border.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Canada has the longest coastline of any country.",
+    "ids": [
+      "CAN"
+    ],
+    "sources": [
+      {
+        "article": "Canada",
+        "find": [
+          "coastline"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Canada",
+        "quote": "Its ten provinces and three territories extend from the Atlantic Ocean to the Pacific Ocean and northward into the Arctic Ocean, making it the second-largest country by total area, with the longest coastline of any country.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Canada has more lakes than any other country: around 880,000 of at least 10 hectares, and some 2 million in all.",
+    "ids": [
+      "CAN"
+    ],
+    "sources": [
+      {
+        "article": "List of lakes of Canada",
+        "find": [
+          "880,000"
+        ],
+        "url": "https://en.wikipedia.org/wiki/List_of_lakes_of_Canada",
+        "quote": "According to Environment and Climate Change Canada (ECCC) the country has a larger number of lakes than any other country with the amount ranging between 880,000 lakes (measuring 10 hectares (0.10 square kilometres; 25 acres) and larger) and a total of 2,000,000 throughout Canada.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Istanbul is split between two continents: about two-thirds of its people live in Europe and the rest in Asia, across the Bosphorus.",
+    "ids": [
+      "TUR"
+    ],
+    "sources": [
+      {
+        "article": "Istanbul",
+        "find": [
+          "two-thirds"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Istanbul",
+        "quote": "Geographically divided between two continents; about two-thirds of its population live in Europe, while the rest reside in Asia.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "About a quarter of the Netherlands lies below sea level: 26% of the country.",
+    "ids": [
+      "NLD"
+    ],
+    "sources": [
+      {
+        "article": "Netherlands",
+        "find": [
+          "below sea level"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Netherlands",
+        "quote": "Netherlands literally means \"lower countries\", in reference to its low elevation and flat topography, 26% of which is below sea level.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "The Maldives is the lowest-lying country in the world: its highest natural point is only a few metres above sea level.",
+    "ids": [
+      "MDV"
+    ],
+    "sources": [
+      {
+        "article": "Maldives",
+        "find": [
+          "highest",
+          "metres"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Maldives",
+        "quote": "The Maldives has an average ground-level elevation of around 1.5 metres (4 ft 11 in) above sea level, and a highest natural point of only 2.4 metres (7 ft 10 in), making it the world's lowest-lying country.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "The summit of Chimborazo in Ecuador is the farthest point on Earth’s surface from its centre, farther than Everest, because the Earth bulges at the equator.",
+    "ids": [
+      "ECU"
+    ],
+    "sources": [
+      {
+        "article": "Chimborazo",
+        "find": [
+          "farthest point"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Chimborazo",
+        "quote": "Although not the tallest mountain on Earth relative to sea level—it reaches a height of 6,263 m (20,548 ft), well below that of Mount Everest at 8,849 m (29,032 ft)—its summit is the farthest point on Earth's surface from its center due to its location along the equatorial bulge.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Eight of the world’s ten highest mountains are in Nepal.",
+    "ids": [
+      "NPL"
+    ],
+    "sources": [
+      {
+        "article": "Nepal",
+        "find": [
+          "eight of the"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Nepal",
+        "quote": "Nepal has a diverse geography, including fertile plains, subalpine forested hills, and eight of the world's ten highest mountains, including Mount Everest, the highest point above mean sea level on Earth.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Saudi Arabia is the largest country in the world without a permanent river.",
+    "ids": [
+      "SAU"
+    ],
+    "sources": [
+      {
+        "article": "Saudi Arabia",
+        "find": [
+          "river"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Saudi_Arabia",
+        "quote": "Saudi Arabia is the largest country in the world without permanent rivers.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Lake Assal in Djibouti is the lowest point in Africa, 155 m below sea level.",
+    "ids": [
+      "DJI"
+    ],
+    "sources": [
+      {
+        "article": "Lake Assal (Djibouti)",
+        "find": [
+          "lowest point"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Lake_Assal_%28Djibouti%29",
+        "quote": "Lake Assal is a saline lake that lies 155 m (509 ft) below sea level in the Afar Triangle, making it the lowest point on land in Africa and the third-lowest point on Earth after the Sea of Galilee and the Dead Sea.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "The shores of the Dead Sea, between Jordan and Israel, are the lowest land on Earth, about 440 m below sea level.",
+    "ids": [
+      "JOR",
+      "ISR"
+    ],
+    "sources": [
+      {
+        "article": "Dead Sea",
+        "find": [
+          "lowest"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Dead_Sea",
+        "quote": "As of 2025, the lake's surface is 439.78 metres (1,443 ft) below sea level, making its shores the lowest land-based elevation on Earth.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Angel Falls in Venezuela is the tallest uninterrupted waterfall in the world, at 979 m.",
+    "ids": [
+      "VEN"
+    ],
+    "sources": [
+      {
+        "article": "Angel Falls",
+        "find": [
+          "979"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Angel_Falls",
+        "quote": "It is the world's tallest uninterrupted waterfall, with a height of 979 metres (3,212 ft), and a plunge of 807 m (2,648 ft).",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Peru’s Colca Canyon is about 3,270 m deep, almost twice the depth of the Grand Canyon.",
+    "ids": [
+      "PER"
+    ],
+    "sources": [
+      {
+        "article": "Colca Canyon",
+        "find": [
+          "deep"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Colca_Canyon",
+        "quote": "With a depth of about 3,270 metres (10,730 ft), it is one of the deepest canyons in the world.",
+        "checked": "2026-12-13"
+      },
+      {
+        "article": "Grand Canyon",
+        "find": [
+          "1,857"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Grand_Canyon",
+        "quote": "The Grand Canyon is 277 miles (446 km) long, up to 18 miles (29 km) wide and attains a depth of over a mile (6,093 feet or 1,857 meters).",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Chile’s Atacama is the driest non-polar desert in the world.",
+    "ids": [
+      "CHL"
+    ],
+    "sources": [
+      {
+        "article": "Atacama Desert",
+        "find": [
+          "driest"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Atacama_Desert",
+        "quote": "The Atacama Desert is the driest nonpolar desert in the world, and the second driest overall, behind some specific spots within the McMurdo Dry Valleys.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Vatican City is less than half a square kilometre, yet it leads the world in wine drunk per person, thanks to sacramental use.",
+    "ids": [
+      "VAT"
+    ],
+    "sources": [
+      {
+        "article": "Vatican City",
+        "find": [
+          "per-capita wine"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Vatican_City",
+        "quote": "Further oddities are petty crimes against tourists, resulting in a very high per-capita crime rate, and the city-state leading the world in per-capita wine consumption due to its sacramental use.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Monaco has the shortest coastline of any country with a coast: 3.83 km.",
+    "ids": [
+      "MCO"
+    ],
+    "sources": [
+      {
+        "article": "Monaco",
+        "find": [
+          "shortest"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Monaco",
+        "quote": "It also has the world's shortest national coastline of any non-landlocked nation, at 3.83 km (2.38 mi).",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Indonesia is made up of more than 17,000 islands.",
+    "ids": [
+      "IDN"
+    ],
+    "sources": [
+      {
+        "article": "Indonesia",
+        "find": [
+          "17,"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Indonesia",
+        "quote": "Comprising more than 17,000 islands—including Sumatra, Java, Sulawesi, and parts of Borneo and New Guinea—it is the world's largest archipelagic state and the 14th-largest country by area.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Japan is made up of 14,125 islands, of which only about 260 are inhabited.",
+    "ids": [
+      "JPN"
+    ],
+    "sources": [
+      {
+        "article": "List of islands of Japan",
+        "find": [
+          "14,125"
+        ],
+        "url": "https://en.wikipedia.org/wiki/List_of_islands_of_Japan",
+        "quote": "Japan is an island country of 14,125 islands, of which approximately 260 are inhabited.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Sweden has 267,570 islands, and fewer than 1,000 of them have anyone living on them.",
+    "ids": [
+      "SWE"
+    ],
+    "sources": [
+      {
+        "article": "List of islands of Sweden",
+        "find": [
+          "267,570"
+        ],
+        "url": "https://en.wikipedia.org/wiki/List_of_islands_of_Sweden",
+        "quote": "A 2013 statistics report concluded that there are 267,570 islands in Sweden, though fewer than 1,000 of these are inhabited.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Mexico City is built on a drained lake bed and is still sinking, by almost 50 cm a year in places.",
+    "ids": [
+      "MEX"
+    ],
+    "sources": [
+      {
+        "article": "Mexico City",
+        "find": [
+          "50 centimetres"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Mexico_City",
+        "quote": "Since the beginning of the 20th century the city has sunk as much as nine meters (30 feet) in some areas, and it continues to sink almost 50 centimetres (20 in) every year.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "France uses 12 time zones, more than any other country, thanks to its territories around the world.",
+    "ids": [
+      "FRA"
+    ],
+    "sources": [
+      {
+        "article": "Time in France",
+        "find": [
+          "12"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Time_in_France",
+        "quote": "With its overseas territories, France uses 12 different time zones (13 including its claim in Antarctica), more than any other country in the world.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "China spans five geographical time zones but uses just one, Beijing time.",
+    "ids": [
+      "CHN"
+    ],
+    "sources": [
+      {
+        "article": "Time in China",
+        "find": [
+          "single"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Time_in_China",
+        "quote": "The time in China follows a single standard time offset of UTC+08:00, where Beijing is located, even though the country spans five geographical time zones.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Ethiopia has its own calendar, with 13 months and a year count about seven to eight years behind the Gregorian calendar.",
+    "ids": [
+      "ETH"
+    ],
+    "sources": [
+      {
+        "article": "Ethiopian calendar",
+        "find": [
+          "13 months"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Ethiopian_calendar",
+        "quote": "It has 13 months in a year.",
+        "checked": "2026-12-13"
+      },
+      {
+        "article": "Ethiopian calendar",
+        "find": [
+          "29 August 8 AD"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Ethiopian_calendar",
+        "quote": "Its epoch (first day of first year) equates to 29 August 8 AD.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Nepal’s official calendar is 56 or 57 years ahead of the Gregorian one.",
+    "ids": [
+      "NPL"
+    ],
+    "sources": [
+      {
+        "article": "Vikram Samvat",
+        "find": [
+          "56"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Vikram_Samvat",
+        "quote": "The epoch of the Vikram Samvat calendar is the full moon or new moon of March or April (varies by culture), 57 BCE, so the year count of Vikram Samvat is usually 57 years ahead of the Gregorian calendar, except during the period from January to March/April, when it is ahead by 56 years.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Russia has 11 time zones.",
+    "ids": [
+      "RUS"
+    ],
+    "sources": [
+      {
+        "article": "Time in Russia",
+        "find": [
+          "11 time zones"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Time_in_Russia",
+        "quote": "There are 11 time zones in Russia, which currently observe times ranging from UTC+02:00 to UTC+12:00.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Nepal’s flag is the only national flag that is not a rectangle, and the only one taller than it is wide.",
+    "ids": [
+      "NPL"
+    ],
+    "sources": [
+      {
+        "article": "Flag of Nepal",
+        "find": [
+          "only"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Flag_of_Nepal",
+        "quote": "It is the only non-rectangular national flag in the world and the only one that is taller than it is wide.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Switzerland’s flag is square, not rectangular like nearly every other national flag.",
+    "ids": [
+      "CHE"
+    ],
+    "sources": [
+      {
+        "article": "Flag of Switzerland",
+        "find": [
+          "square"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Flag_of_Switzerland",
+        "quote": "The Swiss flag is square, instead of the rectangular shape typical for national flags.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "The Philippines flies its flag upside down, red on top, to show it is in a state of war.",
+    "ids": [
+      "PHL"
+    ],
+    "sources": [
+      {
+        "article": "Flag of the Philippines",
+        "find": [
+          "state of war"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Flag_of_the_Philippines",
+        "quote": "A unique feature of this flag is its usage to indicate a state of war if it is displayed with the red side on top, which is effectively achieved by flipping the flag upside-down.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Mozambique’s flag has an AK-47 rifle on it, crossed with a hoe over an open book.",
+    "ids": [
+      "MOZ"
+    ],
+    "sources": [
+      {
+        "article": "Flag of Mozambique",
+        "find": [
+          "AK-47"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Flag_of_Mozambique",
+        "quote": "The triangle is charged with a five-pointed gold star in its centre, above which there is a bayonet-equipped AK-47 crossed by a hoe, superimposed on an open book.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Kosovo and Cyprus are the only countries with a map of themselves on their flag.",
+    "ids": [
+      "UNK",
+      "CYP"
+    ],
+    "sources": [
+      {
+        "article": "Flag of Kosovo",
+        "find": [
+          "Cyprus"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Flag_of_Kosovo",
+        "quote": "The flag is unusual among national flags in using a map as a design element; the flag of Cyprus is the only other to do so.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "The stars on Brazil’s flag show the sky over Rio de Janeiro on 15 November 1889, the day the republic was proclaimed.",
+    "ids": [
+      "BRA"
+    ],
+    "sources": [
+      {
+        "article": "Flag of Brazil",
+        "find": [
+          "15 November 1889"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Flag_of_Brazil",
+        "quote": "A blue circle with white five-pointed stars replaced the arms of the Empire of Brazil –its position in the flag reflects the sky over the city of Rio de Janeiro on 15 November 1889.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "From 1977 to 2011 Libya’s flag was plain green, the only national flag in the world with one colour and no design.",
+    "ids": [
+      "LBY"
+    ],
+    "sources": [
+      {
+        "article": "Flag of Libya",
+        "find": [
+          "1977"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Flag_of_Libya",
+        "quote": "In 1977, it was replaced by an entirely green flag, which remained in use until the fall of Gaddafi's government in 2011.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Denmark’s flag holds the Guinness record as the oldest national flag in continuous use. Legend says it fell from the sky during a battle in 1219.",
+    "ids": [
+      "DNK"
+    ],
+    "sources": [
+      {
+        "article": "Dannebrog",
+        "find": [
+          "Guinness"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Dannebrog",
+        "quote": "The flag holds the Guinness world record of being the oldest continuously used national flag, that is since 1625.",
+        "checked": "2026-12-13"
+      },
+      {
+        "article": "Dannebrog",
+        "find": [
+          "1219"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Dannebrog",
+        "quote": "An origin legend with considerable impact on Danish national historiography connects the introduction of the flag to the Battle of Lindanise of 1219.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Paraguay’s flag is the only national flag with a different design on each side.",
+    "ids": [
+      "PRY"
+    ],
+    "sources": [
+      {
+        "article": "Flag of Paraguay",
+        "find": [
+          "reverse"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Flag_of_Paraguay",
+        "quote": "The flag is unusual because it differs on its obverse and reverse sides: the obverse of the flag shows the national seal, and the reverse shows the seal of the treasury.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Andorra has two heads of state, the co-princes: the President of France and the Bishop of Urgell in Spain.",
+    "ids": [
+      "AND",
+      "FRA"
+    ],
+    "sources": [
+      {
+        "article": "Co-princes of Andorra",
+        "find": [
+          "president of France",
+          "Urgell"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Co-princes_of_Andorra",
+        "quote": "The co-princes are the bishop of Urgell and the president of France.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "San Marino claims to be the oldest sovereign state still in existence, founded in 301 AD.",
+    "ids": [
+      "SMR"
+    ],
+    "sources": [
+      {
+        "article": "San Marino",
+        "find": [
+          "oldest"
+        ],
+        "url": "https://en.wikipedia.org/wiki/San_Marino",
+        "quote": "San Marino claims to have been founded in AD 301 and to be the oldest extant sovereign state, and the oldest constitutional republic.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "San Marino has two heads of state at once, the Captains Regent, elected every six months.",
+    "ids": [
+      "SMR"
+    ],
+    "sources": [
+      {
+        "article": "Captains Regent",
+        "find": [
+          "six months"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Captains_Regent",
+        "quote": "They are elected every six months by the Great and General Council, the country's legislative body.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "New Zealand was the first country where all women could vote in parliamentary elections, in 1893.",
+    "ids": [
+      "NZL"
+    ],
+    "sources": [
+      {
+        "article": "Women's suffrage in New Zealand",
+        "find": [
+          "first nation"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Women%27s_suffrage_in_New_Zealand",
+        "quote": "Public opinion began to change in the latter half of the nineteenth century and after years of effort by women's suffrage campaigners, led by Kate Sheppard, New Zealand became the first nation in the world in which all women had the right to vote in parliamentary elections.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Sri Lanka’s Sirimavo Bandaranaike became the world’s first democratically elected woman prime minister, in 1960.",
+    "ids": [
+      "LKA"
+    ],
+    "sources": [
+      {
+        "article": "Sirimavo Bandaranaike",
+        "find": [
+          "first"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Sirimavo_Bandaranaike",
+        "quote": "She was the first woman in the world to be democratically elected prime minister in 1960.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Armenia’s church became the first to make Christianity a state religion, in 301 AD.",
+    "ids": [
+      "ARM"
+    ],
+    "sources": [
+      {
+        "article": "Religion in Armenia",
+        "find": [
+          "state religion"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Religion_in_Armenia",
+        "quote": "It was founded in the 1st century AD, and in 301 AD became the first branch of Christianity to become a state religion.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Iceland’s parliament, the Althing, was founded in 930: the oldest legislature in the world.",
+    "ids": [
+      "ISL"
+    ],
+    "sources": [
+      {
+        "article": "Althing",
+        "find": [
+          "930"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Althing",
+        "quote": "Established in 930, it is the oldest legislature in the world.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Estonia was the first country to let people vote over the internet in a national parliamentary election, in 2007.",
+    "ids": [
+      "EST"
+    ],
+    "sources": [
+      {
+        "article": "Electronic voting in Estonia",
+        "find": [
+          "2007"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Electronic_voting_in_Estonia",
+        "quote": "Internet voting was also used in the 2007 Estonian parliamentary election, another world first.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "All public transport in Luxembourg, buses, trams and trains, has been free since 2020.",
+    "ids": [
+      "LUX"
+    ],
+    "sources": [
+      {
+        "article": "Transport in Luxembourg",
+        "find": [
+          "free"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Transport_in_Luxembourg",
+        "quote": "All public transport in Luxembourg (buses, trams, and trains) has been free to use since 29 February 2020, as part of a larger mobility experiment with goals to increase walking for short trips, bicycling, and transit ridership sharply as the network is enlarged and service frequency is increased.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "After its 2010 election, Belgium took 541 days to form a government.",
+    "ids": [
+      "BEL"
+    ],
+    "sources": [
+      {
+        "article": "2010–2011 Belgian government formation",
+        "find": [
+          "541"
+        ],
+        "url": "https://en.wikipedia.org/wiki/2010%E2%80%932011_Belgian_government_formation",
+        "quote": "A government coalition was named on 5 December 2011 and sworn in after a total of 541 days of negotiations and formation on 6 December 2011, and 589 days without an elected government with Elio Di Rupo named Prime Minister of the Di Rupo I Government.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Haiti was born from one of the only slave rebellions in history to found a state free of slavery.",
+    "ids": [
+      "HTI"
+    ],
+    "sources": [
+      {
+        "article": "Haitian Revolution",
+        "find": [
+          "slave rebellions"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Haitian_Revolution",
+        "quote": "The revolution is one of the only known slave rebellions in human history that led to the founding of a state which was both free from slavery (though not from forced labour) and ruled by former enslaved captives.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Portugal and England’s alliance, from the 14th century, is the oldest alliance in the world still in force.",
+    "ids": [
+      "PRT",
+      "GBR"
+    ],
+    "sources": [
+      {
+        "article": "Anglo-Portuguese Alliance",
+        "find": [
+          "oldest"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Anglo-Portuguese_Alliance",
+        "quote": "The Anglo-Portuguese Alliance (Portuguese: Aliança Luso-Inglesa, \"Luso-English Alliance\") is the oldest alliance that is still in force by political bilateral agreement.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "British stamps carry no country name: the UK issued the first stamps, and by agreement the monarch’s portrait is enough.",
+    "ids": [
+      "GBR"
+    ],
+    "sources": [
+      {
+        "article": "Postage stamps and postal history of the United Kingdom",
+        "find": [
+          "name"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Postage_stamps_and_postal_history_of_the_United_Kingdom",
+        "quote": "For this reason the name of the country was not included within the design, a situation which continued by agreement with foreign post offices, provided the sovereign's effigy appeared on the stamp.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Bolivia has no coast but keeps a navy. It patrols Lake Titicaca and the country’s rivers, and keeps alive the hope of regaining the sea.",
+    "ids": [
+      "BOL"
+    ],
+    "sources": [
+      {
+        "article": "Bolivian Navy",
+        "find": [
+          "Titicaca"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Bolivian_Navy",
+        "quote": "Bolivia also maintains a naval presence on Lake Titicaca, the highest navigable lake in the world, which the country shares with Peru.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "A king penguin at Edinburgh Zoo, Sir Nils Olav III, is a knighted major general and colonel-in-chief of Norway’s King’s Guard.",
+    "ids": [
+      "NOR"
+    ],
+    "sources": [
+      {
+        "article": "Nils Olav",
+        "find": [
+          "Major General"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Nils_Olav",
+        "quote": "Major General Sir Nils Olav III (Norwegian: [ˌnɪls ˈûːlɑv]), Baron of Bouvet Island, is a king penguin who resides in Edinburgh Zoo, Scotland.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Switzerland has fallout shelters for 114% of its population.",
+    "ids": [
+      "CHE"
+    ],
+    "sources": [
+      {
+        "article": "Fallout shelter",
+        "find": [
+          "Switzerland"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Fallout_shelter",
+        "quote": "Germany has protected shelters for 3% of its population, Austria for 30%, Finland for 70%, Sweden for 81%, and Switzerland for 114%.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Nauru has no official capital; Yaren is its capital in practice.",
+    "ids": [
+      "NRU"
+    ],
+    "sources": [
+      {
+        "article": "Nauru",
+        "find": [
+          "capital"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Nauru",
+        "quote": "Yaren is its de facto capital.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Bangkok’s full ceremonial name is the longest place name in the world, at 168 letters.",
+    "ids": [
+      "THA"
+    ],
+    "sources": [
+      {
+        "article": "Bangkok",
+        "find": [
+          "longest place name"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Bangkok",
+        "quote": "The name is listed in Guinness World Records as the world's longest place name at 168 letters.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Ulaanbaatar in Mongolia is the coldest capital city in the world, by average yearly temperature.",
+    "ids": [
+      "MNG"
+    ],
+    "sources": [
+      {
+        "article": "Ulaanbaatar",
+        "find": [
+          "coldest capital"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Ulaanbaatar",
+        "quote": "It has a population of 1.79 million, and is the coldest capital city in the world by average yearly temperature.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Kazakhstan’s capital has been called Akmolinsk, Tselinograd, Aqmola, Astana, Nur-Sultan and, since 2022, Astana again.",
+    "ids": [
+      "KAZ"
+    ],
+    "sources": [
+      {
+        "article": "Astana",
+        "find": [
+          "Tselinograd"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Astana",
+        "quote": "Initially founded as Aqmoly in 1830, the city was later renamed Akmolinsk, Tselinograd, and Aqmola before adopting the name Astana in 1998, or \"capital\" in Kazakh.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Brasília was built in 41 months and became Brazil’s capital in 1960.",
+    "ids": [
+      "BRA"
+    ],
+    "sources": [
+      {
+        "article": "Brasília",
+        "find": [
+          "41 months"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Bras%C3%ADlia",
+        "quote": "Brasília was built in 41 months, and was officially inaugurated in 21 April 1960.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Naypyidaw, Myanmar’s purpose-built capital, has a 20-lane boulevard, and like most of the city’s roads it is largely empty.",
+    "ids": [
+      "MMR"
+    ],
+    "sources": [
+      {
+        "article": "Naypyidaw",
+        "find": [
+          "20-lane"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Naypyidaw",
+        "quote": "There is a 20-lane boulevard.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "South Africa has three capitals: Pretoria for the government, Cape Town for parliament and Bloemfontein for the courts.",
+    "ids": [
+      "ZAF"
+    ],
+    "sources": [
+      {
+        "article": "South Africa",
+        "find": [
+          "Pretoria",
+          "Cape Town",
+          "Bloemfontein"
+        ],
+        "url": "https://en.wikipedia.org/wiki/South_Africa",
+        "quote": "Pretoria is the administrative capital, while Cape Town, as the seat of Parliament, is the legislative capital, and Bloemfontein is regarded as the judicial capital.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Nicosia is the last divided capital in Europe.",
+    "ids": [
+      "CYP"
+    ],
+    "sources": [
+      {
+        "article": "Nicosia",
+        "find": [
+          "divided capital"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Nicosia",
+        "quote": "It is the last divided capital in Europe.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Papua New Guinea has about 840 living languages, more than any other country.",
+    "ids": [
+      "PNG"
+    ],
+    "sources": [
+      {
+        "article": "Languages of Papua New Guinea",
+        "find": [
+          "840"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Languages_of_Papua_New_Guinea",
+        "quote": "Ethnologue, among other sources, state that there are 840 living languages spoken in the country, although estimates vary due to the distinction between a language and a dialect.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Finland has at least 2 million saunas, in a country of about 5.6 million people.",
+    "ids": [
+      "FIN"
+    ],
+    "sources": [
+      {
+        "article": "Sauna",
+        "find": [
+          "2 million saunas"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Sauna",
+        "quote": "There are at least 2 million saunas in Finland according to official registers.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Czechs drink more beer per person than any other country.",
+    "ids": [
+      "CZE"
+    ],
+    "sources": [
+      {
+        "article": "Beer in the Czech Republic",
+        "find": [
+          "per capita"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Beer_in_the_Czech_Republic",
+        "quote": "The Czech Republic has the highest beer consumption per capita in the world, though average consumption has declined in recent years.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "New Zealand has more sheep than people: in 2007 there were about 10 for every person.",
+    "ids": [
+      "NZL"
+    ],
+    "sources": [
+      {
+        "article": "Sheep farming in New Zealand",
+        "find": [
+          "per human"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Sheep_farming_in_New_Zealand",
+        "quote": "According to 2007 figures reported by the Food and Agriculture Organization (FAO) of the United Nations, there are 39 million sheep in the country (a count of about 10 per human).",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "About 90% of the plants and animals in Madagascar are found nowhere else on Earth.",
+    "ids": [
+      "MDG"
+    ],
+    "sources": [
+      {
+        "article": "Wildlife of Madagascar",
+        "find": [
+          "90"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Wildlife_of_Madagascar",
+        "quote": "Approximately 90% of all plant and animal species found in Madagascar are endemic, including the lemurs (a type of strepsirrhine primate), the carnivorous fossa and many birds.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Bhutan’s forests absorb more carbon dioxide than the whole country produces: over 4 million tonnes a year, against 2.2 million.",
+    "ids": [
+      "BTN"
+    ],
+    "sources": [
+      {
+        "article": "Bhutan",
+        "find": [
+          "carbon"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Bhutan",
+        "quote": "While the entire country collectively produces 2,200,000 metric tons (2,200,000 long tons; 2,400,000 short tons) of carbon dioxide a year, the immense forest covering 72% of the country acts as a carbon sink, absorbing more than four million tons of carbon dioxide every year.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Italy has more UNESCO World Heritage Sites than any other country.",
+    "ids": [
+      "ITA"
+    ],
+    "sources": [
+      {
+        "article": "List of World Heritage Sites in Italy",
+        "find": [
+          "most"
+        ],
+        "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Italy",
+        "quote": "Italy has 62 listed sites, making it the state party with the most World Heritage Sites, just above China (61) and France (56).",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Spain’s national anthem has no official words. Only Bosnia and Herzegovina and Kosovo share that.",
+    "ids": [
+      "ESP",
+      "BIH",
+      "UNK"
+    ],
+    "sources": [
+      {
+        "article": "Marcha Real",
+        "find": [
+          "lyrics"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Marcha_Real",
+        "quote": "It is one of only three national anthems in the world—along with those of Bosnia and Herzegovina and Kosovo—that have no official lyrics.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Greece’s national anthem comes from a poem of 158 stanzas; only the first two are the anthem.",
+    "ids": [
+      "GRC"
+    ],
+    "sources": [
+      {
+        "article": "Hymn to Liberty",
+        "find": [
+          "158"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Hymn_to_Liberty",
+        "quote": "Consisting of 158 stanzas in total, its two first stanzas officially became the national anthem of Greece in 1864 and Cyprus in 1966.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Tuvalu earns money from its internet domain, .tv: by 2019 it brought in 8.4% of the government’s revenue.",
+    "ids": [
+      "TUV"
+    ],
+    "sources": [
+      {
+        "article": ".tv",
+        "find": [
+          "revenue"
+        ],
+        "url": "https://en.wikipedia.org/wiki/.tv",
+        "quote": "By 2019, 8.4% of the revenue of the government of Tuvalu came from .tv royalties, with hundreds of thousands of websites registered under the domain.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Turkmenistan’s “Door to Hell”, a gas crater in the Karakum desert, has been burning since 1971.",
+    "ids": [
+      "TKM"
+    ],
+    "sources": [
+      {
+        "article": "Darvaza gas crater",
+        "find": [
+          "1971"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Darvaza_gas_crater",
+        "quote": "The gas crater has been burning since 1971.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Baikonur, the spaceport that launched Sputnik and Yuri Gagarin, is in Kazakhstan, and Russia leases it until 2050.",
+    "ids": [
+      "KAZ",
+      "RUS"
+    ],
+    "sources": [
+      {
+        "article": "Baikonur Cosmodrome",
+        "find": [
+          "lease the spaceport"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Baikonur_Cosmodrome",
+        "quote": "Russia, as the official successor state to the Soviet Union, has retained control over the facility since 1991; it originally assumed this role through the post-Soviet Commonwealth of Independent States (CIS), but ratified an agreement with Kazakhstan in 2005 that allowed it to lease the spaceport until 2050.",
+        "checked": "2026-12-13"
+      },
+      {
+        "article": "Baikonur Cosmodrome",
+        "find": [
+          "Gagarin"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Baikonur_Cosmodrome",
+        "quote": "The launchpad used for both missions was renamed \"Gagarin's Start\" in honour of Soviet cosmonaut Yuri Gagarin, who piloted Vostok 1 and became the first human in outer space.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Antigua is reputed to have 365 beaches, one for every day of the year.",
+    "ids": [
+      "ATG"
+    ],
+    "sources": [
+      {
+        "article": "Antigua",
+        "find": [
+          "365"
+        ],
+        "url": "https://en.wikipedia.org/wiki/Antigua",
+        "quote": "The island is reputed to possess 365 beaches, one for every day of the year.",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "text": "Uruguay hosted the first football World Cup, in 1930, and won it.",
+    "ids": [
+      "URY"
+    ],
+    "sources": [
+      {
+        "article": "1930 FIFA World Cup",
+        "find": [
+          "Uruguay"
+        ],
+        "url": "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup",
+        "quote": "It took place in Uruguay from 13 to 30 July 1930.",
+        "checked": "2026-12-13"
+      },
+      {
+        "article": "1930 FIFA World Cup",
+        "find": [
+          "4–2"
+        ],
+        "url": "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup",
+        "quote": "In the final, hosts and pre-tournament favourites Uruguay defeated Argentina 4–2 in front of 68,346 people to become the first nation to win the World Cup.",
+        "checked": "2026-12-13"
+      }
+    ]
+  }
+]

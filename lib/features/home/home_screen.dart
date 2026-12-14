@@ -194,11 +194,20 @@ class _FactCardState extends State<_FactCard> {
   int _offset = 0;
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final countries = AppScope.of(context).countries;
+    loadFacts(countries).then((facts) {
+      if (mounted) setState(() => _facts = facts);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final scope = AppScope.of(context);
     final p = Palette.of(context);
-    final facts = _facts ??= buildFacts(scope.countries, scope.extras);
-    if (facts.isEmpty) return const SizedBox.shrink();
+    final facts = _facts;
+    if (facts == null || facts.isEmpty) return const SizedBox.shrink();
     final fact = factFor(facts, DateTime.now(), _offset);
     return Container(
       padding: const EdgeInsets.fromLTRB(Space.l, Space.l, Space.s, Space.s),

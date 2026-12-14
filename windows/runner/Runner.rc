@@ -92,9 +92,9 @@ BEGIN
             VALUE "CompanyName", "com.tilsuomi" "\0"
             VALUE "FileDescription", "Geoniac" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "geo_quiz" "\0"
+            VALUE "InternalName", "Geoniac" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 com.tilsuomi. All rights reserved." "\0"
-            VALUE "OriginalFilename", "geo_quiz.exe" "\0"
+            VALUE "OriginalFilename", "Geoniac.exe" "\0"
             VALUE "ProductName", "Geoniac" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END

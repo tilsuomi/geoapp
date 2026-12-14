@@ -4,12 +4,14 @@ import 'app/app.dart';
 import 'app/theme/tokens.dart';
 import 'core/data/country.dart';
 import 'core/data/extras.dart';
+import 'features/about/about_screen.dart';
 import 'core/data/settings.dart';
 import 'core/data/stats_store.dart';
 import 'core/data/world_map.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerFontLicence();
   await _start();
 }
 

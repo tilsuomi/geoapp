@@ -6,7 +6,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:geo_quiz/core/data/country.dart';
 import 'package:geo_quiz/core/data/extras.dart';
 import 'package:geo_quiz/core/facts.dart';
-import 'package:geo_quiz/core/trivia.dart';
 import 'package:geo_quiz/core/text/format.dart';
 import 'package:geo_quiz/quiz/comparison.dart';
 import 'package:geo_quiz/quiz/mode_spec.dart';
@@ -79,20 +78,24 @@ void main() {
     expect(qs.every((q) => q.kind != null && q.choices.length == 4), isTrue);
   });
 
-  test('facts read cleanly and change daily', () {
-    final facts = buildFacts(countries, extras);
-    expect(facts.length, greaterThan(80));
-    // Every hand-picked fact names countries that exist.
+  test('every fact names real countries, has a checked source, and changes daily', () {
+    final raw = File('assets/data/facts.json').readAsStringSync();
+    final all = (jsonDecode(raw) as List).cast<Map<String, dynamic>>();
     final ids = {for (final c in countries) c.id};
-    for (final (text, about) in trivia) {
-      expect(about.every(ids.contains), isTrue, reason: text);
+    for (final f in all) {
+      expect((f['ids'] as List).every(ids.contains), isTrue, reason: f['text'] as String);
+      final sources = (f['sources'] as List).cast<Map<String, dynamic>>();
+      expect(sources, isNotEmpty, reason: f['text'] as String);
+      for (final s in sources) {
+        expect(s['url'], startsWith('https://'), reason: f['text'] as String);
+        expect(s['quote'], isNotEmpty, reason: f['text'] as String);
+      }
     }
-    for (final f in facts) {
-      expect(f.text, isNot(matches(RegExp(r'null|NaN|Infinity|\s\s|\.\.'))), reason: f.text);
-      expect(f.ids, isNotEmpty);
-    }
+    final facts = parseFacts(raw, countries);
+    expect(facts, hasLength(all.length));
     expect(factFor(facts, DateTime(2026, 12, 13)).text, isNot(factFor(facts, DateTime(2026, 12, 14)).text));
-    expect(facts.map((f) => f.text), contains(startsWith('The flags of Chad and Romania')));
+    // Hiding Vatican City drops the facts about it.
+    expect(parseFacts(raw, countries.where((c) => c.id != 'VAT')).length, lessThan(all.length));
   });
 
   test('number formats', () {

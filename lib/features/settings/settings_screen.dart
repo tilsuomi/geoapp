@@ -53,6 +53,14 @@ class SettingsScreen extends StatelessWidget {
                 onChanged: (v) => settings.unMembersOnly = v,
               ),
             ),
+            const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
+            SliverToBoxAdapter(
+              child: ListRow(
+                title: 'About Geoniac',
+                subtitle: 'Sources, credits and licences',
+                onTap: () => context.push('/about'),
+              ),
+            ),
           ],
         ),
       ),

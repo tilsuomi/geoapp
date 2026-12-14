@@ -1,5 +1,7 @@
+import 'dart:io';
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:geo_quiz/features/about/about_screen.dart';
 import 'package:material_ui/material_ui.dart' show Axis, Icons, Scrollable, Size, TextField, TextInputAction, ValueKey;
 import 'package:geo_quiz/app/app.dart';
 import 'package:geo_quiz/core/data/country.dart';
@@ -158,6 +160,11 @@ void main() {
     await tester.tap(find.text('Dark'));
     await tester.tap(find.text('UN member states only'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('About Geoniac'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Open Database License'), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel('Back'));
+    await tester.pumpAndSettle();
     await tester.tap(find.bySemanticsLabel('Back'));
     await tester.pumpAndSettle();
     expect(find.text('QUIZ · 8 FLAGS'), findsOneWidget); // Palestine left out
@@ -272,5 +279,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('0'), findsOneWidget);
     expect(find.text(' / 13'), findsOneWidget);
+  });
+
+  test('the version in About matches pubspec.yaml', () {
+    final line = File('pubspec.yaml').readAsLinesSync().firstWhere((l) => l.startsWith('version:'));
+    expect(line.split(' ')[1].split('+').first, appVersion);
   });
 }

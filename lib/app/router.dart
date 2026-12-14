@@ -10,6 +10,7 @@ import '../features/maps/map_quiz_screen.dart';
 import '../features/maps/maps_screen.dart';
 import '../features/maps/name_all_screen.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/about/about_screen.dart';
 import '../features/daily/daily_screen.dart';
 import '../features/games/higher_lower_screen.dart';
 import '../quiz/daily.dart';
@@ -55,6 +56,10 @@ GoRouter buildRouter() => GoRouter(
           ],
         ),
       ],
+    ),
+    GoRoute(
+      path: '/about',
+      pageBuilder: (context, state) => _springPage(state, const AboutScreen()),
     ),
     GoRoute(
       path: '/daily',
