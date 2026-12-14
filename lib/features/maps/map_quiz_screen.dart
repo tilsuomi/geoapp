@@ -16,6 +16,7 @@ import '../../quiz/question.dart';
 import '../../quiz/quiz_session.dart';
 import '../../ui/announce.dart';
 import '../../ui/confirm_dialog.dart';
+import '../../ui/flag_image.dart';
 import '../../ui/progress_line.dart';
 import '../../ui/pressable.dart';
 import '../../ui/round_button.dart';
@@ -23,20 +24,19 @@ import '../flags/flag_quiz_screen.dart' show formatDuration;
 import '../results/results_view.dart';
 import 'map_view.dart';
 
-/// Names a country (or a capital); the player taps it (or its dot) on the
-/// map. Every country in the region is asked once, in random order.
+/// Names a country (or a capital, or shows a flag); the player taps it (or
+/// its capital's dot) on the map. Every country in the region is asked once,
+/// in random order.
 class MapQuizScreen extends StatefulWidget {
-  const MapQuizScreen({this.atlas = AtlasId.world, 
-    super.key,
-    required this.continent,
-    this.capitals = false,
-  });
+  const MapQuizScreen({super.key, required this.quiz});
 
-  final String? continent;
+  /// mapFind, capitalFind or mapFlagFind, with region, atlas and borders.
+  final QuizKey quiz;
 
-  /// Countries or US states.
-  final AtlasId atlas;
-  final bool capitals;
+  String? get continent => quiz.continent;
+  AtlasId get atlas => quiz.atlas;
+  bool get capitals => quiz.mode == QuizMode.capitalFind;
+  bool get flags => quiz.mode == QuizMode.mapFlagFind;
 
   @override
   State<MapQuizScreen> createState() => _MapQuizScreenState();
@@ -63,11 +63,7 @@ class _MapQuizScreenState extends State<MapQuizScreen>
     _scope = context.getInheritedWidgetOfExactType<AppScope>()!;
     _start();
     WidgetsBinding.instance.addPostFrameCallback(
-      (_) => _scope.lastPlayed.value = (
-        mode: widget.capitals ? QuizMode.capitalFind : QuizMode.mapFind,
-        continent: widget.continent,
-        atlas: widget.atlas,
-      ),
+      (_) => _scope.lastPlayed.value = widget.quiz,
     );
   }
 
@@ -102,7 +98,8 @@ class _MapQuizScreenState extends State<MapQuizScreen>
     // Taps on water or non-quiz land are ignored rather than counted wrong.
     if (shape == null || !shape.inQuiz || _session.isDone) return;
     if (_session.currentResult != null ||
-        _fills.containsKey(shape.id) && shape.id != _session.current.target.id) {
+        _fills.containsKey(shape.id) &&
+            shape.id != _session.current.target.id) {
       return;
     }
     final target = _session.current.target.id;
@@ -111,9 +108,13 @@ class _MapQuizScreenState extends State<MapQuizScreen>
     final p = Palette.of(context);
     if (result.correct) {
       HapticFeedback.lightImpact();
-      announce(context, 'Correct');
+      announce(
+        context,
+        widget.flags ? 'Correct, ${_session.current.target.name}' : 'Correct',
+      );
       setState(() => _paint({target: p.correct.withValues(alpha: 0.6)}));
-      _advance = Timer(const Duration(milliseconds: 250), _next);
+      // Long enough to read the country's name when the prompt was a flag.
+      _advance = Timer(Duration(milliseconds: widget.flags ? 900 : 250), _next);
     } else {
       HapticFeedback.mediumImpact();
       final picked = _atlas.places.firstWhere((c) => c.id == shape.id);
@@ -169,10 +170,7 @@ class _MapQuizScreenState extends State<MapQuizScreen>
                 padding: const EdgeInsets.symmetric(horizontal: Space.l),
                 child: ResultsView.of(
                   _session,
-                  mode: widget.capitals
-                      ? QuizMode.capitalFind
-                      : QuizMode.mapFind,
-                  continent: widget.continent, atlas: widget.atlas,
+                  quiz: widget.quiz,
                   showCapitals: widget.capitals,
                   onRetry: () => setState(_start),
                   onDone: () => context.pop(),
@@ -204,7 +202,10 @@ class _MapQuizScreenState extends State<MapQuizScreen>
                     onTap: _onTap,
                     active: _regionIds,
                     capitals: widget.capitals,
-                    insets: EdgeInsets.only(top: top + 88),
+                    borders: widget.quiz.borders,
+                    insets: EdgeInsets.only(
+                      top: top + (widget.flags ? 120 : 88),
+                    ),
                   ),
                 ),
               ),
@@ -218,6 +219,7 @@ class _MapQuizScreenState extends State<MapQuizScreen>
                     child: _PromptBar(
                       session: _session,
                       capitals: widget.capitals,
+                      flags: widget.flags,
                       wrongName: wrong == null
                           ? null
                           : _nameOf(
@@ -252,12 +254,16 @@ class _PromptBar extends StatefulWidget {
   const _PromptBar({
     required this.session,
     required this.capitals,
+    required this.flags,
     required this.wrongName,
     required this.onClose,
   });
 
   final QuizSession<String?> session;
   final bool capitals;
+
+  /// Show the flag instead of the name.
+  final bool flags;
   final String? wrongName;
   final VoidCallback onClose;
 
@@ -286,7 +292,14 @@ class _PromptBarState extends State<_PromptBar> {
     final s = widget.session;
     final result = s.currentResult;
     final label = result == null
-        ? (widget.capitals ? 'Find the capital' : 'Find')
+        ? (widget.capitals
+              ? 'Find the capital'
+              : (widget.flags ? 'Find this flag’s country' : 'Find'))
+        : widget.flags
+        // The flag alone never names the country: say it once answered.
+        ? (result.correct
+              ? 'Correct: ${s.current.target.name}'
+              : 'That’s ${widget.wrongName}; it’s ${s.current.target.name}')
         : (result.correct ? 'Correct' : 'That’s ${widget.wrongName}');
     final labelColor = result == null
         ? p.secondaryLabel
@@ -343,15 +356,29 @@ class _PromptBarState extends State<_PromptBar> {
                         alignment: Alignment.centerLeft,
                         children: [...previous, ?current],
                       ),
-                      child: Text(
-                        widget.capitals
-                            ? s.current.target.capital
-                            : s.current.target.name,
-                        key: ValueKey(s.index),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyles.title2.copyWith(color: p.label),
-                      ),
+                      child: widget.flags
+                          ? Padding(
+                              key: ValueKey(s.index),
+                              padding: const EdgeInsets.only(top: Space.xs),
+                              child: Semantics(
+                                label: 'Flag to find',
+                                child: FlagImage(
+                                  s.current.target,
+                                  height: 56,
+                                  width: 110,
+                                  radius: 3,
+                                ),
+                              ),
+                            )
+                          : Text(
+                              widget.capitals
+                                  ? s.current.target.capital
+                                  : s.current.target.name,
+                              key: ValueKey(s.index),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyles.title2.copyWith(color: p.label),
+                            ),
                     ),
                   ],
                 ),

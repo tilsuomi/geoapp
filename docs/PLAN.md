@@ -382,3 +382,12 @@ An `/impeccable critique` of the whole app scored 27/40 (snapshot in `.impeccabl
 ## United States section (December 2026)
 
 Opened from Home ("United States") or the sidebar. The 50 states (no DC or territories) in the four Census regions, with every quiz the world has: find on map, name them all, state flags (multiple choice, typed) and state capitals (typed, multiple choice, find on map, name them all), plus a study map and a list of every flag and capital. States reuse the country model through `Atlas` (`lib/core/data/atlas.dart`); results and Continue remember which atlas they belong to. Later: a US view in "Your atlas", DC and the territories as an option.
+
+## Variants, games and facts (December 2026)
+
+- **Borders off** for every map quiz (find on map, find the flag, name them all, capitals on the map), world and US. A setting on the Maps tab and the US page; the preview map shows it. With borders off, each country gets a hairline in its own land colour so neighbours merge into one landmass, and hovering no longer outlines countries.
+- **Map detail**: US states now come from the Census 1:500,000 files (about six times the points of before when zoomed in).
+- **Flag difficulty**: easy asks the best-known 40% of the region's flags with options from elsewhere in the world; medium (the default, and every result saved before this) asks all of them with options from the same subregion; hard asks the least-known half with look-alike options. "Known" is Wikipedia views of the flag's article; "look-alike" is pixel distance between the flags, mirrored too.
+- **New modes**: find a flag's country on the map; four shape modes (name the shape, type the shape, pick the shape's flag, pick a name's shape), which skip places under 1,000 km²; a 20-question mixed quiz; and two streak games, higher or lower by population and by area (`lib/quiz/comparison.dart`: one entry per comparison).
+- **High scores and leaderboards**: every result is kept per variant (mode, region, atlas, difficulty, borders: `QuizKey`). Results show this device's five best runs with the new one highlighted; Stats lists high scores and opens each board. `Leaderboard` (`lib/core/data/leaderboard.dart`) is the seam for Phase 8: an online board implements the same two calls, keyed by `QuizKey.boardId`.
+- **Fact of the day** on Home, computed from the data (rankings, neighbours, landlocked countries, capitals, look-alike flags), the same on every device for a given day.

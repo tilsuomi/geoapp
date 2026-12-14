@@ -7,7 +7,23 @@ import '../../quiz/mode_spec.dart';
 import 'atlas.dart';
 
 /// The last quiz started, for Home's "Continue" card.
-typedef LastPlayed = ({QuizMode mode, String? continent, AtlasId atlas});
+typedef LastPlayed = QuizKey;
+
+QuizKey _keyFromJson(Map<String, dynamic> j) => quizKey(
+  QuizMode.values.byName(j['mode'] as String),
+  j['continent'] as String?,
+  atlas: AtlasId.values.asNameMap()[j['atlas']] ?? AtlasId.world,
+  difficulty: Difficulty.values.asNameMap()[j['level']] ?? Difficulty.medium,
+  borders: j['borders'] as bool? ?? true,
+);
+
+Map<String, dynamic> _keyToJson(QuizKey k) => {
+  'mode': k.mode.name,
+  'continent': k.continent,
+  if (k.atlas != AtlasId.world) 'atlas': k.atlas.name,
+  if (k.difficulty != Difficulty.medium) 'level': k.difficulty.name,
+  if (!k.borders) 'borders': false,
+};
 
 /// One finished quiz.
 class QuizRecord {
@@ -21,19 +37,23 @@ class QuizRecord {
     required this.missed,
     this.asked,
     this.atlas = AtlasId.world,
+    this.difficulty = Difficulty.medium,
+    this.borders = true,
   });
 
   factory QuizRecord.fromJson(Map<String, dynamic> j) => QuizRecord(
-        mode: QuizMode.values.byName(j['mode'] as String),
-        continent: j['continent'] as String?,
-        score: j['score'] as int,
-        total: j['total'] as int,
-        elapsed: Duration(milliseconds: j['ms'] as int),
-        at: DateTime.fromMillisecondsSinceEpoch(j['at'] as int),
-        missed: (j['missed'] as List).cast<String>(),
-        asked: (j['asked'] as List?)?.cast<String>(),
-        atlas: AtlasId.values.asNameMap()[j['atlas']] ?? AtlasId.world,
-      );
+    mode: QuizMode.values.byName(j['mode'] as String),
+    continent: j['continent'] as String?,
+    score: j['score'] as int,
+    total: j['total'] as int,
+    elapsed: Duration(milliseconds: j['ms'] as int),
+    at: DateTime.fromMillisecondsSinceEpoch(j['at'] as int),
+    missed: (j['missed'] as List).cast<String>(),
+    asked: (j['asked'] as List?)?.cast<String>(),
+    atlas: AtlasId.values.asNameMap()[j['atlas']] ?? AtlasId.world,
+    difficulty: Difficulty.values.asNameMap()[j['level']] ?? Difficulty.medium,
+    borders: j['borders'] as bool? ?? true,
+  );
 
   final QuizMode mode;
   final String? continent;
@@ -51,20 +71,29 @@ class QuizRecord {
 
   /// Countries or US states.
   final AtlasId atlas;
+  final Difficulty difficulty;
+  final bool borders;
+
+  QuizKey get key => quizKey(mode, continent, atlas: atlas, difficulty: difficulty, borders: borders);
+
+  /// Ranks results on one board: the higher score first (for streak games,
+  /// the longer streak), then the faster time.
+  bool beats(QuizRecord other) {
+    final (a, b) = mode.streak ? (score, other.score) : (ratio, other.ratio);
+    return a > b || a == b && elapsed < other.elapsed;
+  }
 
   double get ratio => total == 0 ? 0 : score / total;
 
   Map<String, dynamic> toJson() => {
-        'mode': mode.name,
-        'continent': continent,
-        'score': score,
-        'total': total,
-        'ms': elapsed.inMilliseconds,
-        'at': at.millisecondsSinceEpoch,
-        'missed': missed,
-        'asked': ?asked,
-        if (atlas != AtlasId.world) 'atlas': atlas.name,
-      };
+    ..._keyToJson(key),
+    'score': score,
+    'total': total,
+    'ms': elapsed.inMilliseconds,
+    'at': at.millisecondsSinceEpoch,
+    'missed': missed,
+    'asked': ?asked,
+  };
 }
 
 /// Quiz history and the "Continue" target, kept on device.
@@ -80,12 +109,7 @@ class StatsStore extends ChangeNotifier {
       }
       final last = prefs.getString(_lastKey);
       if (last != null) {
-        final j = jsonDecode(last) as Map<String, dynamic>;
-        lastPlayed.value = (
-          mode: QuizMode.values.byName(j['mode'] as String),
-          continent: j['continent'] as String?,
-          atlas: AtlasId.values.asNameMap()[j['atlas']] ?? AtlasId.world,
-        );
+        lastPlayed.value = _keyFromJson(jsonDecode(last) as Map<String, dynamic>);
       }
     } on Object catch (e) {
       // A renamed mode or corrupt value must not stop the app from starting.
@@ -94,7 +118,7 @@ class StatsStore extends ChangeNotifier {
     lastPlayed.addListener(() {
       final l = lastPlayed.value;
       if (l != null) {
-        prefs.setString(_lastKey, jsonEncode({'mode': l.mode.name, 'continent': l.continent, 'atlas': l.atlas.name}));
+        prefs.setString(_lastKey, jsonEncode(_keyToJson(l)));
       }
     });
   }
@@ -127,14 +151,23 @@ class StatsStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Best earlier result for the same mode and region, by score ratio then time.
-  QuizRecord? best(QuizMode mode, String? continent, [AtlasId atlas = AtlasId.world]) {
+  /// Best result for one quiz variant: score first, then time.
+  QuizRecord? best(QuizKey key) {
     QuizRecord? best;
     for (final r in records) {
-      if (r.mode != mode || r.continent != continent || r.atlas != atlas) continue;
-      if (best == null || r.ratio > best.ratio || r.ratio == best.ratio && r.elapsed < best.elapsed) best = r;
+      if (r.key == key && (best == null || r.beats(best))) best = r;
     }
     return best;
+  }
+
+  /// The [limit] best results for one variant, best first: this device's
+  /// leaderboard.
+  List<QuizRecord> top(QuizKey key, {int limit = 10}) {
+    final list = [
+      for (final r in records)
+        if (r.key == key) r,
+    ]..sort((a, b) => a.beats(b) ? -1 : (b.beats(a) ? 1 : 0));
+    return list.take(limit).toList();
   }
 
   /// What the player knows in one skill: for each country ever asked in a

@@ -17,19 +17,24 @@ import '../../quiz/quiz_session.dart';
 import '../../ui/announce.dart';
 import '../../ui/atlas_background.dart';
 import '../../ui/flag_image.dart';
+import '../../ui/outline_image.dart';
 import '../../ui/progress_line.dart';
 import '../../ui/confirm_dialog.dart';
 import '../../ui/pressable.dart';
 import '../results/results_view.dart';
 
 /// One question per card: a flag (pick or type the country), a country (type
-/// its capital) or a capital (pick its country).
+/// its capital), a capital (pick its country), an outline (pick or type the
+/// country, or pick its flag) or a name (pick its outline). The mixed quiz
+/// asks a different kind each time.
 class FlagQuizScreen extends StatefulWidget {
-  const FlagQuizScreen({super.key, required this.mode, this.continent, this.atlas = AtlasId.world});
+  const FlagQuizScreen({super.key, required this.quiz});
 
-  final QuizMode mode;
-  final String? continent;
-  final AtlasId atlas;
+  final QuizKey quiz;
+
+  QuizMode get mode => quiz.mode;
+  String? get continent => quiz.continent;
+  AtlasId get atlas => quiz.atlas;
 
   @override
   State<FlagQuizScreen> createState() => _FlagQuizScreenState();
@@ -61,21 +66,62 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
     _start();
     // After the frame: Home listens to this, and must not rebuild mid-build.
     WidgetsBinding.instance.addPostFrameCallback(
-      (_) => scope.lastPlayed.value = (
-        mode: widget.mode,
-        continent: widget.continent,
-        atlas: widget.atlas,
-      ),
+      (_) => scope.lastPlayed.value = widget.quiz,
     );
   }
 
+  late final AppScope _scope = context
+      .getInheritedWidgetOfExactType<AppScope>()!;
+  late final Atlas _atlas = _scope.atlas(widget.atlas);
+
+  /// Kinds the mixed quiz draws from.
+  static const _mixedKinds = [
+    QuizMode.flagChoice,
+    QuizMode.capitalChoice,
+    QuizMode.outlineChoice,
+    QuizMode.outlineFlag,
+    QuizMode.outlinePick,
+  ];
+
+  /// Big enough to recognise as an outline: microstates and small islands
+  /// (under 1,000 km²) are specks at any size, so shape questions skip them.
+  bool _drawable(Country c) =>
+      _atlas.map.byId[c.id] != null &&
+      (_scope.extras[c.id]?.area ?? double.infinity) >= 1000;
+
+  QuizMode _kindOf(Question q) => q.kind ?? widget.mode;
+
   void _start() {
-    final scope = context.getInheritedWidgetOfExactType<AppScope>()!;
-    final atlas = scope.atlas(widget.atlas);
-    final all = atlas.places;
-    final pool = atlas.inRegion(widget.continent);
+    final all = _atlas.places;
+    var pool = _atlas.inRegion(widget.continent);
+    final mode = widget.mode;
+    if (mode.hasDifficulty) {
+      pool = byDifficulty(pool, widget.quiz.difficulty, _scope.extras);
+    }
+    if (mode.tab == QuizTab.outlines) pool = pool.where(_drawable).toList();
+    final questions = buildQuestions(
+      pool,
+      // Outline options must be drawable too, or the answer stands out.
+      mode == QuizMode.outlinePick ? all.where(_drawable).toList() : all,
+      choiceCount: mode.choices,
+      difficulty: widget.quiz.difficulty,
+      extras: _scope.extras,
+      kinds: mode == QuizMode.mixed ? _mixedKinds : const [],
+    );
     _session = QuizSession(
-      questions: buildQuestions(pool, all, choiceCount: widget.mode.choices),
+      questions: [
+        for (final q in questions)
+          // Mixed: a speck of an island gets a flag question instead of a shape.
+          q.kind != null &&
+                  q.kind!.tab == QuizTab.outlines &&
+                  !q.choices.every(_drawable)
+              ? Question(
+                  q.target,
+                  choices: q.choices,
+                  kind: QuizMode.flagChoice,
+                )
+              : q,
+      ],
       grader: const IdGrader(),
     );
   }
@@ -88,8 +134,10 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
 
   /// The right answer as the player gives it: a capital or a country name.
   String get _answerText {
-    final t = _session.current.target;
-    return widget.mode == QuizMode.capitalTyped ? t.capital : t.name;
+    final q = _session.current;
+    return _kindOf(q) == QuizMode.capitalTyped
+        ? q.target.capital
+        : q.target.name;
   }
 
   Future<void> _answer(String? id, {bool near = false}) async {
@@ -164,15 +212,16 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
             child: CallbackShortcuts(
               bindings: {
                 const SingleActivator(LogicalKeyboardKey.escape): _leave,
-                if (widget.mode.choices > 0)
-                  for (var i = 0; i < widget.mode.choices; i++)
-                    SingleActivator(
-                      LogicalKeyboardKey(LogicalKeyboardKey.digit1.keyId + i),
-                    ): () {
-                      if (!_session.isDone && _session.currentResult == null) {
-                        _answer(_session.current.choices[i].id);
-                      }
-                    },
+                for (var i = 0; i < 4; i++)
+                  SingleActivator(
+                    LogicalKeyboardKey(LogicalKeyboardKey.digit1.keyId + i),
+                  ): () {
+                    if (!_session.isDone &&
+                        _session.currentResult == null &&
+                        i < _session.current.choices.length) {
+                      _answer(_session.current.choices[i].id);
+                    }
+                  },
               },
               child: Focus(
                 autofocus: widget.mode.choices > 0,
@@ -206,8 +255,7 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
                                   ? ResultsView.of(
                                       _session,
                                       key: const ValueKey('results'),
-                                      mode: widget.mode,
-                                      continent: widget.continent, atlas: widget.atlas,
+                                      quiz: widget.quiz,
                                       showCapitals: widget.mode.capitals,
                                       onRetry: () => setState(_start),
                                       onDone: () => context.pop(),
@@ -235,37 +283,61 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
     final q = _session.current;
     final result = _session.currentResult;
     final compact = MediaQuery.sizeOf(context).height < 700;
+    final kind = _kindOf(q);
     // Prompt and answers sit together so the eye does not travel between
     // them; typed answers stay low, next to the on-screen keyboard.
-    final typed = widget.mode.choices == 0;
+    final typed = q.choices.isEmpty;
+    _OptionState stateOf(Country c) => result == null
+        ? _OptionState.idle
+        : c.id == q.target.id
+        ? _OptionState.correct
+        : c.id == _picked
+        ? _OptionState.wrong
+        : _OptionState.dimmed;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Spacer(flex: 2),
-        Center(child: _prompt(p, q.target, compact)),
+        Center(child: _prompt(p, q.target, kind, compact)),
         SizedBox(height: compact ? Space.l : Space.xxl),
         if (typed) const Spacer(flex: 3),
-        if (widget.mode.choices > 0)
+        if (kind == QuizMode.outlineFlag || kind == QuizMode.outlinePick)
+          _TileGrid(
+            choices: q.choices,
+            stateOf: stateOf,
+            revealed: result != null,
+            compact: compact,
+            onTap: (c) => result == null ? _answer(c.id) : _next(),
+            tile: (c, size) => kind == QuizMode.outlineFlag
+                ? FlagImage(
+                    c,
+                    height: size.height,
+                    width: size.width,
+                    radius: 4,
+                  )
+                : OutlineImage(
+                    shape: _atlas.map.byId[c.id]!,
+                    size: size,
+                    color: p.label,
+                  ),
+          )
+        else if (!typed)
           for (final c in q.choices)
             Padding(
               padding: const EdgeInsets.only(bottom: Space.s),
               child: _Option(
                 country: c,
-                state: result == null
-                    ? _OptionState.idle
-                    : c.id == q.target.id
-                    ? _OptionState.correct
-                    : c.id == _picked
-                    ? _OptionState.wrong
-                    : _OptionState.dimmed,
+                state: stateOf(c),
                 onTap: result == null ? () => _answer(c.id) : _next,
               ),
             )
         else
           _TypedAnswer(
             result: result,
-            answer: widget.mode.capitals ? q.target.capital : q.target.name,
-            hint: widget.mode.capitals ? 'Capital city' : '${_noun[0].toUpperCase()}${_noun.substring(1)} name',
+            answer: kind.capitals ? q.target.capital : q.target.name,
+            hint: kind.capitals
+                ? 'Capital city'
+                : '${_noun[0].toUpperCase()}${_noun.substring(1)} name',
             closeEnough: _closeEnough,
             onChanged: _onTyped,
             onEnter: _onEnter,
@@ -278,8 +350,8 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
 }
 
 extension on _FlagQuizScreenState {
-  Widget _prompt(Palette p, Country target, bool compact) =>
-      switch (widget.mode) {
+  Widget _prompt(Palette p, Country target, QuizMode kind, bool compact) =>
+      switch (kind) {
         QuizMode.capitalTyped => Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -312,6 +384,39 @@ extension on _FlagQuizScreenState {
             ),
           ],
         ),
+        QuizMode.outlineChoice ||
+        QuizMode.outlineTyped ||
+        QuizMode.outlineFlag => Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            OutlineImage(
+              shape: _atlas.map.byId[target.id]!,
+              size: Size(compact ? 200 : 280, compact ? 150 : 210),
+              color: p.label,
+            ),
+            const SizedBox(height: Space.l),
+            Text(switch (kind) {
+              QuizMode.outlineFlag => 'Which flag belongs to this $_noun?',
+              QuizMode.outlineChoice => 'Which $_noun is this?',
+              _ => 'Name this $_noun',
+            }, style: TextStyles.callout.copyWith(color: p.secondaryLabel)),
+          ],
+        ),
+        QuizMode.outlinePick => Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              target.name,
+              textAlign: TextAlign.center,
+              style: TextStyles.largeTitle.copyWith(color: p.label),
+            ),
+            const SizedBox(height: Space.xs),
+            Text(
+              'Which shape is it?',
+              style: TextStyles.callout.copyWith(color: p.secondaryLabel),
+            ),
+          ],
+        ),
         _ => Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -323,7 +428,7 @@ extension on _FlagQuizScreenState {
             ),
             const SizedBox(height: Space.l),
             Text(
-              widget.mode == QuizMode.flagChoice
+              kind == QuizMode.flagChoice
                   ? 'Which $_noun is this?'
                   : 'Name this $_noun',
               style: TextStyles.callout.copyWith(color: p.secondaryLabel),
@@ -433,6 +538,116 @@ String formatDuration(Duration d) =>
     '${d.inMinutes}:${(d.inSeconds % 60).toString().padLeft(2, '0')}';
 
 enum _OptionState { idle, correct, wrong, dimmed }
+
+/// Four picture options, two by two: flags or outlines. Once answered, each
+/// tile names its place, so a wrong pick still teaches something.
+class _TileGrid extends StatelessWidget {
+  const _TileGrid({
+    required this.choices,
+    required this.stateOf,
+    required this.revealed,
+    required this.compact,
+    required this.onTap,
+    required this.tile,
+  });
+
+  final List<Country> choices;
+  final _OptionState Function(Country) stateOf;
+  final bool revealed;
+  final bool compact;
+  final ValueChanged<Country> onTap;
+  final Widget Function(Country, Size) tile;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final picture = Size(compact ? 110 : 150, compact ? 72 : 100);
+    Widget cell(int i) {
+      final c = choices[i];
+      final state = stateOf(c);
+      final edge = switch (state) {
+        _OptionState.correct => p.correct,
+        _OptionState.wrong => p.wrong,
+        _ => p.separator,
+      };
+      return Expanded(
+        child: Pressable(
+          onTap: () => onTap(c),
+          // The name is the answer: announced only once revealed.
+          semanticLabel: revealed ? c.name : 'Option ${i + 1}',
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            padding: const EdgeInsets.all(Space.m),
+            decoration: BoxDecoration(
+              color: p.surface,
+              borderRadius: BorderRadius.circular(Radii.row),
+              border: Border.all(
+                color: edge,
+                width:
+                    state == _OptionState.idle || state == _OptionState.dimmed
+                    ? 0.5
+                    : 2,
+              ),
+            ),
+            child: Column(
+              children: [
+                AnimatedOpacity(
+                  opacity: state == _OptionState.dimmed ? 0.45 : 1,
+                  duration: Timing.fade,
+                  child: SizedBox.fromSize(
+                    size: picture,
+                    child: Center(child: tile(c, picture)),
+                  ),
+                ),
+                const SizedBox(height: Space.s),
+                SizedBox(
+                  height: 20,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (state == _OptionState.correct)
+                        Icon(Icons.check_rounded, size: 16, color: p.correct),
+                      if (state == _OptionState.wrong)
+                        Icon(Icons.close_rounded, size: 16, color: p.wrong),
+                      Flexible(
+                        child: Text(
+                          revealed ? c.name : '${i + 1}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyles.footnote.copyWith(
+                            color: revealed ? p.label : p.tertiaryLabel,
+                            fontWeight: state == _OptionState.correct
+                                ? FontWeight.w600
+                                : FontWeight.w400,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Column(
+      children: [
+        for (var row = 0; row < choices.length; row += 2) ...[
+          if (row > 0) const SizedBox(height: Space.s),
+          Row(
+            children: [
+              cell(row),
+              const SizedBox(width: Space.s),
+              if (row + 1 < choices.length) cell(row + 1) else const Spacer(),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+}
 
 class _Option extends StatelessWidget {
   const _Option({

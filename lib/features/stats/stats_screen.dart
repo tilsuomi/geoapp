@@ -3,8 +3,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/app.dart';
 import '../../app/theme/tokens.dart';
-import '../../core/data/atlas.dart';
+import '../../core/data/leaderboard.dart';
 import '../../core/data/stats_store.dart';
+import '../../quiz/mode_spec.dart';
+import '../../ui/leaderboard_list.dart';
 import '../../ui/flag_image.dart';
 import '../../ui/list_row.dart';
 import '../../ui/confirm_dialog.dart';
@@ -27,12 +29,11 @@ class StatsScreen extends StatelessWidget {
         final p = Palette.of(context);
         final stats = scope.stats;
 
-
-        // One row per mode and region played, most recent first.
-        final played = <LastPlayed, int>{};
-        final lastAt = <LastPlayed, DateTime>{};
+        // One row per quiz variant played, most recent first.
+        final played = <QuizKey, int>{};
+        final lastAt = <QuizKey, DateTime>{};
         for (final r in stats.records.reversed) {
-          final key = (mode: r.mode, continent: r.continent, atlas: r.atlas);
+          final key = r.key;
           played[key] = (played[key] ?? 0) + 1;
           lastAt.putIfAbsent(key, () => r.at);
         }
@@ -59,7 +60,7 @@ class StatsScreen extends StatelessWidget {
             ],
             if (played.isNotEmpty) ...[
               const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
-              const SliverToBoxAdapter(child: SectionLabel('Best results')),
+              const SliverToBoxAdapter(child: SectionLabel('High scores')),
               SliverList.separated(
                 itemCount: played.length,
                 separatorBuilder: (_, _) => const SizedBox(height: Space.s),
@@ -68,15 +69,18 @@ class StatsScreen extends StatelessWidget {
                     played.keys.elementAt(i),
                     played.values.elementAt(i),
                   );
-                  final best = stats.best(key.mode, key.continent, key.atlas)!;
-                  final us = key.atlas == AtlasId.us;
+                  final best = stats.best(key)!;
+                  final score = key.mode.streak
+                      ? '${best.score} in a row'
+                      : '${best.score} / ${best.total}';
                   return ListRow(
-                    title: key.mode.heading(key.atlas),
-                    subtitle:
-                        '${key.continent ?? (us ? 'All states' : 'All continents')} · best ${best.score} / ${best.total} '
-                        'in ${formatDuration(best.elapsed)} · played $plays×, last ${playedOn(lastAt[key]!, now)}',
-                    onTap: () =>
-                        context.push(quizLocation(key.mode, key.continent, key.atlas)),
+                    title: key.heading,
+                    subtitle: [
+                      if (key.detail.isNotEmpty) key.detail,
+                      'best $score in ${formatDuration(best.elapsed)}',
+                      'played $plays×, last ${playedOn(lastAt[key]!, now)}',
+                    ].join(' · '),
+                    onTap: () => _showBoard(context, key),
                   );
                 },
               ),
@@ -166,6 +170,106 @@ class StatsScreen extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+/// One variant's leaderboard in a sheet, with a way to play it again.
+Future<void> _showBoard(BuildContext context, QuizKey key) async {
+  final board = AppScope.of(context).leaderboard;
+  final entries = await board.top(key);
+  if (!context.mounted) return;
+  await showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Palette.of(context).background,
+    builder: (sheet) =>
+        _BoardSheet(quiz: key, title: board.title, entries: entries),
+  );
+}
+
+class _BoardSheet extends StatelessWidget {
+  const _BoardSheet({
+    required this.quiz,
+    required this.title,
+    required this.entries,
+  });
+
+  final QuizKey quiz;
+  final String title;
+  final List<LeaderboardEntry> entries;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    return SafeArea(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height * 0.8,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            Space.l,
+            Space.xl,
+            Space.l,
+            Space.l,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                quiz.heading,
+                style: TextStyles.title2.copyWith(color: p.label),
+              ),
+              if (quiz.detail.isNotEmpty)
+                Text(
+                  quiz.detail,
+                  style: TextStyles.callout.copyWith(color: p.secondaryLabel),
+                ),
+              const SizedBox(height: Space.l),
+              Text(
+                title.toUpperCase(),
+                style: TextStyles.legend.copyWith(color: p.secondaryLabel),
+              ),
+              const SizedBox(height: Space.s),
+              Flexible(
+                child: SingleChildScrollView(
+                  child: LeaderboardList(
+                    entries: entries,
+                    streak: quiz.mode.streak,
+                  ),
+                ),
+              ),
+              const SizedBox(height: Space.s),
+              Text(
+                'Ranked by score, then time. Online leaderboards arrive with accounts.',
+                style: TextStyles.footnote.copyWith(color: p.tertiaryLabel),
+              ),
+              const SizedBox(height: Space.l),
+              Pressable(
+                onTap: () {
+                  Navigator.of(context).pop();
+                  context.push(quizLocation(quiz));
+                },
+                semanticLabel: 'Play',
+                child: Container(
+                  height: 50,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: p.accent,
+                    borderRadius: BorderRadius.circular(Radii.row),
+                  ),
+                  child: Text(
+                    'Play',
+                    style: TextStyles.bodyStrong.copyWith(color: p.onAccent),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

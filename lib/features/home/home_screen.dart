@@ -2,12 +2,15 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app.dart';
+import '../../app/theme/motion.dart';
 import '../../app/theme/tokens.dart';
 import '../maps/map_view.dart';
 import '../../ui/list_row.dart';
 import '../../ui/pressable.dart';
 import '../../ui/tab_page.dart';
 import '../../core/data/atlas.dart';
+import '../../core/facts.dart';
+import '../../ui/flag_image.dart';
 import '../../quiz/mode_spec.dart';
 import '../flags/flags_screen.dart';
 import '../stats/knowledge_atlas.dart';
@@ -51,21 +54,27 @@ class HomeScreen extends StatelessWidget {
                       detail: '20 flags, four options each',
                       continent: 'Europe',
                       onTap: () => context.push(
-                        quizLocation(QuizMode.flagChoice, 'Europe'),
+                        quizLocation(quizKey(QuizMode.flagChoice, 'Europe')),
                       ),
                     )
                   : _ContinueCard(
                       label: 'Continue',
-                      title: last.mode.heading(last.atlas),
-                      detail: last.continent ?? (last.atlas == AtlasId.us ? 'All states' : 'All continents'),
+                      title: last.heading,
+                      detail: last.detail.isEmpty
+                          ? 'Beat your best streak'
+                          : last.detail,
                       continent: last.continent,
                       atlas: last.atlas,
-                      onTap: () =>
-                          context.push(quizLocation(last.mode, last.continent, last.atlas)),
+                      onTap: () => context.push(quizLocation(last)),
                     ),
             ),
           ),
         ),
+        if (scope.extras.byId.isNotEmpty) ...[
+          const SliverToBoxAdapter(child: SectionLabel('Fact of the day')),
+          const SliverToBoxAdapter(child: _FactCard()),
+          const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
+        ],
         const SliverToBoxAdapter(child: SectionLabel('Your atlas')),
         const SliverToBoxAdapter(child: KnowledgeAtlas()),
         const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
@@ -125,13 +134,127 @@ class HomeScreen extends StatelessWidget {
               subtitle: 'The 50 states: map, flags and capitals',
               leading: SizedBox(
                 width: 36,
-                child: Icon(Icons.star_rounded, size: 24, color: Palette.of(context).accent),
+                child: Icon(
+                  Icons.star_rounded,
+                  size: 24,
+                  color: Palette.of(context).accent,
+                ),
               ),
               onTap: () => context.push('/us'),
             ),
           ),
         ],
+        if (scope.extras.byId.isNotEmpty) ...[
+          const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
+          const SliverToBoxAdapter(child: SectionLabel('Games')),
+          SliverList.separated(
+            itemCount: QuizMode.of(QuizTab.games).length,
+            separatorBuilder: (_, _) => const SizedBox(height: Space.s),
+            itemBuilder: (context, i) {
+              final mode = QuizMode.of(QuizTab.games)[i];
+              return ListRow(
+                title: mode.title,
+                subtitle: mode.subtitle,
+                leading: SizedBox(
+                  width: 36,
+                  child: Icon(
+                    switch (mode) {
+                      QuizMode.higherPopulation => Icons.groups_rounded,
+                      QuizMode.higherArea => Icons.straighten_rounded,
+                      _ => Icons.shuffle_rounded,
+                    },
+                    size: 24,
+                    color: Palette.of(context).accent,
+                  ),
+                ),
+                onTap: () => context.push(quizLocation(quizKey(mode, null))),
+              );
+            },
+          ),
+        ],
       ],
+    );
+  }
+}
+
+/// Today's fact, the same on every device; "Another fact" steps through
+/// the rest.
+class _FactCard extends StatefulWidget {
+  const _FactCard();
+
+  @override
+  State<_FactCard> createState() => _FactCardState();
+}
+
+class _FactCardState extends State<_FactCard> {
+  List<Fact>? _facts;
+  int _offset = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = AppScope.of(context);
+    final p = Palette.of(context);
+    final facts = _facts ??= buildFacts(scope.countries, scope.extras);
+    if (facts.isEmpty) return const SizedBox.shrink();
+    final fact = factFor(facts, DateTime.now(), _offset);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(Space.l, Space.l, Space.s, Space.s),
+      decoration: BoxDecoration(
+        color: p.surface,
+        borderRadius: BorderRadius.circular(Radii.panel),
+        border: Border.all(color: p.separator, width: 0.5),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AnimatedSwitcher(
+            duration: Timing.fade,
+            child: Row(
+              key: ValueKey(fact.text),
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Column(
+                  children: [
+                    for (final id in fact.ids.take(2))
+                      if (scope.place(id) case final c?)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: Space.s),
+                          child: FlagImage(c, height: 32, width: 48, radius: 3),
+                        ),
+                  ],
+                ),
+                const SizedBox(width: Space.l),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(right: Space.s),
+                    child: Text(
+                      fact.text,
+                      style: TextStyles.body.copyWith(color: p.label),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Align(
+            alignment: Alignment.centerRight,
+            child: Pressable(
+              onTap: () => setState(() => _offset++),
+              semanticLabel: 'Another fact',
+              child: Padding(
+                padding: const EdgeInsets.all(Space.s),
+                child: Text(
+                  'Another fact',
+                  style: TextStyles.callout.copyWith(
+                    color: p.accent,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

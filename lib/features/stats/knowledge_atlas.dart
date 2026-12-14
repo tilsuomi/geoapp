@@ -30,7 +30,8 @@ class _KnowledgeAtlasState extends State<KnowledgeAtlas> {
       listenable: scope.stats,
       builder: (context, _) {
         // Start on the skill played last.
-        final tab = _tab ?? scope.lastPlayed.value?.mode.tab ?? QuizTab.maps;
+        final last = scope.lastPlayed.value?.mode.tab;
+        final tab = _tab ?? (_skills.contains(last) ? last! : QuizTab.maps);
         final countries = scope.inRegion(null);
         final all = {for (final c in countries) c.id};
         final known = {
@@ -48,7 +49,7 @@ class _KnowledgeAtlasState extends State<KnowledgeAtlas> {
           children: [
             Segmented<QuizTab>(
               value: tab,
-              options: {for (final t in QuizTab.values) t: t.label},
+              options: {for (final t in _skills) t: t.label},
               onChanged: (t) => setState(() => _tab = t),
             ),
             const SizedBox(height: Space.m),
@@ -214,3 +215,6 @@ class _ContinentRow extends StatelessWidget {
     );
   }
 }
+
+/// The skills the atlas maps: shapes and games are not per-country skills.
+const _skills = [QuizTab.maps, QuizTab.flags, QuizTab.capitals];

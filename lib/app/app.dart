@@ -2,9 +2,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/data/atlas.dart';
 import '../core/data/country.dart';
+import '../core/data/extras.dart';
+import '../core/data/leaderboard.dart';
 import '../core/data/settings.dart';
 import '../core/data/stats_store.dart';
 import '../core/data/world_map.dart';
+import '../quiz/mode_spec.dart';
 import 'router.dart';
 import 'theme/tokens.dart';
 
@@ -19,6 +22,8 @@ class AppScope extends InheritedWidget {
     required this.settings,
     this.states = const [],
     this.usMap,
+    this.extras = Extras.empty,
+    required this.leaderboard,
     required super.child,
   }) : _unMembersOnly = settings.unMembersOnly {
     final unOnly = _unMembersOnly;
@@ -44,15 +49,26 @@ class AppScope extends InheritedWidget {
   final List<Country> states;
   final WorldMap? usMap;
 
+  /// Population, area, neighbours and flag fame per place.
+  final Extras extras;
+
+  /// Best runs per quiz variant; on this device until accounts arrive.
+  final Leaderboard leaderboard;
+
   late final Atlas world;
 
   /// Null when the US data is not loaded; the United States entry hides.
   late final Atlas? us;
 
   Atlas atlas(AtlasId id) => switch (id) {
-        AtlasId.world => world,
-        AtlasId.us => us!,
-      };
+    AtlasId.world => world,
+    AtlasId.us => us!,
+  };
+
+  /// [mode] in [region] with the player's current difficulty and borders
+  /// settings, for the tabs' quiz rows.
+  QuizKey quiz(QuizMode mode, String? region, [AtlasId atlas = AtlasId.world]) =>
+      quizKey(mode, region, atlas: atlas, difficulty: settings.difficulty, borders: settings.borders);
 
   /// Every place in either atlas by id; ids never collide (alpha-3 vs postal codes).
   Country? place(String id) => world.byId[id] ?? us?.byId[id];
@@ -87,16 +103,25 @@ class GeoQuizApp extends StatelessWidget {
     required this.worldMap,
     this.states = const [],
     this.usMap,
+    this.extras = Extras.empty,
     Map<String, Set<String>> groups = const {},
     StatsStore? stats,
     AppSettings? settings,
-  })  : stats = stats ?? StatsStore(),
-        settings = settings ?? AppSettings(),
-        groups = {...groups, 'Landlocked': {for (final c in countries) if (c.landlocked) c.id}};
+  }) : stats = stats ?? StatsStore(),
+       settings = settings ?? AppSettings(),
+       groups = {
+         ...groups,
+         'Landlocked': {
+           for (final c in countries)
+             if (c.landlocked) c.id,
+         },
+       };
 
   final List<Country> countries;
   final List<Country> states;
   final WorldMap? usMap;
+  final Extras extras;
+  late final Leaderboard _leaderboard = DeviceLeaderboard(stats);
   final Map<String, Set<String>> groups;
   final WorldMap worldMap;
   final StatsStore stats;
@@ -113,6 +138,8 @@ class GeoQuizApp extends StatelessWidget {
         worldMap: worldMap,
         states: states,
         usMap: usMap,
+        extras: extras,
+        leaderboard: _leaderboard,
         stats: stats,
         settings: settings,
         child: MaterialApp.router(

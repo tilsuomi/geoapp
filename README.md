@@ -34,14 +34,21 @@ cd tool/data_pipeline && npm install && node build_geo.mjs <path to mledoze coun
 cd tool/data_pipeline && npm install && node build_states.mjs
 ```
 
-`build_states.mjs` writes the United States section: `assets/data/states.json`, `assets/flags/us/` and `assets/data/us.bin` (Albers USA, Alaska and Hawaii inset). It reads `data/us_states.json` (names, capitals, coordinates and flag file names from Wikidata, checked by hand; regions are the four US Census regions) and downloads the flags from Wikimedia Commons. Both flag builds inline SVG `<style>` rules, which Flutter's SVG compiler ignores.
+`build_states.mjs` writes the United States section: `assets/data/states.json`, `assets/flags/us/` and `assets/data/us.bin` (Census 1:500,000 outlines in Albers USA, Alaska and Hawaii inset). It reads `data/us_states.json` (names, capitals, coordinates and flag file names from Wikidata, checked by hand; regions are the four US Census regions) and downloads the flags from Wikimedia Commons; flags already on disk are kept unless `FRESH_FLAGS=1`. Both flag builds inline SVG `<style>` rules, which Flutter's SVG compiler ignores.
+
+```bash
+CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node build_extras.mjs <mledoze countries.json>
+```
+
+`build_extras.mjs` writes `assets/data/extras.json`, after the two builds above: population (World Bank 2024; Wikidata for Taiwan and Vatican City), area and land neighbours (mledoze), how well known each flag is (English Wikipedia views of its "Flag of …" article in 2025, for easy and hard flag quizzes) and look-alike flags (every flag drawn at 30 by 20 pixels in Chrome and compared, mirrored too, for hard multiple choice). Page views are cached in `node_modules/.flag_views.json` because the API rate-limits.
 
 Hand-curated answer aliases live in `data/aliases.json`. Add only common or official abbreviations there, never ISO codes.
 
 ## Credits
 
 - Country data: [mledoze/countries](https://github.com/mledoze/countries), ODbL. Attribution must appear in the app's About screen before release.
-- US states: names and capitals from [Wikidata](https://www.wikidata.org) (CC0); outlines from US Census Bureau cartographic boundaries via [us-atlas](https://github.com/topojson/us-atlas) (public domain); state flags from Wikimedia Commons (mostly public domain; confirm each before release).
+- US states: names and capitals from [Wikidata](https://www.wikidata.org) (CC0); outlines from US Census Bureau cartographic boundary files, 1:500,000 (public domain); state flags from Wikimedia Commons (mostly public domain; confirm each before release).
+- Population: World Bank, SP.POP.TOTL, 2024 (CC BY 4.0); Wikidata for Taiwan and Vatican City. Flag fame: Wikimedia pageviews API (CC0).
 - Flags: [hampusborgos/country-flags](https://github.com/hampusborgos/country-flags), derived from Wikimedia Commons. Confirm the licence of each flag before release.
 
 ## Layout

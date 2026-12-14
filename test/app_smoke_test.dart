@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart' show Icons, Size, TextField, TextInputAction, ValueKey;
+import 'package:material_ui/material_ui.dart' show Axis, Icons, Scrollable, Size, TextField, TextInputAction, ValueKey;
 import 'package:geo_quiz/app/app.dart';
 import 'package:geo_quiz/core/data/country.dart';
 import 'package:geo_quiz/core/data/world_map.dart';
@@ -251,10 +251,15 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('nav United States')));
     await tester.pumpAndSettle();
     expect(find.text('MAP · 50 STATES'), findsOneWidget);
+    // The page's own list, not the region chips' horizontal one.
+    final page = find.byWidgetPredicate((w) => w is Scrollable && w.axis == Axis.vertical).last;
+    await tester.scrollUntilVisible(find.text('Sacramento'), 400, scrollable: page);
     expect(find.text('Sacramento'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('West'), -400, scrollable: page);
     await tester.tap(find.text('West'));
     await tester.pumpAndSettle();
     expect(find.text('MAP · 13 STATES'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Type the name'), 400, scrollable: page);
     await tester.tap(find.text('Type the name'));
     await tester.pumpAndSettle();
     expect(find.text('Name this state'), findsOneWidget);

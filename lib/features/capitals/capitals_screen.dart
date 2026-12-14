@@ -24,9 +24,11 @@ class _CapitalsScreenState extends State<CapitalsScreen> {
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
-    final pool = [...AppScope.of(context).inRegion(_continent)]
-      ..sort((a, b) => a.name.compareTo(b.name));
-    final study = [for (final c in pool) if (SearchField.matches(_query, [c.name, ...c.capitalAliases])) c];
+    final pool = [...AppScope.of(context).inRegion(_continent)]..sort((a, b) => a.name.compareTo(b.name));
+    final study = [
+      for (final c in pool)
+        if (SearchField.matches(_query, [c.name, ...c.capitalAliases])) c,
+    ];
     final modes = QuizMode.of(QuizTab.capitals);
 
     return TabPage(
@@ -44,12 +46,14 @@ class _CapitalsScreenState extends State<CapitalsScreen> {
           itemBuilder: (context, i) => ListRow(
             title: modes[i].title,
             subtitle: modes[i].subtitle,
-            onTap: () => context.push(quizLocation(modes[i], _continent)),
+            onTap: () => context.push(quizLocation(AppScope.of(context).quiz(modes[i], _continent))),
           ),
         ),
         const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
         const SliverToBoxAdapter(child: SectionLabel('Study')),
-        SliverToBoxAdapter(child: SearchField(hint: 'Search countries or capitals', onChanged: (q) => setState(() => _query = q))),
+        SliverToBoxAdapter(
+          child: SearchField(hint: 'Search countries or capitals', onChanged: (q) => setState(() => _query = q)),
+        ),
         const SliverToBoxAdapter(child: SizedBox(height: Space.m)),
         if (study.isEmpty)
           SliverToBoxAdapter(
@@ -59,10 +63,14 @@ class _CapitalsScreenState extends State<CapitalsScreen> {
           itemCount: study.length,
           itemBuilder: (context, i) => Container(
             padding: const EdgeInsets.symmetric(vertical: Space.m),
-            decoration: BoxDecoration(border: Border(bottom: BorderSide(color: p.separator, width: 0.5))),
+            decoration: BoxDecoration(
+              border: Border(bottom: BorderSide(color: p.separator, width: 0.5)),
+            ),
             child: Row(
               children: [
-                Expanded(child: Text(study[i].name, style: TextStyles.body.copyWith(color: p.label))),
+                Expanded(
+                  child: Text(study[i].name, style: TextStyles.body.copyWith(color: p.label)),
+                ),
                 const SizedBox(width: Space.l),
                 Flexible(
                   child: Text(

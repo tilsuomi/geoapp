@@ -23,18 +23,14 @@ import 'map_view.dart';
 /// Type every country (or capital) in a region from memory; each fills in on
 /// the map the moment its full name (or an accepted abbreviation) is typed.
 class NameAllScreen extends StatefulWidget {
-  const NameAllScreen({
-    super.key,
-    required this.continent,
-    this.capitals = false,
-    this.atlas = AtlasId.world,
-  });
+  const NameAllScreen({super.key, required this.quiz});
 
-  final String? continent;
-  final bool capitals;
+  /// mapTypeAll or capitalTypeAll, with region, atlas and borders.
+  final QuizKey quiz;
 
-  /// Countries or US states.
-  final AtlasId atlas;
+  String? get continent => quiz.continent;
+  bool get capitals => quiz.mode == QuizMode.capitalTypeAll;
+  AtlasId get atlas => quiz.atlas;
 
   @override
   State<NameAllScreen> createState() => _NameAllScreenState();
@@ -71,11 +67,7 @@ class _NameAllScreenState extends State<NameAllScreen>
     _start();
     _tick = Timer.periodic(const Duration(seconds: 1), (_) => setState(() {}));
     WidgetsBinding.instance.addPostFrameCallback(
-      (_) => _scope.lastPlayed.value = (
-        mode: widget.capitals ? QuizMode.capitalTypeAll : QuizMode.mapTypeAll,
-        continent: widget.continent,
-        atlas: widget.atlas,
-      ),
+      (_) => _scope.lastPlayed.value = widget.quiz,
     );
   }
 
@@ -176,10 +168,7 @@ class _NameAllScreenState extends State<NameAllScreen>
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: Space.l),
                 child: ResultsView(
-                  mode: widget.capitals
-                      ? QuizMode.capitalTypeAll
-                      : QuizMode.mapTypeAll,
-                  continent: widget.continent, atlas: widget.atlas,
+                  quiz: widget.quiz,
                   score: _session.named.length,
                   total: _session.region.length,
                   elapsed: _session.elapsed,
@@ -215,6 +204,7 @@ class _NameAllScreenState extends State<NameAllScreen>
                             : map.frame(ids),
                         active: ids,
                         capitals: widget.capitals,
+                        borders: widget.quiz.borders,
                         fills: {
                           for (final id in _session.named)
                             id: p.correct.withValues(alpha: 0.6),

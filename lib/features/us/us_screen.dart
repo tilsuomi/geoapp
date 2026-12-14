@@ -6,7 +6,9 @@ import '../../app/theme/tokens.dart';
 import '../../core/data/atlas.dart';
 import '../../quiz/mode_spec.dart';
 import '../../ui/flag_image.dart';
+import '../../quiz/question.dart';
 import '../../ui/list_row.dart';
+import '../../ui/quiz_options.dart';
 import '../../ui/region_chips.dart';
 import '../../ui/search_field.dart';
 import '../../ui/tab_page.dart';
@@ -29,23 +31,27 @@ class _UsScreenState extends State<UsScreen> {
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
-    final us = AppScope.of(context).us!;
+    final scope = AppScope.of(context);
+    final us = scope.us!;
     final pool = us.inRegion(_region);
     final ids = {for (final s in pool) s.id};
-    final study = [for (final s in pool) if (SearchField.matches(_query, [s.name, ...s.capitalAliases])) s];
+    final study = [
+      for (final s in pool)
+        if (SearchField.matches(_query, [s.name, ...s.capitalAliases])) s,
+    ];
 
     Widget modes(QuizTab tab) => SliverList.separated(
-          itemCount: QuizMode.of(tab).length,
-          separatorBuilder: (_, _) => const SizedBox(height: Space.s),
-          itemBuilder: (context, i) {
-            final mode = QuizMode.of(tab)[i];
-            return ListRow(
-              title: mode.title,
-              subtitle: mode.subtitleFor(AtlasId.us),
-              onTap: () => context.push(quizLocation(mode, _region, AtlasId.us)),
-            );
-          },
+      itemCount: QuizMode.of(tab).length,
+      separatorBuilder: (_, _) => const SizedBox(height: Space.s),
+      itemBuilder: (context, i) {
+        final mode = QuizMode.of(tab)[i];
+        return ListRow(
+          title: mode.title,
+          subtitle: mode.subtitleFor(AtlasId.us),
+          onTap: () => context.push(quizLocation(scope.quiz(mode, _region, AtlasId.us))),
         );
+      },
+    );
 
     return Scaffold(
       body: TabPage(
@@ -66,12 +72,16 @@ class _UsScreenState extends State<UsScreen> {
               borderRadius: BorderRadius.circular(Radii.panel),
               child: AspectRatio(
                 aspectRatio: 16 / 10,
-                child: MapView(
-                  map: us.map,
-                  focus: _region == null ? us.map.worldFrame : us.map.frame(ids),
-                  active: ids,
-                  interactive: false,
-                  nameOf: (id) => us.byId[id]?.name ?? id,
+                child: ListenableBuilder(
+                  listenable: scope.settings,
+                  builder: (context, _) => MapView(
+                    borders: scope.settings.borders,
+                    map: us.map,
+                    focus: _region == null ? us.map.worldFrame : us.map.frame(ids),
+                    active: ids,
+                    interactive: false,
+                    nameOf: (id) => us.byId[id]?.name ?? id,
+                  ),
                 ),
               ),
             ),
@@ -79,20 +89,28 @@ class _UsScreenState extends State<UsScreen> {
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(Space.xs, Space.s, 0, 0),
-              child: Text(
-                switch (Theme.of(context).platform) {
-                  TargetPlatform.iOS || TargetPlatform.android => 'Tap a state to see its name.',
-                  _ => 'Point at a state to see its name.',
-                },
-                style: TextStyles.footnote.copyWith(color: p.secondaryLabel),
-              ),
+              child: Text(switch (Theme.of(context).platform) {
+                TargetPlatform.iOS || TargetPlatform.android => 'Tap a state to see its name.',
+                _ => 'Point at a state to see its name.',
+              }, style: TextStyles.footnote.copyWith(color: p.secondaryLabel)),
             ),
           ),
           const SliverToBoxAdapter(child: SizedBox(height: Space.xl)),
           SliverToBoxAdapter(child: SectionLabel('Map · ${pool.length} states')),
+          const SliverToBoxAdapter(child: BordersPicker()),
           modes(QuizTab.maps),
           const SliverToBoxAdapter(child: SizedBox(height: Space.xl)),
-          const SliverToBoxAdapter(child: SectionLabel('Flags')),
+          const SliverToBoxAdapter(child: SectionLabel('Shapes')),
+          modes(QuizTab.outlines),
+          const SliverToBoxAdapter(child: SizedBox(height: Space.xl)),
+          SliverToBoxAdapter(
+            child: ListenableBuilder(
+              listenable: scope.settings,
+              builder: (context, _) =>
+                  SectionLabel('Flags · ${byDifficulty(pool, scope.settings.difficulty, scope.extras).length} states'),
+            ),
+          ),
+          const SliverToBoxAdapter(child: DifficultyPicker()),
           modes(QuizTab.flags),
           const SliverToBoxAdapter(child: SizedBox(height: Space.xl)),
           const SliverToBoxAdapter(child: SectionLabel('Capitals')),
@@ -113,15 +131,29 @@ class _UsScreenState extends State<UsScreen> {
               final s = study[i];
               return Container(
                 padding: const EdgeInsets.symmetric(vertical: Space.s + 2),
-                decoration: BoxDecoration(border: Border(bottom: BorderSide(color: p.separator, width: 0.5))),
+                decoration: BoxDecoration(
+                  border: Border(bottom: BorderSide(color: p.separator, width: 0.5)),
+                ),
                 child: Row(
                   children: [
-                    SizedBox(width: 56, child: Align(alignment: Alignment.centerLeft, child: FlagImage(s, height: 32, width: 56, radius: 3))),
+                    SizedBox(
+                      width: 56,
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: FlagImage(s, height: 32, width: 56, radius: 3),
+                      ),
+                    ),
                     const SizedBox(width: Space.m),
-                    Expanded(child: Text(s.name, style: TextStyles.body.copyWith(color: p.label))),
+                    Expanded(
+                      child: Text(s.name, style: TextStyles.body.copyWith(color: p.label)),
+                    ),
                     const SizedBox(width: Space.l),
                     Flexible(
-                      child: Text(s.capital, textAlign: TextAlign.end, style: TextStyles.body.copyWith(color: p.secondaryLabel)),
+                      child: Text(
+                        s.capital,
+                        textAlign: TextAlign.end,
+                        style: TextStyles.body.copyWith(color: p.secondaryLabel),
+                      ),
                     ),
                   ],
                 ),

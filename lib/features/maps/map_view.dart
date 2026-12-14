@@ -27,6 +27,7 @@ class MapView extends StatefulWidget {
     this.capitals = false,
     this.nameOf,
     this.insets = EdgeInsets.zero,
+    this.borders = true,
   });
 
   final WorldMap map;
@@ -55,6 +56,10 @@ class MapView extends StatefulWidget {
 
   /// Space covered by overlays (prompt bar), kept clear when framing.
   final EdgeInsets insets;
+
+  /// Draw the lines between countries. Off, land is one mass and hovering
+  /// no longer outlines the country under the pointer.
+  final bool borders;
 
   @override
   State<MapView> createState() => MapViewState();
@@ -158,6 +163,7 @@ class MapViewState extends State<MapView> {
               transform: _transform,
               hovered: _hovered,
               viewport: viewport,
+              borders: widget.borders,
             ),
           );
           final nameOf = widget.nameOf;
@@ -299,6 +305,7 @@ class _MapPainter extends CustomPainter {
     required this.crossfade,
     required this.transform,
     required this.hovered,
+    required this.borders,
   }) : super(repaint: Listenable.merge([transform, hovered, ?fade]));
 
   final WorldMap map;
@@ -319,6 +326,7 @@ class _MapPainter extends CustomPainter {
 
   /// Screen size of the map, to skip countries out of view.
   final Size viewport;
+  final bool borders;
 
   static final _grids = <double, Path>{};
 
@@ -348,7 +356,8 @@ class _MapPainter extends CustomPainter {
       // Round joins: sharp coastal corners would otherwise spike past the coast.
       ..strokeJoin = StrokeJoin.round
       ..color = palette.mapBorder;
-    final hover = hovered.value;
+    // Without borders, a hover tint would trace the country's outline.
+    final hover = borders ? hovered.value : null;
 
     bool live(MapShape s) =>
         s.inQuiz && (active == null || active!.contains(s.id));
@@ -366,6 +375,19 @@ class _MapPainter extends CustomPainter {
           ..strokeWidth = 0.8 / scale
           ..color = palette.grid.withValues(alpha: 0.14),
       );
+    }
+
+    if (!borders) {
+      // Neighbouring fills meet along an antialiased edge that shows as a
+      // faint seam. A hairline in each country's own land colour underneath
+      // closes it, so only colour changes (region, answers) remain visible.
+      final seam = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2 / scale
+        ..strokeJoin = StrokeJoin.round;
+      for (final s in shown) {
+        canvas.drawPath(outline(s), seam..color = landOf(s));
+      }
     }
 
     // Fresh answers spread like ink from the country's centre; the radius
@@ -401,8 +423,10 @@ class _MapPainter extends CustomPainter {
         ..drawPath(outline(s), fill..color = withHover(s, target))
         ..restore();
     }
-    for (final s in shown) {
-      canvas.drawPath(outline(s), border);
+    if (borders) {
+      for (final s in shown) {
+        canvas.drawPath(outline(s), border);
+      }
     }
 
     if (capitals) {
@@ -416,7 +440,7 @@ class _MapPainter extends CustomPainter {
         final c = s.capital;
         if (c == null || !live(s)) continue;
         var dot = fills[s.id] ?? palette.label;
-        if (s.id == hover) dot = palette.accent;
+        if (s.id == hovered.value) dot = palette.accent;
         canvas.drawCircle(c, r, fill..color = dot.withValues(alpha: 1));
         canvas.drawCircle(c, r, ring);
       }
@@ -444,5 +468,6 @@ class _MapPainter extends CustomPainter {
       old.map != map ||
       old.active != active ||
       old.capitals != capitals ||
+      old.borders != borders ||
       old.viewport != viewport;
 }
