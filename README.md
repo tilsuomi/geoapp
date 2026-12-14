@@ -42,6 +42,8 @@ CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node build
 
 `node build_outlines.mjs <mledoze countries.json>` writes `assets/data/outlines.bin` for the shape quizzes: each country and state in an equal-area projection centred on itself (so nothing is stretched as on the world map), from unsimplified Natural Earth 1:10m and Census 1:500,000 outlines, with detail scaled to the shape's size and far-off territories left out.
 
+`CHROME=... node make_icons.cjs ../../docs/brand/geoniac-logo.png` draws every platform's app icon from the logo.
+
 `build_extras.mjs` writes `assets/data/extras.json`, after the two builds above: population (World Bank 2024; Wikidata for Taiwan and Vatican City), area and land neighbours (mledoze), how well known each flag is (English Wikipedia views of its "Flag of …" article in 2025, for easy and hard flag quizzes) and look-alike flags (every flag drawn at 30 by 20 pixels in Chrome and compared, mirrored too, for hard multiple choice). Page views are cached in `node_modules/.flag_views.json` because the API rate-limits.
 
 Hand-curated answer aliases live in `data/aliases.json`. Add only common or official abbreviations there, never ISO codes.
