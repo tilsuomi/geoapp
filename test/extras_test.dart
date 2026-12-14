@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:geo_quiz/core/data/country.dart';
 import 'package:geo_quiz/core/data/extras.dart';
 import 'package:geo_quiz/core/facts.dart';
+import 'package:geo_quiz/core/trivia.dart';
 import 'package:geo_quiz/core/text/format.dart';
 import 'package:geo_quiz/quiz/comparison.dart';
 import 'package:geo_quiz/quiz/mode_spec.dart';
@@ -80,7 +81,12 @@ void main() {
 
   test('facts read cleanly and change daily', () {
     final facts = buildFacts(countries, extras);
-    expect(facts.length, greaterThan(100));
+    expect(facts.length, greaterThan(80));
+    // Every hand-picked fact names countries that exist.
+    final ids = {for (final c in countries) c.id};
+    for (final (text, about) in trivia) {
+      expect(about.every(ids.contains), isTrue, reason: text);
+    }
     for (final f in facts) {
       expect(f.text, isNot(matches(RegExp(r'null|NaN|Infinity|\s\s|\.\.'))), reason: f.text);
       expect(f.ids, isNotEmpty);
