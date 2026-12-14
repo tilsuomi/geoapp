@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app.dart';
+import '../../core/data/atlas.dart';
 import '../../app/theme/motion.dart';
 import '../../app/theme/tokens.dart';
 import '../../core/text/answer_matcher.dart';
@@ -26,10 +27,14 @@ class NameAllScreen extends StatefulWidget {
     super.key,
     required this.continent,
     this.capitals = false,
+    this.atlas = AtlasId.world,
   });
 
   final String? continent;
   final bool capitals;
+
+  /// Countries or US states.
+  final AtlasId atlas;
 
   @override
   State<NameAllScreen> createState() => _NameAllScreenState();
@@ -39,8 +44,9 @@ class _NameAllScreenState extends State<NameAllScreen>
     with SingleTickerProviderStateMixin {
   late final AppScope _scope = context
       .getInheritedWidgetOfExactType<AppScope>()!;
+  late final Atlas _atlas = _scope.atlas(widget.atlas);
   late final AnswerMatcher<String> _matcher = AnswerMatcher({
-    for (final c in _scope.countries)
+    for (final c in _atlas.places)
       c.id: widget.capitals ? c.capitalAliases : c.aliases,
   });
   late NameAllSession _session;
@@ -57,7 +63,7 @@ class _NameAllScreenState extends State<NameAllScreen>
   String? _hint;
   bool _hintIsError = false;
 
-  String get _regionName => widget.continent ?? 'the world';
+  String get _regionName => _atlas.regionName(widget.continent);
 
   @override
   void initState() {
@@ -68,12 +74,13 @@ class _NameAllScreenState extends State<NameAllScreen>
       (_) => _scope.lastPlayed.value = (
         mode: widget.capitals ? QuizMode.capitalTypeAll : QuizMode.mapTypeAll,
         continent: widget.continent,
+        atlas: widget.atlas,
       ),
     );
   }
 
   void _start() {
-    final region = _scope.inRegion(widget.continent);
+    final region = _atlas.inRegion(widget.continent);
     _session = NameAllSession(region: region, matcher: _matcher);
     _fresh = {};
     _hint = null;
@@ -95,7 +102,7 @@ class _NameAllScreenState extends State<NameAllScreen>
     final r = _session.check(text, force: force);
     final country = r.id == null
         ? null
-        : _scope.countries.firstWhere((c) => c.id == r.id);
+        : _atlas.places.firstWhere((c) => c.id == r.id);
     final name = widget.capitals ? country?.capital : country?.name;
     setState(() {
       switch (r.outcome) {
@@ -124,7 +131,7 @@ class _NameAllScreenState extends State<NameAllScreen>
             force && text.trim().isNotEmpty
                 ? widget.capitals
                       ? 'Not a capital'
-                      : 'Not a country name'
+                      : 'Not a ${_atlas.noun} name'
                 : null,
             error: true,
           );
@@ -157,7 +164,7 @@ class _NameAllScreenState extends State<NameAllScreen>
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
-    final map = _scope.worldMap;
+    final map = _atlas.map;
     final ids = {for (final c in _session.region) c.id};
 
     if (_session.isDone) {
@@ -172,7 +179,7 @@ class _NameAllScreenState extends State<NameAllScreen>
                   mode: widget.capitals
                       ? QuizMode.capitalTypeAll
                       : QuizMode.mapTypeAll,
-                  continent: widget.continent,
+                  continent: widget.continent, atlas: widget.atlas,
                   score: _session.named.length,
                   total: _session.region.length,
                   elapsed: _session.elapsed,
@@ -227,7 +234,7 @@ class _NameAllScreenState extends State<NameAllScreen>
                         constraints: const BoxConstraints(maxWidth: 560),
                         child: _TopBar(
                           title:
-                              'Name every ${widget.capitals ? 'capital' : 'country'} in $_regionName',
+                              'Name every ${widget.capitals ? 'capital' : _atlas.noun} in $_regionName',
                           named: _session.named.length,
                           total: _session.region.length,
                           elapsed: _session.elapsed,
@@ -252,7 +259,7 @@ class _NameAllScreenState extends State<NameAllScreen>
             _InputBar(
               placeholder: widget.capitals
                   ? 'Type a capital'
-                  : 'Type a country',
+                  : 'Type a ${_atlas.noun}',
               controller: _input,
               focusNode: _focus,
               hint: _hint,

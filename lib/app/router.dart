@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/data/atlas.dart';
 import '../features/capitals/capitals_screen.dart';
 import '../features/flags/flag_quiz_screen.dart';
 import '../features/flags/flags_screen.dart';
@@ -9,6 +10,7 @@ import '../features/maps/map_quiz_screen.dart';
 import '../features/maps/maps_screen.dart';
 import '../features/maps/name_all_screen.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/us/us_screen.dart';
 import '../features/stats/stats_screen.dart';
 import '../quiz/mode_spec.dart';
 import 'shell.dart';
@@ -27,6 +29,7 @@ GoRouter buildRouter() => GoRouter(
             StatefulShellBranch(routes: [GoRoute(path: '/stats', builder: (_, _) => const StatsScreen())]),
           ],
         ),
+        GoRoute(path: '/us', pageBuilder: (context, state) => _springPage(state, const UsScreen())),
         GoRoute(path: '/settings', pageBuilder: (context, state) => _springPage(state, const SettingsScreen())),
         // Quizzes sit above the shell, so the tab bar or sidebar is hidden.
         GoRoute(
@@ -34,15 +37,16 @@ GoRouter buildRouter() => GoRouter(
           pageBuilder: (context, state) {
             final mode = QuizMode.values.byName(state.pathParameters['mode']!);
             final continent = state.uri.queryParameters['continent'];
+            final atlas = AtlasId.values.asNameMap()[state.uri.queryParameters['atlas']] ?? AtlasId.world;
             return _springPage(
               state,
               switch (mode) {
-                QuizMode.mapFind => MapQuizScreen(continent: continent),
-                QuizMode.capitalFind => MapQuizScreen(continent: continent, capitals: true),
-                QuizMode.mapTypeAll => NameAllScreen(continent: continent),
-                QuizMode.capitalTypeAll => NameAllScreen(continent: continent, capitals: true),
+                QuizMode.mapFind => MapQuizScreen(continent: continent, atlas: atlas),
+                QuizMode.capitalFind => MapQuizScreen(continent: continent, capitals: true, atlas: atlas),
+                QuizMode.mapTypeAll => NameAllScreen(continent: continent, atlas: atlas),
+                QuizMode.capitalTypeAll => NameAllScreen(continent: continent, capitals: true, atlas: atlas),
                 QuizMode.flagChoice || QuizMode.flagTyped || QuizMode.capitalTyped || QuizMode.capitalChoice =>
-                  FlagQuizScreen(mode: mode, continent: continent),
+                  FlagQuizScreen(mode: mode, continent: continent, atlas: atlas),
               },
             );
           },

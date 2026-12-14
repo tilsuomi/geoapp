@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:geo_quiz/core/data/atlas.dart';
 import 'package:geo_quiz/core/data/stats_store.dart';
 import 'package:geo_quiz/features/stats/stats_screen.dart' show playedOn;
 import 'package:geo_quiz/quiz/mode_spec.dart';
@@ -37,11 +38,11 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final first = await StatsStore.load();
     first.add(_r(12, missed: ['ITA']));
-    first.lastPlayed.value = (mode: QuizMode.capitalFind, continent: null);
+    first.lastPlayed.value = (mode: QuizMode.capitalFind, continent: null, atlas: AtlasId.world);
 
     final second = await StatsStore.load();
     expect(second.records.single.missed, ['ITA']);
-    expect(second.lastPlayed.value, (mode: QuizMode.capitalFind, continent: null));
+    expect(second.lastPlayed.value, (mode: QuizMode.capitalFind, continent: null, atlas: AtlasId.world));
   });
 
   test('corrupt stored data is ignored, not fatal', () async {
@@ -53,7 +54,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final s = await StatsStore.load();
     s.add(_r(3));
-    s.lastPlayed.value = (mode: QuizMode.flagTyped, continent: 'Asia');
+    s.lastPlayed.value = (mode: QuizMode.flagTyped, continent: 'Asia', atlas: AtlasId.us);
     s.reset();
     expect(s.records, isEmpty);
     final again = await StatsStore.load();

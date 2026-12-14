@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/app.dart';
 import '../../app/theme/tokens.dart';
+import '../../core/data/atlas.dart';
 import '../../core/data/stats_store.dart';
 import '../../ui/flag_image.dart';
 import '../../ui/list_row.dart';
@@ -25,13 +26,13 @@ class StatsScreen extends StatelessWidget {
       builder: (context, _) {
         final p = Palette.of(context);
         final stats = scope.stats;
-        final byId = {for (final c in scope.countries) c.id: c};
+
 
         // One row per mode and region played, most recent first.
         final played = <LastPlayed, int>{};
         final lastAt = <LastPlayed, DateTime>{};
         for (final r in stats.records.reversed) {
-          final key = (mode: r.mode, continent: r.continent);
+          final key = (mode: r.mode, continent: r.continent, atlas: r.atlas);
           played[key] = (played[key] ?? 0) + 1;
           lastAt.putIfAbsent(key, () => r.at);
         }
@@ -67,14 +68,15 @@ class StatsScreen extends StatelessWidget {
                     played.keys.elementAt(i),
                     played.values.elementAt(i),
                   );
-                  final best = stats.best(key.mode, key.continent)!;
+                  final best = stats.best(key.mode, key.continent, key.atlas)!;
+                  final us = key.atlas == AtlasId.us;
                   return ListRow(
-                    title: '${key.mode.tab.label} · ${key.mode.title}',
+                    title: key.mode.heading(key.atlas),
                     subtitle:
-                        '${key.continent ?? 'All continents'} · best ${best.score} / ${best.total} '
+                        '${key.continent ?? (us ? 'All states' : 'All continents')} · best ${best.score} / ${best.total} '
                         'in ${formatDuration(best.elapsed)} · played $plays×, last ${playedOn(lastAt[key]!, now)}',
                     onTap: () =>
-                        context.push(quizLocation(key.mode, key.continent)),
+                        context.push(quizLocation(key.mode, key.continent, key.atlas)),
                   );
                 },
               ),
@@ -88,7 +90,7 @@ class StatsScreen extends StatelessWidget {
                 itemCount: missed.length,
                 itemBuilder: (context, i) {
                   final (id, count) = missed[i];
-                  final c = byId[id];
+                  final c = scope.place(id);
                   if (c == null) return const SizedBox.shrink();
                   return Container(
                     padding: const EdgeInsets.symmetric(vertical: Space.m),

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app.dart';
+import '../../core/data/atlas.dart';
 import '../../app/theme/motion.dart';
 import '../../app/theme/tokens.dart';
 import '../../core/data/country.dart';
@@ -25,13 +26,16 @@ import 'map_view.dart';
 /// Names a country (or a capital); the player taps it (or its dot) on the
 /// map. Every country in the region is asked once, in random order.
 class MapQuizScreen extends StatefulWidget {
-  const MapQuizScreen({
+  const MapQuizScreen({this.atlas = AtlasId.world, 
     super.key,
     required this.continent,
     this.capitals = false,
   });
 
   final String? continent;
+
+  /// Countries or US states.
+  final AtlasId atlas;
   final bool capitals;
 
   @override
@@ -51,6 +55,7 @@ class _MapQuizScreenState extends State<MapQuizScreen>
   String? _wrongTap;
   Timer? _advance;
   late AppScope _scope;
+  late final Atlas _atlas = _scope.atlas(widget.atlas);
 
   @override
   void initState() {
@@ -61,15 +66,16 @@ class _MapQuizScreenState extends State<MapQuizScreen>
       (_) => _scope.lastPlayed.value = (
         mode: widget.capitals ? QuizMode.capitalFind : QuizMode.mapFind,
         continent: widget.continent,
+        atlas: widget.atlas,
       ),
     );
   }
 
-  late final Set<String> _regionIds = _scope.idsIn(widget.continent);
+  late final Set<String> _regionIds = _atlas.idsIn(widget.continent);
 
   void _start() {
-    final all = _scope.countries;
-    final pool = _scope.inRegion(widget.continent);
+    final all = _atlas.places;
+    final pool = _atlas.inRegion(widget.continent);
     _session = QuizSession(
       questions: buildQuestions(pool, all, count: pool.length),
       grader: const IdGrader(),
@@ -110,7 +116,7 @@ class _MapQuizScreenState extends State<MapQuizScreen>
       _advance = Timer(const Duration(milliseconds: 250), _next);
     } else {
       HapticFeedback.mediumImpact();
-      final picked = _scope.countries.firstWhere((c) => c.id == shape.id);
+      final picked = _atlas.places.firstWhere((c) => c.id == shape.id);
       announce(context, 'Wrong, that’s ${_nameOf(picked)}');
       setState(() {
         _wrongTap = shape.id;
@@ -147,7 +153,7 @@ class _MapQuizScreenState extends State<MapQuizScreen>
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
-    final map = _scope.worldMap;
+    final map = _atlas.map;
     final focus = widget.continent == null
         ? map.worldFrame
         : map.frame(_regionIds);
@@ -166,7 +172,7 @@ class _MapQuizScreenState extends State<MapQuizScreen>
                   mode: widget.capitals
                       ? QuizMode.capitalFind
                       : QuizMode.mapFind,
-                  continent: widget.continent,
+                  continent: widget.continent, atlas: widget.atlas,
                   showCapitals: widget.capitals,
                   onRetry: () => setState(_start),
                   onDone: () => context.pop(),
@@ -215,7 +221,7 @@ class _MapQuizScreenState extends State<MapQuizScreen>
                       wrongName: wrong == null
                           ? null
                           : _nameOf(
-                              _scope.countries.firstWhere((c) => c.id == wrong),
+                              _atlas.places.firstWhere((c) => c.id == wrong),
                             ),
                       onClose: _leave,
                     ),

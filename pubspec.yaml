@@ -33,3 +33,7 @@ flutter:
         - package: vector_graphics_compiler
           # The overdraw optimizer never finishes on Mexico's flag.
           args: ['--no-optimize-overdraw']
+    - path: assets/flags/us/
+      transformers:
+        - package: vector_graphics_compiler
+          args: ['--no-optimize-overdraw']

@@ -65,8 +65,13 @@ class Country {
     };
   }
 
-  static Future<List<Country>> loadAll() async {
-    final raw = await rootBundle.loadString('assets/data/countries.json');
+  static Future<List<Country>> loadAll() => _load('assets/data/countries.json');
+
+  /// The 50 US states, shaped like countries; see build_states.mjs.
+  static Future<List<Country>> loadStates() => _load('assets/data/states.json');
+
+  static Future<List<Country>> _load(String asset) async {
+    final raw = await rootBundle.loadString(asset);
     return (jsonDecode(raw) as List).cast<Map<String, dynamic>>().map(Country.fromJson).toList(growable: false);
   }
 }

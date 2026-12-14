@@ -4,9 +4,10 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../quiz/mode_spec.dart';
+import 'atlas.dart';
 
 /// The last quiz started, for Home's "Continue" card.
-typedef LastPlayed = ({QuizMode mode, String? continent});
+typedef LastPlayed = ({QuizMode mode, String? continent, AtlasId atlas});
 
 /// One finished quiz.
 class QuizRecord {
@@ -19,6 +20,7 @@ class QuizRecord {
     required this.at,
     required this.missed,
     this.asked,
+    this.atlas = AtlasId.world,
   });
 
   factory QuizRecord.fromJson(Map<String, dynamic> j) => QuizRecord(
@@ -30,6 +32,7 @@ class QuizRecord {
         at: DateTime.fromMillisecondsSinceEpoch(j['at'] as int),
         missed: (j['missed'] as List).cast<String>(),
         asked: (j['asked'] as List?)?.cast<String>(),
+        atlas: AtlasId.values.asNameMap()[j['atlas']] ?? AtlasId.world,
       );
 
   final QuizMode mode;
@@ -46,6 +49,9 @@ class QuizRecord {
   /// recorded; readers fall back to the region's countries.
   final List<String>? asked;
 
+  /// Countries or US states.
+  final AtlasId atlas;
+
   double get ratio => total == 0 ? 0 : score / total;
 
   Map<String, dynamic> toJson() => {
@@ -57,6 +63,7 @@ class QuizRecord {
         'at': at.millisecondsSinceEpoch,
         'missed': missed,
         'asked': ?asked,
+        if (atlas != AtlasId.world) 'atlas': atlas.name,
       };
 }
 
@@ -74,7 +81,11 @@ class StatsStore extends ChangeNotifier {
       final last = prefs.getString(_lastKey);
       if (last != null) {
         final j = jsonDecode(last) as Map<String, dynamic>;
-        lastPlayed.value = (mode: QuizMode.values.byName(j['mode'] as String), continent: j['continent'] as String?);
+        lastPlayed.value = (
+          mode: QuizMode.values.byName(j['mode'] as String),
+          continent: j['continent'] as String?,
+          atlas: AtlasId.values.asNameMap()[j['atlas']] ?? AtlasId.world,
+        );
       }
     } on Object catch (e) {
       // A renamed mode or corrupt value must not stop the app from starting.
@@ -82,7 +93,9 @@ class StatsStore extends ChangeNotifier {
     }
     lastPlayed.addListener(() {
       final l = lastPlayed.value;
-      if (l != null) prefs.setString(_lastKey, jsonEncode({'mode': l.mode.name, 'continent': l.continent}));
+      if (l != null) {
+        prefs.setString(_lastKey, jsonEncode({'mode': l.mode.name, 'continent': l.continent, 'atlas': l.atlas.name}));
+      }
     });
   }
 
@@ -115,10 +128,10 @@ class StatsStore extends ChangeNotifier {
   }
 
   /// Best earlier result for the same mode and region, by score ratio then time.
-  QuizRecord? best(QuizMode mode, String? continent) {
+  QuizRecord? best(QuizMode mode, String? continent, [AtlasId atlas = AtlasId.world]) {
     QuizRecord? best;
     for (final r in records) {
-      if (r.mode != mode || r.continent != continent) continue;
+      if (r.mode != mode || r.continent != continent || r.atlas != atlas) continue;
       if (best == null || r.ratio > best.ratio || r.ratio == best.ratio && r.elapsed < best.elapsed) best = r;
     }
     return best;
@@ -130,7 +143,7 @@ class StatsStore extends ChangeNotifier {
   Map<String, bool> knowledge(QuizTab tab, Iterable<String> Function(String? region) regionIds) {
     final known = <String, bool>{};
     for (final r in records) {
-      if (r.mode.tab != tab) continue;
+      if (r.mode.tab != tab || r.atlas != AtlasId.world) continue;
       final missed = r.missed.toSet();
       for (final id in r.asked ?? regionIds(r.continent)) {
         known[id] = !missed.contains(id);

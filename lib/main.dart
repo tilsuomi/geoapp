@@ -14,9 +14,24 @@ Future<void> main() async {
 
 Future<void> _start() async {
   try {
-    final (countries, groups, worldMap, stats, settings) =
-        await (Country.loadAll(), Country.loadGroups(), WorldMap.load(), StatsStore.load(), AppSettings.load()).wait;
-    runApp(GeoQuizApp(countries: countries, groups: groups, worldMap: worldMap, stats: stats, settings: settings));
+    final (countries, groups, worldMap, states, usMap, stats, settings) = await (
+      Country.loadAll(),
+      Country.loadGroups(),
+      WorldMap.load(),
+      Country.loadStates(),
+      WorldMap.loadUs(),
+      StatsStore.load(),
+      AppSettings.load(),
+    ).wait;
+    runApp(GeoQuizApp(
+      countries: countries,
+      groups: groups,
+      worldMap: worldMap,
+      states: states,
+      usMap: usMap,
+      stats: stats,
+      settings: settings,
+    ));
   } on Object catch (e) {
     // Bundled data failed to load: say so plainly instead of a blank window.
     debugPrint('startup failed: $e');

@@ -237,4 +237,35 @@ void main() {
     expect(find.text('Which country is this?'), findsNothing);
     expect(find.textContaining('QUIZ · 197 FLAGS'), findsOneWidget);
   });
+
+  testWidgets('United States: study map, state flag quiz and results', (tester) async {
+    tester.view.physicalSize = const Size(1280, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final countries = await tester.runAsync(Country.loadAll);
+    final worldMap = await tester.runAsync(WorldMap.load);
+    final states = await tester.runAsync(Country.loadStates);
+    final usMap = await tester.runAsync(WorldMap.loadUs);
+    await tester.pumpWidget(GeoQuizApp(countries: countries!, worldMap: worldMap!, states: states!, usMap: usMap));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('nav United States')));
+    await tester.pumpAndSettle();
+    expect(find.text('MAP · 50 STATES'), findsOneWidget);
+    expect(find.text('Sacramento'), findsOneWidget);
+    await tester.tap(find.text('West'));
+    await tester.pumpAndSettle();
+    expect(find.text('MAP · 13 STATES'), findsOneWidget);
+    await tester.tap(find.text('Type the name'));
+    await tester.pumpAndSettle();
+    expect(find.text('Name this state'), findsOneWidget);
+    for (var i = 0; i < 13; i++) {
+      // .last: the US page's search field stays mounted under the quiz.
+      await tester.enterText(find.byType(TextField).last, 'x');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pump(const Duration(seconds: 2));
+    }
+    await tester.pumpAndSettle();
+    expect(find.text('0'), findsOneWidget);
+    expect(find.text(' / 13'), findsOneWidget);
+  });
 }

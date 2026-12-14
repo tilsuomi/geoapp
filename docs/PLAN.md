@@ -378,3 +378,7 @@ An `/impeccable critique` of the whole app scored 27/40 (snapshot in `.impeccabl
 - Typed answers forgive one typo on names of five letters or more, unless two countries are that close ("Sambia"), and say "Close enough".
 - Flag and capital quizzes: prompt and answers grouped, "Which country is this?", a count in the header, the atlas behind. Every quiz header now shares the progress line.
 - Flag groups sit behind one "Groups" chip. Dark map contrast raised, lighter green for named countries, Cmd+1–5 switch tabs, arrow keys step through country names on study maps, wording per device (Enter or Done).
+
+## United States section (December 2026)
+
+Opened from Home ("United States") or the sidebar. The 50 states (no DC or territories) in the four Census regions, with every quiz the world has: find on map, name them all, state flags (multiple choice, typed) and state capitals (typed, multiple choice, find on map, name them all), plus a study map and a list of every flag and capital. States reuse the country model through `Atlas` (`lib/core/data/atlas.dart`); results and Continue remember which atlas they belong to. Later: a US view in "Your atlas", DC and the territories as an option.

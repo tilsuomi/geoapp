@@ -12,6 +12,8 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync } from 'no
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { inlineStylesIn } from './inline_svg_styles.mjs';
+
 const [countriesPath, flagsRepo, placesPath] = process.argv.slice(2);
 if (!countriesPath || !flagsRepo || !placesPath) {
   console.error('usage: build_countries.mjs <countries.json> <country-flags dir> <populated places geojson>');
@@ -79,6 +81,8 @@ const unknownCapitalKeys = Object.keys(capitalData).filter((k) => !k.startsWith(
 if (unknownCapitalKeys.length) throw new Error(`capitals.json has unknown ids: ${unknownCapitalKeys}`);
 const unknownAliasKeys = Object.keys(aliases).filter((k) => !k.startsWith('_') && !countries.some((c) => c.id === k));
 if (unknownAliasKeys.length) throw new Error(`aliases.json has unknown ids: ${unknownAliasKeys}`);
+
+inlineStylesIn(flagsOut);
 
 mkdirSync(join(root, 'assets', 'data'), { recursive: true });
 writeFileSync(join(root, 'assets', 'data', 'countries.json'), JSON.stringify(countries, null, 1));

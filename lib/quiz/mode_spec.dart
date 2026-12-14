@@ -1,3 +1,5 @@
+import '../core/data/atlas.dart';
+
 /// Every playable mode. Home and the tabs read this list, so adding a mode
 /// (capitals, drawn flags) is one entry plus its quiz screen.
 enum QuizMode {
@@ -55,15 +57,26 @@ enum QuizMode {
 
   bool get capitals => tab == QuizTab.capitals;
 
+  /// "Flags · Multiple choice", or "State flags · Multiple choice".
+  String heading(AtlasId atlas) => '${atlas == AtlasId.us ? tab.usLabel : tab.label} · $title';
+
+  /// The subtitle, about states rather than countries in the US section.
+  String subtitleFor(AtlasId atlas) => atlas == AtlasId.world
+      ? subtitle
+      : this == flagTyped
+          ? 'Small typos are forgiven'
+          : subtitle.replaceAll('country', 'state');
+
   static List<QuizMode> of(QuizTab tab) => values.where((m) => m.tab == tab).toList();
 }
 
 enum QuizTab {
-  maps('Maps'),
-  flags('Flags'),
-  capitals('Capitals');
+  maps('Maps', 'US states'),
+  flags('Flags', 'State flags'),
+  capitals('Capitals', 'State capitals');
 
-  const QuizTab(this.label);
+  const QuizTab(this.label, this.usLabel);
 
   final String label;
+  final String usLabel;
 }

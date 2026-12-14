@@ -30,11 +30,18 @@ cd tool/data_pipeline && npm install && node build_geo.mjs <path to mledoze coun
 
 `build_geo.mjs` writes `assets/data/world.bin`: Natural Earth 1:10m borders (via the world-atlas package, public domain), cut at the antimeridian, Equal Earth projected and simplified to two levels of detail: 4% of the points for the world view and 25% for zoomed-in maps (the app switches by zoom and skips countries off screen). Run `build_countries.mjs` first; the map build checks every quiz country has a shape.
 
+```bash
+cd tool/data_pipeline && npm install && node build_states.mjs
+```
+
+`build_states.mjs` writes the United States section: `assets/data/states.json`, `assets/flags/us/` and `assets/data/us.bin` (Albers USA, Alaska and Hawaii inset). It reads `data/us_states.json` (names, capitals, coordinates and flag file names from Wikidata, checked by hand; regions are the four US Census regions) and downloads the flags from Wikimedia Commons. Both flag builds inline SVG `<style>` rules, which Flutter's SVG compiler ignores.
+
 Hand-curated answer aliases live in `data/aliases.json`. Add only common or official abbreviations there, never ISO codes.
 
 ## Credits
 
 - Country data: [mledoze/countries](https://github.com/mledoze/countries), ODbL. Attribution must appear in the app's About screen before release.
+- US states: names and capitals from [Wikidata](https://www.wikidata.org) (CC0); outlines from US Census Bureau cartographic boundaries via [us-atlas](https://github.com/topojson/us-atlas) (public domain); state flags from Wikimedia Commons (mostly public domain; confirm each before release).
 - Flags: [hampusborgos/country-flags](https://github.com/hampusborgos/country-flags), derived from Wikimedia Commons. Confirm the licence of each flag before release.
 
 ## Layout

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/app.dart';
 import '../../app/theme/tokens.dart';
+import '../../core/data/atlas.dart';
 import '../../quiz/mode_spec.dart';
 import '../../ui/flag_image.dart';
 import '../../ui/list_row.dart';
@@ -10,8 +11,10 @@ import '../../ui/region_chips.dart';
 import '../../ui/search_field.dart';
 import '../../ui/tab_page.dart';
 
-String quizLocation(QuizMode mode, String? continent) =>
-    Uri(path: '/quiz/${mode.name}', queryParameters: continent == null ? null : {'continent': continent}).toString();
+String quizLocation(QuizMode mode, String? continent, [AtlasId atlas = AtlasId.world]) {
+  final query = {'continent': ?continent, if (atlas != AtlasId.world) 'atlas': atlas.name};
+  return Uri(path: '/quiz/${mode.name}', queryParameters: query.isEmpty ? null : query).toString();
+}
 
 class FlagsScreen extends StatefulWidget {
   const FlagsScreen({super.key});

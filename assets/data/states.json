@@ -1,0 +1,1104 @@
+[
+ {
+  "id": "AL",
+  "name": "Alabama",
+  "aliases": [
+   "Alabama"
+  ],
+  "continent": "South",
+  "subregion": "South",
+  "capitals": [
+   "Montgomery"
+  ],
+  "capitalAliases": [
+   "Montgomery"
+  ],
+  "capitalAt": [
+   32.3675,
+   -86.3
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/al.svg"
+ },
+ {
+  "id": "AK",
+  "name": "Alaska",
+  "aliases": [
+   "Alaska"
+  ],
+  "continent": "West",
+  "subregion": "West",
+  "capitals": [
+   "Juneau"
+  ],
+  "capitalAliases": [
+   "Juneau"
+  ],
+  "capitalAt": [
+   58.3019,
+   -134.4197
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/ak.svg"
+ },
+ {
+  "id": "AZ",
+  "name": "Arizona",
+  "aliases": [
+   "Arizona"
+  ],
+  "continent": "West",
+  "subregion": "West",
+  "capitals": [
+   "Phoenix"
+  ],
+  "capitalAliases": [
+   "Phoenix"
+  ],
+  "capitalAt": [
+   33.4483,
+   -112.0739
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/az.svg"
+ },
+ {
+  "id": "AR",
+  "name": "Arkansas",
+  "aliases": [
+   "Arkansas"
+  ],
+  "continent": "South",
+  "subregion": "South",
+  "capitals": [
+   "Little Rock"
+  ],
+  "capitalAliases": [
+   "Little Rock"
+  ],
+  "capitalAt": [
+   34.7444,
+   -92.2881
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/ar.svg"
+ },
+ {
+  "id": "CA",
+  "name": "California",
+  "aliases": [
+   "California"
+  ],
+  "continent": "West",
+  "subregion": "West",
+  "capitals": [
+   "Sacramento"
+  ],
+  "capitalAliases": [
+   "Sacramento"
+  ],
+  "capitalAt": [
+   38.5811,
+   -121.4939
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/ca.svg"
+ },
+ {
+  "id": "CO",
+  "name": "Colorado",
+  "aliases": [
+   "Colorado"
+  ],
+  "continent": "West",
+  "subregion": "West",
+  "capitals": [
+   "Denver"
+  ],
+  "capitalAliases": [
+   "Denver"
+  ],
+  "capitalAt": [
+   39.7392,
+   -104.9847
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/co.svg"
+ },
+ {
+  "id": "CT",
+  "name": "Connecticut",
+  "aliases": [
+   "Connecticut"
+  ],
+  "continent": "Northeast",
+  "subregion": "Northeast",
+  "capitals": [
+   "Hartford"
+  ],
+  "capitalAliases": [
+   "Hartford"
+  ],
+  "capitalAt": [
+   41.7633,
+   -72.685
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/ct.svg"
+ },
+ {
+  "id": "DE",
+  "name": "Delaware",
+  "aliases": [
+   "Delaware"
+  ],
+  "continent": "South",
+  "subregion": "South",
+  "capitals": [
+   "Dover"
+  ],
+  "capitalAliases": [
+   "Dover"
+  ],
+  "capitalAt": [
+   39.1617,
+   -75.5257
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/de.svg"
+ },
+ {
+  "id": "FL",
+  "name": "Florida",
+  "aliases": [
+   "Florida"
+  ],
+  "continent": "South",
+  "subregion": "South",
+  "capitals": [
+   "Tallahassee"
+  ],
+  "capitalAliases": [
+   "Tallahassee"
+  ],
+  "capitalAt": [
+   30.4383,
+   -84.2806
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/fl.svg"
+ },
+ {
+  "id": "GA",
+  "name": "Georgia",
+  "aliases": [
+   "Georgia"
+  ],
+  "continent": "South",
+  "subregion": "South",
+  "capitals": [
+   "Atlanta"
+  ],
+  "capitalAliases": [
+   "Atlanta"
+  ],
+  "capitalAt": [
+   33.7544,
+   -84.3897
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/ga.svg"
+ },
+ {
+  "id": "HI",
+  "name": "Hawaii",
+  "aliases": [
+   "Hawaii"
+  ],
+  "continent": "West",
+  "subregion": "West",
+  "capitals": [
+   "Honolulu"
+  ],
+  "capitalAliases": [
+   "Honolulu"
+  ],
+  "capitalAt": [
+   21.3047,
+   -157.8572
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/hi.svg"
+ },
+ {
+  "id": "ID",
+  "name": "Idaho",
+  "aliases": [
+   "Idaho"
+  ],
+  "continent": "West",
+  "subregion": "West",
+  "capitals": [
+   "Boise"
+  ],
+  "capitalAliases": [
+   "Boise"
+  ],
+  "capitalAt": [
+   43.6136,
+   -116.2378
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/id.svg"
+ },
+ {
+  "id": "IL",
+  "name": "Illinois",
+  "aliases": [
+   "Illinois"
+  ],
+  "continent": "Midwest",
+  "subregion": "Midwest",
+  "capitals": [
+   "Springfield"
+  ],
+  "capitalAliases": [
+   "Springfield"
+  ],
+  "capitalAt": [
+   39.7975,
+   -89.645
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/il.svg"
+ },
+ {
+  "id": "IN",
+  "name": "Indiana",
+  "aliases": [
+   "Indiana"
+  ],
+  "continent": "Midwest",
+  "subregion": "Midwest",
+  "capitals": [
+   "Indianapolis"
+  ],
+  "capitalAliases": [
+   "Indianapolis"
+  ],
+  "capitalAt": [
+   39.7686,
+   -86.1581
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/in.svg"
+ },
+ {
+  "id": "IA",
+  "name": "Iowa",
+  "aliases": [
+   "Iowa"
+  ],
+  "continent": "Midwest",
+  "subregion": "Midwest",
+  "capitals": [
+   "Des Moines"
+  ],
+  "capitalAliases": [
+   "Des Moines"
+  ],
+  "capitalAt": [
+   41.5908,
+   -93.6208
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/ia.svg"
+ },
+ {
+  "id": "KS",
+  "name": "Kansas",
+  "aliases": [
+   "Kansas"
+  ],
+  "continent": "Midwest",
+  "subregion": "Midwest",
+  "capitals": [
+   "Topeka"
+  ],
+  "capitalAliases": [
+   "Topeka"
+  ],
+  "capitalAt": [
+   39.0483,
+   -95.678
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/ks.svg"
+ },
+ {
+  "id": "KY",
+  "name": "Kentucky",
+  "aliases": [
+   "Kentucky"
+  ],
+  "continent": "South",
+  "subregion": "South",
+  "capitals": [
+   "Frankfort"
+  ],
+  "capitalAliases": [
+   "Frankfort"
+  ],
+  "capitalAt": [
+   38.197,
+   -84.863
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/ky.svg"
+ },
+ {
+  "id": "LA",
+  "name": "Louisiana",
+  "aliases": [
+   "Louisiana"
+  ],
+  "continent": "South",
+  "subregion": "South",
+  "capitals": [
+   "Baton Rouge"
+  ],
+  "capitalAliases": [
+   "Baton Rouge"
+  ],
+  "capitalAt": [
+   30.4475,
+   -91.1786
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/la.svg"
+ },
+ {
+  "id": "ME",
+  "name": "Maine",
+  "aliases": [
+   "Maine"
+  ],
+  "continent": "Northeast",
+  "subregion": "Northeast",
+  "capitals": [
+   "Augusta"
+  ],
+  "capitalAliases": [
+   "Augusta"
+  ],
+  "capitalAt": [
+   44.3106,
+   -69.7794
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/me.svg"
+ },
+ {
+  "id": "MD",
+  "name": "Maryland",
+  "aliases": [
+   "Maryland"
+  ],
+  "continent": "South",
+  "subregion": "South",
+  "capitals": [
+   "Annapolis"
+  ],
+  "capitalAliases": [
+   "Annapolis"
+  ],
+  "capitalAt": [
+   38.9786,
+   -76.4919
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/md.svg"
+ },
+ {
+  "id": "MA",
+  "name": "Massachusetts",
+  "aliases": [
+   "Massachusetts"
+  ],
+  "continent": "Northeast",
+  "subregion": "Northeast",
+  "capitals": [
+   "Boston"
+  ],
+  "capitalAliases": [
+   "Boston"
+  ],
+  "capitalAt": [
+   42.3603,
+   -71.0578
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/ma.svg"
+ },
+ {
+  "id": "MI",
+  "name": "Michigan",
+  "aliases": [
+   "Michigan"
+  ],
+  "continent": "Midwest",
+  "subregion": "Midwest",
+  "capitals": [
+   "Lansing"
+  ],
+  "capitalAliases": [
+   "Lansing"
+  ],
+  "capitalAt": [
+   42.7335,
+   -84.5467
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/mi.svg"
+ },
+ {
+  "id": "MN",
+  "name": "Minnesota",
+  "aliases": [
+   "Minnesota"
+  ],
+  "continent": "Midwest",
+  "subregion": "Midwest",
+  "capitals": [
+   "Saint Paul"
+  ],
+  "capitalAliases": [
+   "Saint Paul"
+  ],
+  "capitalAt": [
+   44.9442,
+   -93.0936
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/mn.svg"
+ },
+ {
+  "id": "MS",
+  "name": "Mississippi",
+  "aliases": [
+   "Mississippi"
+  ],
+  "continent": "South",
+  "subregion": "South",
+  "capitals": [
+   "Jackson"
+  ],
+  "capitalAliases": [
+   "Jackson"
+  ],
+  "capitalAt": [
+   32.2989,
+   -90.1847
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/ms.svg"
+ },
+ {
+  "id": "MO",
+  "name": "Missouri",
+  "aliases": [
+   "Missouri"
+  ],
+  "continent": "Midwest",
+  "subregion": "Midwest",
+  "capitals": [
+   "Jefferson City"
+  ],
+  "capitalAliases": [
+   "Jefferson City"
+  ],
+  "capitalAt": [
+   38.5767,
+   -92.1736
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/mo.svg"
+ },
+ {
+  "id": "MT",
+  "name": "Montana",
+  "aliases": [
+   "Montana"
+  ],
+  "continent": "West",
+  "subregion": "West",
+  "capitals": [
+   "Helena"
+  ],
+  "capitalAliases": [
+   "Helena"
+  ],
+  "capitalAt": [
+   46.5928,
+   -112.035
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/mt.svg"
+ },
+ {
+  "id": "NE",
+  "name": "Nebraska",
+  "aliases": [
+   "Nebraska"
+  ],
+  "continent": "Midwest",
+  "subregion": "Midwest",
+  "capitals": [
+   "Lincoln"
+  ],
+  "capitalAliases": [
+   "Lincoln"
+  ],
+  "capitalAt": [
+   40.8092,
+   -96.6781
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/ne.svg"
+ },
+ {
+  "id": "NV",
+  "name": "Nevada",
+  "aliases": [
+   "Nevada"
+  ],
+  "continent": "West",
+  "subregion": "West",
+  "capitals": [
+   "Carson City"
+  ],
+  "capitalAliases": [
+   "Carson City"
+  ],
+  "capitalAt": [
+   39.1608,
+   -119.7539
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/nv.svg"
+ },
+ {
+  "id": "NH",
+  "name": "New Hampshire",
+  "aliases": [
+   "New Hampshire"
+  ],
+  "continent": "Northeast",
+  "subregion": "Northeast",
+  "capitals": [
+   "Concord"
+  ],
+  "capitalAliases": [
+   "Concord"
+  ],
+  "capitalAt": [
+   43.2067,
+   -71.5381
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/nh.svg"
+ },
+ {
+  "id": "NJ",
+  "name": "New Jersey",
+  "aliases": [
+   "New Jersey"
+  ],
+  "continent": "Northeast",
+  "subregion": "Northeast",
+  "capitals": [
+   "Trenton"
+  ],
+  "capitalAliases": [
+   "Trenton"
+  ],
+  "capitalAt": [
+   40.2203,
+   -74.7658
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/nj.svg"
+ },
+ {
+  "id": "NM",
+  "name": "New Mexico",
+  "aliases": [
+   "New Mexico"
+  ],
+  "continent": "West",
+  "subregion": "West",
+  "capitals": [
+   "Santa Fe"
+  ],
+  "capitalAliases": [
+   "Santa Fe"
+  ],
+  "capitalAt": [
+   35.6667,
+   -105.9667
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/nm.svg"
+ },
+ {
+  "id": "NY",
+  "name": "New York",
+  "aliases": [
+   "New York"
+  ],
+  "continent": "Northeast",
+  "subregion": "Northeast",
+  "capitals": [
+   "Albany"
+  ],
+  "capitalAliases": [
+   "Albany"
+  ],
+  "capitalAt": [
+   42.65,
+   -73.7667
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/ny.svg"
+ },
+ {
+  "id": "NC",
+  "name": "North Carolina",
+  "aliases": [
+   "North Carolina"
+  ],
+  "continent": "South",
+  "subregion": "South",
+  "capitals": [
+   "Raleigh"
+  ],
+  "capitalAliases": [
+   "Raleigh"
+  ],
+  "capitalAt": [
+   35.78,
+   -78.64
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/nc.svg"
+ },
+ {
+  "id": "ND",
+  "name": "North Dakota",
+  "aliases": [
+   "North Dakota"
+  ],
+  "continent": "Midwest",
+  "subregion": "Midwest",
+  "capitals": [
+   "Bismarck"
+  ],
+  "capitalAliases": [
+   "Bismarck"
+  ],
+  "capitalAt": [
+   46.8083,
+   -100.7837
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/nd.svg"
+ },
+ {
+  "id": "OH",
+  "name": "Ohio",
+  "aliases": [
+   "Ohio"
+  ],
+  "continent": "Midwest",
+  "subregion": "Midwest",
+  "capitals": [
+   "Columbus"
+  ],
+  "capitalAliases": [
+   "Columbus"
+  ],
+  "capitalAt": [
+   39.9622,
+   -83.0006
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/oh.svg"
+ },
+ {
+  "id": "OK",
+  "name": "Oklahoma",
+  "aliases": [
+   "Oklahoma"
+  ],
+  "continent": "South",
+  "subregion": "South",
+  "capitals": [
+   "Oklahoma City"
+  ],
+  "capitalAliases": [
+   "Oklahoma City"
+  ],
+  "capitalAt": [
+   35.4822,
+   -97.5353
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/ok.svg"
+ },
+ {
+  "id": "OR",
+  "name": "Oregon",
+  "aliases": [
+   "Oregon"
+  ],
+  "continent": "West",
+  "subregion": "West",
+  "capitals": [
+   "Salem"
+  ],
+  "capitalAliases": [
+   "Salem"
+  ],
+  "capitalAt": [
+   44.94,
+   -123.0389
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/or.svg"
+ },
+ {
+  "id": "PA",
+  "name": "Pennsylvania",
+  "aliases": [
+   "Pennsylvania"
+  ],
+  "continent": "Northeast",
+  "subregion": "Northeast",
+  "capitals": [
+   "Harrisburg"
+  ],
+  "capitalAliases": [
+   "Harrisburg"
+  ],
+  "capitalAt": [
+   40.2646,
+   -76.8834
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/pa.svg"
+ },
+ {
+  "id": "RI",
+  "name": "Rhode Island",
+  "aliases": [
+   "Rhode Island"
+  ],
+  "continent": "Northeast",
+  "subregion": "Northeast",
+  "capitals": [
+   "Providence"
+  ],
+  "capitalAliases": [
+   "Providence"
+  ],
+  "capitalAt": [
+   41.824,
+   -71.4128
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/ri.svg"
+ },
+ {
+  "id": "SC",
+  "name": "South Carolina",
+  "aliases": [
+   "South Carolina"
+  ],
+  "continent": "South",
+  "subregion": "South",
+  "capitals": [
+   "Columbia"
+  ],
+  "capitalAliases": [
+   "Columbia"
+  ],
+  "capitalAt": [
+   34.0006,
+   -81.0442
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/sc.svg"
+ },
+ {
+  "id": "SD",
+  "name": "South Dakota",
+  "aliases": [
+   "South Dakota"
+  ],
+  "continent": "Midwest",
+  "subregion": "Midwest",
+  "capitals": [
+   "Pierre"
+  ],
+  "capitalAliases": [
+   "Pierre"
+  ],
+  "capitalAt": [
+   44.3684,
+   -100.3511
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/sd.svg"
+ },
+ {
+  "id": "TN",
+  "name": "Tennessee",
+  "aliases": [
+   "Tennessee"
+  ],
+  "continent": "South",
+  "subregion": "South",
+  "capitals": [
+   "Nashville"
+  ],
+  "capitalAliases": [
+   "Nashville"
+  ],
+  "capitalAt": [
+   36.1622,
+   -86.7744
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/tn.svg"
+ },
+ {
+  "id": "TX",
+  "name": "Texas",
+  "aliases": [
+   "Texas"
+  ],
+  "continent": "South",
+  "subregion": "South",
+  "capitals": [
+   "Austin"
+  ],
+  "capitalAliases": [
+   "Austin"
+  ],
+  "capitalAt": [
+   30.3,
+   -97.7333
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/tx.svg"
+ },
+ {
+  "id": "UT",
+  "name": "Utah",
+  "aliases": [
+   "Utah"
+  ],
+  "continent": "West",
+  "subregion": "West",
+  "capitals": [
+   "Salt Lake City"
+  ],
+  "capitalAliases": [
+   "Salt Lake City",
+   "Salt Lake"
+  ],
+  "capitalAt": [
+   40.75,
+   -111.8833
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/ut.svg"
+ },
+ {
+  "id": "VT",
+  "name": "Vermont",
+  "aliases": [
+   "Vermont"
+  ],
+  "continent": "Northeast",
+  "subregion": "Northeast",
+  "capitals": [
+   "Montpelier"
+  ],
+  "capitalAliases": [
+   "Montpelier"
+  ],
+  "capitalAt": [
+   44.2659,
+   -72.5717
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/vt.svg"
+ },
+ {
+  "id": "VA",
+  "name": "Virginia",
+  "aliases": [
+   "Virginia"
+  ],
+  "continent": "South",
+  "subregion": "South",
+  "capitals": [
+   "Richmond"
+  ],
+  "capitalAliases": [
+   "Richmond"
+  ],
+  "capitalAt": [
+   37.5408,
+   -77.4367
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/va.svg"
+ },
+ {
+  "id": "WA",
+  "name": "Washington",
+  "aliases": [
+   "Washington",
+   "Washington State"
+  ],
+  "continent": "West",
+  "subregion": "West",
+  "capitals": [
+   "Olympia"
+  ],
+  "capitalAliases": [
+   "Olympia"
+  ],
+  "capitalAt": [
+   47.0425,
+   -122.8931
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/wa.svg"
+ },
+ {
+  "id": "WV",
+  "name": "West Virginia",
+  "aliases": [
+   "West Virginia"
+  ],
+  "continent": "South",
+  "subregion": "South",
+  "capitals": [
+   "Charleston"
+  ],
+  "capitalAliases": [
+   "Charleston"
+  ],
+  "capitalAt": [
+   38.3472,
+   -81.6333
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/wv.svg"
+ },
+ {
+  "id": "WI",
+  "name": "Wisconsin",
+  "aliases": [
+   "Wisconsin"
+  ],
+  "continent": "Midwest",
+  "subregion": "Midwest",
+  "capitals": [
+   "Madison"
+  ],
+  "capitalAliases": [
+   "Madison"
+  ],
+  "capitalAt": [
+   43.0747,
+   -89.3842
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/wi.svg"
+ },
+ {
+  "id": "WY",
+  "name": "Wyoming",
+  "aliases": [
+   "Wyoming"
+  ],
+  "continent": "West",
+  "subregion": "West",
+  "capitals": [
+   "Cheyenne"
+  ],
+  "capitalAliases": [
+   "Cheyenne"
+  ],
+  "capitalAt": [
+   41.1456,
+   -104.8019
+  ],
+  "landlocked": false,
+  "status": "member",
+  "flag": "us/wy.svg"
+ }
+]

@@ -47,7 +47,11 @@ abstract final class MapGeometry {
 }
 
 class WorldMap {
-  WorldMap(this.size, this.shapes) : byId = {for (final s in shapes) s.id: s};
+  WorldMap(this.size, this.shapes, {this.grid = true}) : byId = {for (final s in shapes) s.id: s};
+
+  /// Draw the latitude and longitude grid. Only the world map is in the
+  /// Equal Earth projection the grid assumes; the US map is Albers USA.
+  final bool grid;
 
   final Size size;
   final List<MapShape> shapes;
@@ -55,11 +59,13 @@ class WorldMap {
 
   static Future<WorldMap> load() async => parse(await rootBundle.load('assets/data/world.bin'));
 
+  static Future<WorldMap> loadUs() async => parse(await rootBundle.load('assets/data/us.bin'), grid: false);
+
   /// 'GEO2' in little-endian ASCII.
   static const _magic = 0x324F4547;
 
   /// Reads the layout written by tool/data_pipeline/build_geo.mjs.
-  static WorldMap parse(ByteData data) {
+  static WorldMap parse(ByteData data, {bool grid = true}) {
     var o = 0;
     int u32() => data.getUint32((o += 4) - 4, Endian.little);
     double f32() => data.getFloat32((o += 4) - 4, Endian.little);
@@ -91,7 +97,7 @@ class WorldMap {
       final light = readPath();
       shapes.add(MapShape(id, light, readPath(), label, main, cx.isNaN ? null : Offset(cx, cy)));
     }
-    return WorldMap(size, shapes);
+    return WorldMap(size, shapes, grid: grid);
   }
 
   /// The shape under [point] (world units) at zoom [scale], among [active]

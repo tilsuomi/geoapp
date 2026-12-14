@@ -7,6 +7,7 @@ import '../maps/map_view.dart';
 import '../../ui/list_row.dart';
 import '../../ui/pressable.dart';
 import '../../ui/tab_page.dart';
+import '../../core/data/atlas.dart';
 import '../../quiz/mode_spec.dart';
 import '../flags/flags_screen.dart';
 import '../stats/knowledge_atlas.dart';
@@ -47,8 +48,7 @@ class HomeScreen extends StatelessWidget {
                   ? _ContinueCard(
                       label: 'Start here',
                       title: 'Flags of Europe',
-                      detail:
-                          'Multiple choice, ${scope.idsIn('Europe').length} flags',
+                      detail: '20 flags, four options each',
                       continent: 'Europe',
                       onTap: () => context.push(
                         quizLocation(QuizMode.flagChoice, 'Europe'),
@@ -56,11 +56,12 @@ class HomeScreen extends StatelessWidget {
                     )
                   : _ContinueCard(
                       label: 'Continue',
-                      title: '${last.mode.tab.label} · ${last.mode.title}',
-                      detail: last.continent ?? 'All continents',
+                      title: last.mode.heading(last.atlas),
+                      detail: last.continent ?? (last.atlas == AtlasId.us ? 'All states' : 'All continents'),
                       continent: last.continent,
+                      atlas: last.atlas,
                       onTap: () =>
-                          context.push(quizLocation(last.mode, last.continent)),
+                          context.push(quizLocation(last.mode, last.continent, last.atlas)),
                     ),
             ),
           ),
@@ -116,6 +117,20 @@ class HomeScreen extends StatelessWidget {
             onTap: () => context.go('/capitals'),
           ),
         ),
+        if (scope.us != null) ...[
+          const SliverToBoxAdapter(child: SizedBox(height: Space.s)),
+          SliverToBoxAdapter(
+            child: ListRow(
+              title: 'United States',
+              subtitle: 'The 50 states: map, flags and capitals',
+              leading: SizedBox(
+                width: 36,
+                child: Icon(Icons.star_rounded, size: 24, color: Palette.of(context).accent),
+              ),
+              onTap: () => context.push('/us'),
+            ),
+          ),
+        ],
       ],
     );
   }
@@ -127,6 +142,7 @@ class _ContinueCard extends StatelessWidget {
     required this.title,
     required this.detail,
     required this.continent,
+    this.atlas = AtlasId.world,
     required this.onTap,
   });
 
@@ -134,6 +150,7 @@ class _ContinueCard extends StatelessWidget {
   final String title;
   final String detail;
   final String? continent;
+  final AtlasId atlas;
   final VoidCallback onTap;
 
   @override
@@ -177,7 +194,7 @@ class _ContinueCard extends StatelessWidget {
               ),
             ),
             const SizedBox(width: Space.l),
-            _RegionInset(continent: continent),
+            _RegionInset(continent: continent, atlas: atlas),
           ],
         ),
       ),
@@ -187,15 +204,16 @@ class _ContinueCard extends StatelessWidget {
 
 /// The region being played, as a small inset map on the Continue card.
 class _RegionInset extends StatelessWidget {
-  const _RegionInset({required this.continent});
+  const _RegionInset({required this.continent, required this.atlas});
 
   final String? continent;
+  final AtlasId atlas;
 
   @override
   Widget build(BuildContext context) {
-    final scope = AppScope.of(context);
-    final map = scope.worldMap;
-    final ids = scope.idsIn(continent);
+    final atlas = AppScope.of(context).atlas(this.atlas);
+    final map = atlas.map;
+    final ids = atlas.idsIn(continent);
     return ClipRRect(
       borderRadius: BorderRadius.circular(Radii.control),
       child: SizedBox(

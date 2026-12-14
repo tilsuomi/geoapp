@@ -330,8 +330,14 @@ class _MapPainter extends CustomPainter {
     final inverse = Matrix4.tryInvert(transform.value);
     final visible = inverse == null || viewport.isEmpty
         ? Offset.zero & size
-        : MatrixUtils.transformRect(inverse, Offset.zero & viewport).inflate(8 / scale);
-    final shown = [for (final s in map.shapes) if (s.bounds.overlaps(visible)) s];
+        : MatrixUtils.transformRect(
+            inverse,
+            Offset.zero & viewport,
+          ).inflate(8 / scale);
+    final shown = [
+      for (final s in map.shapes)
+        if (s.bounds.overlaps(visible)) s,
+    ];
     Path outline(MapShape s) => s.pathAt(scale);
     final fill = Paint()..isAntiAlias = true;
     final border = Paint()
@@ -352,13 +358,15 @@ class _MapPainter extends CustomPainter {
     Color landOf(MapShape s) => live(s) ? palette.mapLand : palette.mapMuted;
     Color colorOf(MapShape s) => withHover(s, fills[s.id] ?? landOf(s));
 
-    canvas.drawPath(
-      _grids.putIfAbsent(map.size.height, () => graticule(map.size.height)),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.8 / scale
-        ..color = palette.grid.withValues(alpha: 0.14),
-    );
+    if (map.grid) {
+      canvas.drawPath(
+        _grids.putIfAbsent(map.size.height, () => graticule(map.size.height)),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.8 / scale
+          ..color = palette.grid.withValues(alpha: 0.14),
+      );
+    }
 
     // Fresh answers spread like ink from the country's centre; the radius
     // eases out so the fill lands fast and settles at the coast.

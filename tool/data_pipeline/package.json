@@ -4,6 +4,7 @@
   "type": "module",
   "devDependencies": {
     "mapshaper": "^0.6.102",
+    "us-atlas": "^3.0.1",
     "world-atlas": "^2.0.2"
   }
 }

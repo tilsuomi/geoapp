@@ -1,0 +1,605 @@
+{
+ "_source": "Wikidata (CC0), query in tool/data_pipeline/build_states.mjs; regions are the US Census Bureau regions. Flags: Wikimedia Commons files named in flagFile.",
+ "states": [
+  {
+   "id": "AL",
+   "fips": "01",
+   "name": "Alabama",
+   "region": "South",
+   "capital": "Montgomery",
+   "capitalAt": [
+    32.3675,
+    -86.3
+   ],
+   "flagFile": "Flag of Alabama.svg"
+  },
+  {
+   "id": "AK",
+   "fips": "02",
+   "name": "Alaska",
+   "region": "West",
+   "capital": "Juneau",
+   "capitalAt": [
+    58.3019,
+    -134.4197
+   ],
+   "flagFile": "Flag of Alaska.svg"
+  },
+  {
+   "id": "AZ",
+   "fips": "04",
+   "name": "Arizona",
+   "region": "West",
+   "capital": "Phoenix",
+   "capitalAt": [
+    33.4483,
+    -112.0739
+   ],
+   "flagFile": "Flag of Arizona.svg"
+  },
+  {
+   "id": "AR",
+   "fips": "05",
+   "name": "Arkansas",
+   "region": "South",
+   "capital": "Little Rock",
+   "capitalAt": [
+    34.7444,
+    -92.2881
+   ],
+   "flagFile": "Flag of Arkansas.svg"
+  },
+  {
+   "id": "CA",
+   "fips": "06",
+   "name": "California",
+   "region": "West",
+   "capital": "Sacramento",
+   "capitalAt": [
+    38.5811,
+    -121.4939
+   ],
+   "flagFile": "Flag of California.svg"
+  },
+  {
+   "id": "CO",
+   "fips": "08",
+   "name": "Colorado",
+   "region": "West",
+   "capital": "Denver",
+   "capitalAt": [
+    39.7392,
+    -104.9847
+   ],
+   "flagFile": "Flag of Colorado.svg"
+  },
+  {
+   "id": "CT",
+   "fips": "09",
+   "name": "Connecticut",
+   "region": "Northeast",
+   "capital": "Hartford",
+   "capitalAt": [
+    41.7633,
+    -72.685
+   ],
+   "flagFile": "Flag of Connecticut.svg"
+  },
+  {
+   "id": "DE",
+   "fips": "10",
+   "name": "Delaware",
+   "region": "South",
+   "capital": "Dover",
+   "capitalAt": [
+    39.1617,
+    -75.5257
+   ],
+   "flagFile": "Flag of Delaware.svg"
+  },
+  {
+   "id": "FL",
+   "fips": "12",
+   "name": "Florida",
+   "region": "South",
+   "capital": "Tallahassee",
+   "capitalAt": [
+    30.4383,
+    -84.2806
+   ],
+   "flagFile": "Flag of Florida.svg"
+  },
+  {
+   "id": "GA",
+   "fips": "13",
+   "name": "Georgia",
+   "region": "South",
+   "capital": "Atlanta",
+   "capitalAt": [
+    33.7544,
+    -84.3897
+   ],
+   "flagFile": "Flag of the State of Georgia.svg"
+  },
+  {
+   "id": "HI",
+   "fips": "15",
+   "name": "Hawaii",
+   "region": "West",
+   "capital": "Honolulu",
+   "capitalAt": [
+    21.3047,
+    -157.8572
+   ],
+   "flagFile": "Flag of Hawaii.svg"
+  },
+  {
+   "id": "ID",
+   "fips": "16",
+   "name": "Idaho",
+   "region": "West",
+   "capital": "Boise",
+   "capitalAt": [
+    43.6136,
+    -116.2378
+   ],
+   "flagFile": "Flag of Idaho.svg"
+  },
+  {
+   "id": "IL",
+   "fips": "17",
+   "name": "Illinois",
+   "region": "Midwest",
+   "capital": "Springfield",
+   "capitalAt": [
+    39.7975,
+    -89.645
+   ],
+   "flagFile": "Flag of Illinois.svg"
+  },
+  {
+   "id": "IN",
+   "fips": "18",
+   "name": "Indiana",
+   "region": "Midwest",
+   "capital": "Indianapolis",
+   "capitalAt": [
+    39.7686,
+    -86.1581
+   ],
+   "flagFile": "Flag of Indiana.svg"
+  },
+  {
+   "id": "IA",
+   "fips": "19",
+   "name": "Iowa",
+   "region": "Midwest",
+   "capital": "Des Moines",
+   "capitalAt": [
+    41.5908,
+    -93.6208
+   ],
+   "flagFile": "Flag of Iowa.svg"
+  },
+  {
+   "id": "KS",
+   "fips": "20",
+   "name": "Kansas",
+   "region": "Midwest",
+   "capital": "Topeka",
+   "capitalAt": [
+    39.0483,
+    -95.678
+   ],
+   "flagFile": "Flag of Kansas.svg"
+  },
+  {
+   "id": "KY",
+   "fips": "21",
+   "name": "Kentucky",
+   "region": "South",
+   "capital": "Frankfort",
+   "capitalAt": [
+    38.197,
+    -84.863
+   ],
+   "flagFile": "Flag of Kentucky.svg"
+  },
+  {
+   "id": "LA",
+   "fips": "22",
+   "name": "Louisiana",
+   "region": "South",
+   "capital": "Baton Rouge",
+   "capitalAt": [
+    30.4475,
+    -91.1786
+   ],
+   "flagFile": "Flag of Louisiana.svg"
+  },
+  {
+   "id": "ME",
+   "fips": "23",
+   "name": "Maine",
+   "region": "Northeast",
+   "capital": "Augusta",
+   "capitalAt": [
+    44.3106,
+    -69.7794
+   ],
+   "flagFile": "Flag of Maine.svg"
+  },
+  {
+   "id": "MD",
+   "fips": "24",
+   "name": "Maryland",
+   "region": "South",
+   "capital": "Annapolis",
+   "capitalAt": [
+    38.9786,
+    -76.4919
+   ],
+   "flagFile": "Flag of Maryland.svg"
+  },
+  {
+   "id": "MA",
+   "fips": "25",
+   "name": "Massachusetts",
+   "region": "Northeast",
+   "capital": "Boston",
+   "capitalAt": [
+    42.3603,
+    -71.0578
+   ],
+   "flagFile": "Flag of Massachusetts.svg"
+  },
+  {
+   "id": "MI",
+   "fips": "26",
+   "name": "Michigan",
+   "region": "Midwest",
+   "capital": "Lansing",
+   "capitalAt": [
+    42.7335,
+    -84.5467
+   ],
+   "flagFile": "Flag of Michigan.svg"
+  },
+  {
+   "id": "MN",
+   "fips": "27",
+   "name": "Minnesota",
+   "region": "Midwest",
+   "capital": "Saint Paul",
+   "capitalAt": [
+    44.9442,
+    -93.0936
+   ],
+   "flagFile": "Flag of Minnesota.svg"
+  },
+  {
+   "id": "MS",
+   "fips": "28",
+   "name": "Mississippi",
+   "region": "South",
+   "capital": "Jackson",
+   "capitalAt": [
+    32.2989,
+    -90.1847
+   ],
+   "flagFile": "Flag of Mississippi.svg"
+  },
+  {
+   "id": "MO",
+   "fips": "29",
+   "name": "Missouri",
+   "region": "Midwest",
+   "capital": "Jefferson City",
+   "capitalAt": [
+    38.5767,
+    -92.1736
+   ],
+   "flagFile": "Flag of Missouri.svg"
+  },
+  {
+   "id": "MT",
+   "fips": "30",
+   "name": "Montana",
+   "region": "West",
+   "capital": "Helena",
+   "capitalAt": [
+    46.5928,
+    -112.035
+   ],
+   "flagFile": "Flag of Montana.svg"
+  },
+  {
+   "id": "NE",
+   "fips": "31",
+   "name": "Nebraska",
+   "region": "Midwest",
+   "capital": "Lincoln",
+   "capitalAt": [
+    40.8092,
+    -96.6781
+   ],
+   "flagFile": "Flag of Nebraska.svg"
+  },
+  {
+   "id": "NV",
+   "fips": "32",
+   "name": "Nevada",
+   "region": "West",
+   "capital": "Carson City",
+   "capitalAt": [
+    39.1608,
+    -119.7539
+   ],
+   "flagFile": "Flag of Nevada.svg"
+  },
+  {
+   "id": "NH",
+   "fips": "33",
+   "name": "New Hampshire",
+   "region": "Northeast",
+   "capital": "Concord",
+   "capitalAt": [
+    43.2067,
+    -71.5381
+   ],
+   "flagFile": "Flag of New Hampshire.svg"
+  },
+  {
+   "id": "NJ",
+   "fips": "34",
+   "name": "New Jersey",
+   "region": "Northeast",
+   "capital": "Trenton",
+   "capitalAt": [
+    40.2203,
+    -74.7658
+   ],
+   "flagFile": "Flag of New Jersey.svg"
+  },
+  {
+   "id": "NM",
+   "fips": "35",
+   "name": "New Mexico",
+   "region": "West",
+   "capital": "Santa Fe",
+   "capitalAt": [
+    35.6667,
+    -105.9667
+   ],
+   "flagFile": "Flag of New Mexico.svg"
+  },
+  {
+   "id": "NY",
+   "fips": "36",
+   "name": "New York",
+   "region": "Northeast",
+   "capital": "Albany",
+   "capitalAt": [
+    42.65,
+    -73.7667
+   ],
+   "flagFile": "Flag of New York.svg"
+  },
+  {
+   "id": "NC",
+   "fips": "37",
+   "name": "North Carolina",
+   "region": "South",
+   "capital": "Raleigh",
+   "capitalAt": [
+    35.78,
+    -78.64
+   ],
+   "flagFile": "Flag of North Carolina.svg"
+  },
+  {
+   "id": "ND",
+   "fips": "38",
+   "name": "North Dakota",
+   "region": "Midwest",
+   "capital": "Bismarck",
+   "capitalAt": [
+    46.8083,
+    -100.7837
+   ],
+   "flagFile": "Flag of North Dakota.svg"
+  },
+  {
+   "id": "OH",
+   "fips": "39",
+   "name": "Ohio",
+   "region": "Midwest",
+   "capital": "Columbus",
+   "capitalAt": [
+    39.9622,
+    -83.0006
+   ],
+   "flagFile": "Flag of Ohio.svg"
+  },
+  {
+   "id": "OK",
+   "fips": "40",
+   "name": "Oklahoma",
+   "region": "South",
+   "capital": "Oklahoma City",
+   "capitalAt": [
+    35.4822,
+    -97.5353
+   ],
+   "flagFile": "Flag of Oklahoma.svg"
+  },
+  {
+   "id": "OR",
+   "fips": "41",
+   "name": "Oregon",
+   "region": "West",
+   "capital": "Salem",
+   "capitalAt": [
+    44.94,
+    -123.0389
+   ],
+   "flagFile": "Flag of Oregon.svg"
+  },
+  {
+   "id": "PA",
+   "fips": "42",
+   "name": "Pennsylvania",
+   "region": "Northeast",
+   "capital": "Harrisburg",
+   "capitalAt": [
+    40.2646,
+    -76.8834
+   ],
+   "flagFile": "Flag of Pennsylvania.svg"
+  },
+  {
+   "id": "RI",
+   "fips": "44",
+   "name": "Rhode Island",
+   "region": "Northeast",
+   "capital": "Providence",
+   "capitalAt": [
+    41.824,
+    -71.4128
+   ],
+   "flagFile": "Flag of Rhode Island.svg"
+  },
+  {
+   "id": "SC",
+   "fips": "45",
+   "name": "South Carolina",
+   "region": "South",
+   "capital": "Columbia",
+   "capitalAt": [
+    34.0006,
+    -81.0442
+   ],
+   "flagFile": "Flag of South Carolina.svg"
+  },
+  {
+   "id": "SD",
+   "fips": "46",
+   "name": "South Dakota",
+   "region": "Midwest",
+   "capital": "Pierre",
+   "capitalAt": [
+    44.3684,
+    -100.3511
+   ],
+   "flagFile": "Flag of South Dakota.svg"
+  },
+  {
+   "id": "TN",
+   "fips": "47",
+   "name": "Tennessee",
+   "region": "South",
+   "capital": "Nashville",
+   "capitalAt": [
+    36.1622,
+    -86.7744
+   ],
+   "flagFile": "Flag of Tennessee.svg"
+  },
+  {
+   "id": "TX",
+   "fips": "48",
+   "name": "Texas",
+   "region": "South",
+   "capital": "Austin",
+   "capitalAt": [
+    30.3,
+    -97.7333
+   ],
+   "flagFile": "Flag of Texas.svg"
+  },
+  {
+   "id": "UT",
+   "fips": "49",
+   "name": "Utah",
+   "region": "West",
+   "capital": "Salt Lake City",
+   "capitalAt": [
+    40.75,
+    -111.8833
+   ],
+   "flagFile": "Flag of Utah.svg"
+  },
+  {
+   "id": "VT",
+   "fips": "50",
+   "name": "Vermont",
+   "region": "Northeast",
+   "capital": "Montpelier",
+   "capitalAt": [
+    44.2659,
+    -72.5717
+   ],
+   "flagFile": "Flag of Vermont.svg"
+  },
+  {
+   "id": "VA",
+   "fips": "51",
+   "name": "Virginia",
+   "region": "South",
+   "capital": "Richmond",
+   "capitalAt": [
+    37.5408,
+    -77.4367
+   ],
+   "flagFile": "Flag of Virginia.svg"
+  },
+  {
+   "id": "WA",
+   "fips": "53",
+   "name": "Washington",
+   "region": "West",
+   "capital": "Olympia",
+   "capitalAt": [
+    47.0425,
+    -122.8931
+   ],
+   "flagFile": "Flag of Washington.svg"
+  },
+  {
+   "id": "WV",
+   "fips": "54",
+   "name": "West Virginia",
+   "region": "South",
+   "capital": "Charleston",
+   "capitalAt": [
+    38.3472,
+    -81.6333
+   ],
+   "flagFile": "Flag of West Virginia.svg"
+  },
+  {
+   "id": "WI",
+   "fips": "55",
+   "name": "Wisconsin",
+   "region": "Midwest",
+   "capital": "Madison",
+   "capitalAt": [
+    43.0747,
+    -89.3842
+   ],
+   "flagFile": "Flag of Wisconsin.svg"
+  },
+  {
+   "id": "WY",
+   "fips": "56",
+   "name": "Wyoming",
+   "region": "West",
+   "capital": "Cheyenne",
+   "capitalAt": [
+    41.1456,
+    -104.8019
+   ],
+   "flagFile": "Flag of Wyoming.svg"
+  }
+ ]
+}

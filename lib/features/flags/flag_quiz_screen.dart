@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app.dart';
+import '../../core/data/atlas.dart';
 import '../../app/theme/motion.dart';
 import '../../app/theme/tokens.dart';
 import '../../core/data/country.dart';
@@ -24,10 +25,11 @@ import '../results/results_view.dart';
 /// One question per card: a flag (pick or type the country), a country (type
 /// its capital) or a capital (pick its country).
 class FlagQuizScreen extends StatefulWidget {
-  const FlagQuizScreen({super.key, required this.mode, this.continent});
+  const FlagQuizScreen({super.key, required this.mode, this.continent, this.atlas = AtlasId.world});
 
   final QuizMode mode;
   final String? continent;
+  final AtlasId atlas;
 
   @override
   State<FlagQuizScreen> createState() => _FlagQuizScreenState();
@@ -45,12 +47,15 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
   /// The last typed answer was accepted with a typo forgiven.
   bool _closeEnough = false;
 
+  /// "country" or "state".
+  String get _noun => widget.atlas == AtlasId.us ? 'state' : 'country';
+
   @override
   void initState() {
     super.initState();
     final scope = context.getInheritedWidgetOfExactType<AppScope>()!;
     _matcher = AnswerMatcher({
-      for (final c in scope.countries)
+      for (final c in scope.atlas(widget.atlas).places)
         c.id: widget.mode.capitals ? c.capitalAliases : c.aliases,
     });
     _start();
@@ -59,14 +64,16 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
       (_) => scope.lastPlayed.value = (
         mode: widget.mode,
         continent: widget.continent,
+        atlas: widget.atlas,
       ),
     );
   }
 
   void _start() {
     final scope = context.getInheritedWidgetOfExactType<AppScope>()!;
-    final all = scope.countries;
-    final pool = scope.inRegion(widget.continent);
+    final atlas = scope.atlas(widget.atlas);
+    final all = atlas.places;
+    final pool = atlas.inRegion(widget.continent);
     _session = QuizSession(
       questions: buildQuestions(pool, all, choiceCount: widget.mode.choices),
       grader: const IdGrader(),
@@ -200,7 +207,7 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
                                       _session,
                                       key: const ValueKey('results'),
                                       mode: widget.mode,
-                                      continent: widget.continent,
+                                      continent: widget.continent, atlas: widget.atlas,
                                       showCapitals: widget.mode.capitals,
                                       onRetry: () => setState(_start),
                                       onDone: () => context.pop(),
@@ -258,7 +265,7 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
           _TypedAnswer(
             result: result,
             answer: widget.mode.capitals ? q.target.capital : q.target.name,
-            hint: widget.mode.capitals ? 'Capital city' : 'Country name',
+            hint: widget.mode.capitals ? 'Capital city' : '${_noun[0].toUpperCase()}${_noun.substring(1)} name',
             closeEnough: _closeEnough,
             onChanged: _onTyped,
             onEnter: _onEnter,
@@ -300,7 +307,7 @@ extension on _FlagQuizScreenState {
             ),
             const SizedBox(height: Space.xs),
             Text(
-              'Capital of which country?',
+              'Capital of which $_noun?',
               style: TextStyles.callout.copyWith(color: p.secondaryLabel),
             ),
           ],
@@ -317,8 +324,8 @@ extension on _FlagQuizScreenState {
             const SizedBox(height: Space.l),
             Text(
               widget.mode == QuizMode.flagChoice
-                  ? 'Which country is this?'
-                  : 'Name this country',
+                  ? 'Which $_noun is this?'
+                  : 'Name this $_noun',
               style: TextStyles.callout.copyWith(color: p.secondaryLabel),
             ),
           ],

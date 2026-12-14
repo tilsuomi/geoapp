@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../ui/pressable.dart';
+import 'app.dart';
 import 'theme/motion.dart';
 import 'theme/tokens.dart';
 
@@ -135,6 +136,14 @@ class AppShell extends StatelessWidget {
                           ],
                         ),
                       ),
+                      const SizedBox(height: Space.l),
+                      if (AppScope.of(context).us != null)
+                        _SidebarItem(
+                          key: const ValueKey('nav United States'),
+                          destination: (label: 'United States', icon: Icons.star_outline_rounded, selectedIcon: Icons.star_rounded),
+                          selected: false,
+                          onTap: () => context.push('/us'),
+                        ),
                       const Spacer(),
                       _SidebarItem(
                         key: const ValueKey('nav Settings'),
@@ -264,11 +273,15 @@ class _SidebarItem extends StatelessWidget {
               color: selected ? p.accent : p.secondaryLabel,
             ),
             const SizedBox(width: Space.m),
-            Text(
-              destination.label,
-              style: TextStyles.callout.copyWith(
-                color: p.label,
-                fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+            Expanded(
+              child: Text(
+                destination.label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyles.callout.copyWith(
+                  color: p.label,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+                ),
               ),
             ),
           ],

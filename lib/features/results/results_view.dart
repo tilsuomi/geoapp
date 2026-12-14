@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/app.dart';
 import '../../app/theme/tokens.dart';
+import '../../core/data/atlas.dart';
 import '../../core/data/country.dart';
 import '../../core/data/stats_store.dart';
 import '../../quiz/mode_spec.dart';
@@ -23,6 +24,7 @@ class ResultsView extends StatefulWidget {
     required this.elapsed,
     required this.missed,
     required this.asked,
+    this.atlas = AtlasId.world,
     this.showCapitals = false,
     required this.onRetry,
     required this.onDone,
@@ -33,12 +35,14 @@ class ResultsView extends StatefulWidget {
     Key? key,
     required QuizMode mode,
     required String? continent,
+    AtlasId atlas = AtlasId.world,
     bool showCapitals = false,
     required VoidCallback onRetry,
     required VoidCallback onDone,
   }) : this(
           mode: mode,
           continent: continent,
+          atlas: atlas,
           showCapitals: showCapitals,
           key: key,
           score: session.correctCount,
@@ -60,6 +64,9 @@ class ResultsView extends StatefulWidget {
   /// Ids of every country in the quiz, saved for the progress map.
   final List<String> asked;
 
+  /// Countries or US states.
+  final AtlasId atlas;
+
   /// List each missed country with its capital.
   final bool showCapitals;
   final VoidCallback onRetry;
@@ -78,7 +85,7 @@ class _ResultsViewState extends State<ResultsView> {
     super.initState();
     final w = widget;
     final stats = context.getInheritedWidgetOfExactType<AppScope>()!.stats;
-    _previousBest = stats.best(w.mode, w.continent);
+    _previousBest = stats.best(w.mode, w.continent, w.atlas);
     final record = QuizRecord(
       mode: w.mode,
       continent: w.continent,
@@ -88,6 +95,7 @@ class _ResultsViewState extends State<ResultsView> {
       at: DateTime.now(),
       missed: [for (final c in w.missed) c.id],
       asked: w.asked,
+      atlas: w.atlas,
     );
     // After this frame: Home and Stats listen, and must not rebuild mid-build.
     WidgetsBinding.instance.addPostFrameCallback((_) => stats.add(record));
@@ -127,7 +135,7 @@ class _ResultsViewState extends State<ResultsView> {
               Text(_bestLine, style: TextStyles.callout.copyWith(color: p.secondaryLabel)),
               const SizedBox(height: Space.xxl),
               if (missed.isNotEmpty) ...[
-                _MissedMap(region: widget.continent, missed: {for (final c in missed) c.id}),
+                _MissedMap(atlas: widget.atlas, region: widget.continent, missed: {for (final c in missed) c.id}),
                 const SizedBox(height: Space.xl),
                 Text('TO REVIEW', style: TextStyles.legend.copyWith(color: p.secondaryLabel)),
                 const SizedBox(height: Space.s),
@@ -197,24 +205,25 @@ class _Button extends StatelessWidget {
 
 /// The quiz region with every missed country marked, so misses read as places.
 class _MissedMap extends StatelessWidget {
-  const _MissedMap({required this.region, required this.missed});
+  const _MissedMap({required this.atlas, required this.region, required this.missed});
 
+  final AtlasId atlas;
   final String? region;
   final Set<String> missed;
 
   @override
   Widget build(BuildContext context) {
-    final scope = AppScope.of(context);
+    final atlas = AppScope.of(context).atlas(this.atlas);
     final p = Palette.of(context);
-    final ids = scope.idsIn(region);
+    final ids = atlas.idsIn(region);
     return ClipRRect(
       borderRadius: BorderRadius.circular(Radii.panel),
       child: SizedBox(
         height: 200,
         child: IgnorePointer(
           child: MapView(
-            map: scope.worldMap,
-            focus: region == null ? scope.worldMap.worldFrame : scope.worldMap.frame(ids),
+            map: atlas.map,
+            focus: region == null ? atlas.map.worldFrame : atlas.map.frame(ids),
             active: ids,
             fills: {for (final id in missed) id: p.wrong.withValues(alpha: 0.8)},
             interactive: false,
