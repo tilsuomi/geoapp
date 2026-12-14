@@ -23,6 +23,7 @@ class AppScope extends InheritedWidget {
     this.states = const [],
     this.usMap,
     this.extras = Extras.empty,
+    this.outlines,
     required this.leaderboard,
     required super.child,
   }) : _unMembersOnly = settings.unMembersOnly {
@@ -51,6 +52,9 @@ class AppScope extends InheritedWidget {
 
   /// Population, area, neighbours and flag fame per place.
   final Extras extras;
+
+  /// True-shape outlines for the shape quizzes; null when not loaded (tests).
+  final WorldMap? outlines;
 
   /// Best runs per quiz variant; on this device until accounts arrive.
   final Leaderboard leaderboard;
@@ -104,6 +108,7 @@ class GeoQuizApp extends StatelessWidget {
     this.states = const [],
     this.usMap,
     this.extras = Extras.empty,
+    this.outlines,
     Map<String, Set<String>> groups = const {},
     StatsStore? stats,
     AppSettings? settings,
@@ -121,6 +126,7 @@ class GeoQuizApp extends StatelessWidget {
   final List<Country> states;
   final WorldMap? usMap;
   final Extras extras;
+  final WorldMap? outlines;
   late final Leaderboard _leaderboard = DeviceLeaderboard(stats);
   final Map<String, Set<String>> groups;
   final WorldMap worldMap;
@@ -139,6 +145,7 @@ class GeoQuizApp extends StatelessWidget {
         states: states,
         usMap: usMap,
         extras: extras,
+        outlines: outlines,
         leaderboard: _leaderboard,
         stats: stats,
         settings: settings,

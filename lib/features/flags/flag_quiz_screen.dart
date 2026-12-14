@@ -9,6 +9,7 @@ import '../../core/data/atlas.dart';
 import '../../app/theme/motion.dart';
 import '../../app/theme/tokens.dart';
 import '../../core/data/country.dart';
+import '../../core/data/world_map.dart';
 import '../../core/text/answer_matcher.dart';
 import '../../quiz/grader.dart';
 import '../../quiz/mode_spec.dart';
@@ -86,10 +87,14 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
   /// Big enough to recognise as an outline: microstates and small islands
   /// (under 1,000 km²) are specks at any size, so shape questions skip them.
   bool _drawable(Country c) =>
-      _atlas.map.byId[c.id] != null &&
+      _outline(c) != null &&
       (_scope.extras[c.id]?.area ?? double.infinity) >= 1000;
 
   QuizMode _kindOf(Question q) => q.kind ?? widget.mode;
+
+  /// The place's own outline, drawn true to shape; the quiz map's cut-out if
+  /// the outlines did not load.
+  MapShape? _outline(Country c) => _scope.outlines?.byId[c.id] ?? _atlas.map.byId[c.id];
 
   void _start() {
     final all = _atlas.places;
@@ -316,7 +321,8 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
                     radius: 4,
                   )
                 : OutlineImage(
-                    shape: _atlas.map.byId[c.id]!,
+                    shape: _outline(c)!,
+                    crop: _scope.outlines == null,
                     size: size,
                     color: p.label,
                   ),
@@ -390,7 +396,8 @@ extension on _FlagQuizScreenState {
           mainAxisSize: MainAxisSize.min,
           children: [
             OutlineImage(
-              shape: _atlas.map.byId[target.id]!,
+              shape: _outline(target)!,
+              crop: _scope.outlines == null,
               size: Size(compact ? 200 : 280, compact ? 150 : 210),
               color: p.label,
             ),

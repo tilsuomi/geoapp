@@ -18,7 +18,7 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { mapshaper as project, writeGeoBin } from './geo_bin.mjs';
+import { mapshaper as project, shapesByName, writeGeoBin } from './geo_bin.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
@@ -109,14 +109,7 @@ const numericToAlpha3 = Object.fromEntries(
 );
 const quizCountries = JSON.parse(readFileSync(join(root, 'assets', 'data', 'countries.json'), 'utf8'));
 const quizIds = new Set(quizCountries.map((c) => c.id));
-// Shapes without an ISO number that belong to a quiz country (UN view of borders).
-const byName = {
-  Kosovo: 'UNK',
-  Somaliland: 'SOM',
-  'N. Cyprus': 'CYP',
-  'Cyprus U.N. Buffer Zone': 'CYP',
-  Baikonur: 'KAZ',
-};
+const byName = shapesByName;
 // Capitals go through the same projection as the outlines.
 writeFileSync(join(tmp, 'capitals.json'), JSON.stringify({
   type: 'FeatureCollection',

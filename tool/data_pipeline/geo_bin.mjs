@@ -15,6 +15,16 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
+/// Natural Earth shapes without an ISO number that belong to a quiz country
+/// (the UN view of borders).
+export const shapesByName = {
+  Kosovo: 'UNK',
+  Somaliland: 'SOM',
+  'N. Cyprus': 'CYP',
+  'Cyprus U.N. Buffer Zone': 'CYP',
+  Baikonur: 'KAZ',
+};
+
 /// Runs mapshaper on [input] with [extra] commands, then projects; returns GeoJSON features.
 export function mapshaper(input, out, proj, ...extra) {
   execFileSync(join(here, 'node_modules', '.bin', 'mapshaper'), [

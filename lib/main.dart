@@ -15,13 +15,14 @@ Future<void> main() async {
 
 Future<void> _start() async {
   try {
-    final (countries, groups, worldMap, states, usMap, extras, stats, settings) = await (
+    final (countries, groups, worldMap, states, usMap, extras, outlines, stats, settings) = await (
       Country.loadAll(),
       Country.loadGroups(),
       WorldMap.load(),
       Country.loadStates(),
       WorldMap.loadUs(),
       Extras.load(),
+      WorldMap.loadOutlines(),
       StatsStore.load(),
       AppSettings.load(),
     ).wait;
@@ -33,6 +34,7 @@ Future<void> _start() async {
         states: states,
         usMap: usMap,
         extras: extras,
+        outlines: outlines,
         stats: stats,
         settings: settings,
       ),

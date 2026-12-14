@@ -59,6 +59,10 @@ class WorldMap {
 
   static Future<WorldMap> load() async => parse(await rootBundle.load('assets/data/world.bin'));
 
+  /// One outline per country and state, each in a projection centred on
+  /// itself, for the shape quizzes (build_outlines.mjs).
+  static Future<WorldMap> loadOutlines() async => parse(await rootBundle.load('assets/data/outlines.bin'), grid: false);
+
   static Future<WorldMap> loadUs() async => parse(await rootBundle.load('assets/data/us.bin'), grid: false);
 
   /// 'GEO2' in little-endian ASCII.

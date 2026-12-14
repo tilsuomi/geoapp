@@ -39,4 +39,14 @@ void main() {
       expect(f.readAsStringSync().contains('<style'), isFalse, reason: f.path);
     }
   });
+
+  test('every country and state has a true-shape outline for the shape quizzes', () {
+    final outlines = WorldMap.parse(ByteData.sublistView(File('assets/data/outlines.bin').readAsBytesSync()), grid: false);
+    final countries = (jsonDecode(File('assets/data/countries.json').readAsStringSync()) as List).map((c) => c['id'] as String);
+    for (final id in [...countries, ...states.map((s) => s.id)]) {
+      final shape = outlines.byId[id];
+      expect(shape, isNotNull, reason: id);
+      expect(shape!.detail.getBounds().isEmpty, isFalse, reason: id);
+    }
+  });
 }

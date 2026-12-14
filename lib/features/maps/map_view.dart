@@ -447,7 +447,9 @@ class _MapPainter extends CustomPainter {
     }
 
     // Tap circles for countries too small to hit at this zoom.
-    if (!circles) return;
+    // Without borders the circles would mark where microstates are; they stay
+    // tappable through the same generous hit radius, just undrawn.
+    if (!circles || !borders) return;
     final ring = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1 / scale
