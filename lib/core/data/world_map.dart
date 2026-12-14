@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui';
 
@@ -157,8 +158,29 @@ class WorldMap {
   Rect frame(Iterable<String> ids) {
     final mains = [for (final id in ids) ?byId[id]?.mainBounds];
     final fitting = mains.where((b) => b.width < size.width / 4).toList();
-    final use = fitting.isEmpty ? mains : fitting;
+    final use = _oneSideOfTheDateLine(fitting.isEmpty ? mains : fitting);
     return use.isEmpty ? Offset.zero & size : use.reduce((a, b) => a.expandToInclude(b));
+  }
+
+  /// The map does not wrap, so a region across the date line (Oceania:
+  /// Samoa and Tonga at the left edge, Australia at the right) would frame
+  /// the whole world. Split such a set at its widest empty gap and keep the
+  /// side with more land; the rest is still there to pan to.
+  List<Rect> _oneSideOfTheDateLine(List<Rect> boxes) {
+    if (boxes.length < 2) return boxes;
+    final all = boxes.reduce((a, b) => a.expandToInclude(b));
+    if (all.width < size.width / 2) return boxes;
+    final sorted = [...boxes]..sort((a, b) => a.left.compareTo(b.left));
+    var reach = sorted.first.right, gap = 0.0, at = 0;
+    for (var i = 1; i < sorted.length; i++) {
+      final g = sorted[i].left - reach;
+      if (g > gap) (gap, at) = (g, i);
+      reach = math.max(reach, sorted[i].right);
+    }
+    if (gap <= 0) return boxes;
+    double land(Iterable<Rect> rs) => rs.fold(0, (sum, r) => sum + r.width * r.height);
+    final west = sorted.sublist(0, at), east = sorted.sublist(at);
+    return land(west) >= land(east) ? west : east;
   }
 
   /// The whole world, without the empty band where Antarctica was removed.

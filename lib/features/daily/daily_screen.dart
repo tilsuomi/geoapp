@@ -147,6 +147,9 @@ class DailyCard extends StatelessWidget {
         final result = scope.stats.daily(today);
         final unfinished = result == null && scope.stats.dailyStarted == today;
         final open = result == null && !unfinished;
+        // Filled blue only on the Daily page; on Home it sits under the
+        // Start here or Continue card, which keeps the one loud block.
+        final loud = open && expanded;
         final streak = scope.stats.dailyStreak(today);
         final (title, detail) = switch (result) {
           final r? => ('${r.score} / ${r.total} in ${formatDuration(r.elapsed)}', 'Back tomorrow for a new one'),
@@ -170,9 +173,9 @@ class DailyCard extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(Space.xl),
             decoration: BoxDecoration(
-              color: open ? p.accent : p.surface,
+              color: loud ? p.accent : p.surface,
               borderRadius: BorderRadius.circular(Radii.panel),
-              border: open ? null : Border.all(color: p.separator, width: 0.5),
+              border: loud ? null : Border.all(color: p.separator, width: 0.5),
             ),
             child: Row(
               children: [
@@ -183,17 +186,17 @@ class DailyCard extends StatelessWidget {
                       Text(
                         expanded ? 'Today' : 'Daily Geoniac · ${formatDay(today, year: false)}',
                         style: TextStyles.footnote.copyWith(
-                          color: open ? p.onAccent.withValues(alpha: 0.75) : p.secondaryLabel,
+                          color: loud ? p.onAccent.withValues(alpha: 0.75) : p.secondaryLabel,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(height: Space.xs),
-                      Text(title, style: TextStyles.title2.copyWith(color: open ? p.onAccent : p.label)),
+                      Text(title, style: TextStyles.title2.copyWith(color: loud ? p.onAccent : p.label)),
                       const SizedBox(height: 2),
                       Text(
                         detail,
                         style: TextStyles.callout.copyWith(
-                          color: open ? p.onAccent.withValues(alpha: 0.75) : p.secondaryLabel,
+                          color: loud ? p.onAccent.withValues(alpha: 0.75) : p.secondaryLabel,
                         ),
                       ),
                     ],
@@ -206,12 +209,12 @@ class DailyCard extends StatelessWidget {
                       Icon(
                         Icons.local_fire_department_rounded,
                         size: 22,
-                        color: open ? p.onAccent : p.accent,
+                        color: loud ? p.onAccent : p.accent,
                       ),
                       Text(
                         '$streak',
                         style: TextStyles.numeric.copyWith(
-                          color: open ? p.onAccent : p.label,
+                          color: loud ? p.onAccent : p.label,
                           fontSize: 17,
                           fontWeight: FontWeight.w600,
                         ),
@@ -221,11 +224,19 @@ class DailyCard extends StatelessWidget {
                 ],
                 if (open || !expanded) ...[
                   const SizedBox(width: Space.m),
-                  Icon(
-                    open ? Icons.play_arrow_rounded : Icons.chevron_right_rounded,
-                    size: 28,
-                    color: open ? p.onAccent : p.tertiaryLabel,
-                  ),
+                  if (open && !expanded)
+                    Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(color: p.accent, shape: BoxShape.circle),
+                      child: Icon(Icons.play_arrow_rounded, size: 24, color: p.onAccent),
+                    )
+                  else
+                    Icon(
+                      open ? Icons.play_arrow_rounded : Icons.chevron_right_rounded,
+                      size: 28,
+                      color: loud ? p.onAccent : p.tertiaryLabel,
+                    ),
                 ],
               ],
             ),

@@ -241,13 +241,15 @@ class _HigherLowerScreenState extends State<HigherLowerScreen> {
       verdict: answered ? right : null,
     );
     final cards = wide
-        ? Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(child: known),
-              const SizedBox(width: Space.l),
-              Expanded(child: hidden),
-            ],
+        ? IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: known),
+                const SizedBox(width: Space.l),
+                Expanded(child: hidden),
+              ],
+            ),
           )
         : Column(
             children: [
