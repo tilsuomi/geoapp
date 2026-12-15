@@ -5,7 +5,7 @@ import '../core/data/extras.dart';
 import 'mode_spec.dart';
 import 'question.dart';
 
-/// The Daily Geoniac: 15 questions, the same for everyone on a given day.
+/// The Daily Geotopia: 15 questions, the same for everyone on a given day.
 abstract final class Daily {
   static const length = 15;
 

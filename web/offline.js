@@ -1,4 +1,4 @@
-// Keeps Geoniac working offline once it has been opened online.
+// Keeps Geotopia working offline once it has been opened online.
 //
 // tool/web/stamp_offline.py fills in VERSION and PRECACHE after
 // `flutter build web`: every release gets a cache of its own, and the old
@@ -7,7 +7,7 @@
 // as they are used.
 const VERSION = 'dev';
 const PRECACHE = [];
-const CACHE = `geoniac-${VERSION}`;
+const CACHE = `geotopia-${VERSION}`;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -18,7 +18,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('geoniac-') && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('geotopia-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });

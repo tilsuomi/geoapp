@@ -15,7 +15,7 @@ import '../../ui/tab_page.dart';
 import '../flags/flags_screen.dart' show quizLocation;
 import '../flags/flag_quiz_screen.dart' show formatDuration;
 
-/// The Daily Geoniac's home: today's quiz or today's result, the streak,
+/// The Daily Geotopia's home: today's quiz or today's result, the streak,
 /// the fastest runs and every day played.
 class DailyScreen extends StatelessWidget {
   const DailyScreen({super.key});
@@ -36,7 +36,7 @@ class DailyScreen extends StatelessWidget {
         return Scaffold(
           body: TabPage(
             atlas: const Offset(0, 20),
-            title: 'Daily Geoniac',
+            title: 'Daily Geotopia',
             subtitle: formatDay(today),
             onBack: () => context.pop(),
             slivers: [
@@ -169,7 +169,7 @@ class DailyCard extends StatelessWidget {
               : open
               ? () => context.push(quizLocation(quizKey(QuizMode.daily, today)))
               : null,
-          semanticLabel: open && expanded ? 'Play today’s Daily Geoniac' : 'Daily Geoniac: $title',
+          semanticLabel: open && expanded ? 'Play today’s Daily Geotopia' : 'Daily Geotopia: $title',
           child: Container(
             padding: const EdgeInsets.all(Space.xl),
             decoration: BoxDecoration(
@@ -184,7 +184,7 @@ class DailyCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        expanded ? 'Today' : 'Daily Geoniac · ${formatDay(today, year: false)}',
+                        expanded ? 'Today' : 'Daily Geotopia · ${formatDay(today, year: false)}',
                         style: TextStyles.footnote.copyWith(
                           color: loud ? p.onAccent.withValues(alpha: 0.75) : p.secondaryLabel,
                           fontWeight: FontWeight.w600,

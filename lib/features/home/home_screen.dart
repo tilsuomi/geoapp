@@ -26,7 +26,7 @@ class HomeScreen extends StatelessWidget {
 
     return TabPage(
       atlas: const Offset(15, 45),
-      title: 'Geoniac',
+      title: 'Geotopia',
       trailing: Pressable(
         onTap: () => context.push('/settings'),
         semanticLabel: 'Settings',

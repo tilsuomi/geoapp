@@ -66,7 +66,7 @@ class StatsScreen extends StatelessWidget {
               if (stats.dailyHistory.isNotEmpty) ...[
                 SliverToBoxAdapter(
                   child: ListRow(
-                    title: 'Daily Geoniac',
+                    title: 'Daily Geotopia',
                     subtitle: () {
                       final h = stats.dailyHistory;
                       final best = h.reduce((a, b) => b.beats(a) ? b : a);

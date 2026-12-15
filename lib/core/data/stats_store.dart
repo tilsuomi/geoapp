@@ -151,7 +151,7 @@ class StatsStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// The last day a Daily Geoniac was started ("2026-12-13"). Starting is
+  /// The last day a Daily Geotopia was started ("2026-12-13"). Starting is
   /// the one try: quitting, or closing the app, does not give another.
   String? dailyStarted;
 
@@ -161,7 +161,7 @@ class StatsStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// That day's Daily Geoniac result, if finished.
+  /// That day's Daily Geotopia result, if finished.
   QuizRecord? daily(String day) {
     for (final r in records) {
       if (r.mode == QuizMode.daily && r.continent == day) return r;
@@ -169,7 +169,7 @@ class StatsStore extends ChangeNotifier {
     return null;
   }
 
-  /// Every Daily Geoniac played, newest first.
+  /// Every Daily Geotopia played, newest first.
   List<QuizRecord> get dailyHistory => [
     for (final r in records.reversed)
       if (r.mode == QuizMode.daily) r,

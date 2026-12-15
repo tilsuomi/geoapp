@@ -61,7 +61,7 @@ class ResultsView extends StatefulWidget {
 
   /// List each missed country with its capital.
   final bool showCapitals;
-  /// Null when there is no second try (the Daily Geoniac).
+  /// Null when there is no second try (the Daily Geotopia).
   final VoidCallback? onRetry;
   final VoidCallback onDone;
 

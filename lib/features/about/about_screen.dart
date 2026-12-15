@@ -20,7 +20,7 @@ class AboutScreen extends StatelessWidget {
       'Countries',
       'Names, capitals, regions, areas and neighbours from mledoze/countries, '
           'made available under the Open Database License (ODbL) 1.0. '
-          'Geoniac’s country data is derived from it and shared under the same licence.',
+          'Geotopia’s country data is derived from it and shared under the same licence.',
       'github.com/mledoze/countries · opendatacommons.org/licenses/odbl/1-0',
     ),
     (
@@ -52,7 +52,7 @@ class AboutScreen extends StatelessWidget {
     ),
     (
       'Facts of the day',
-      'Written for Geoniac and checked against Wikipedia (CC BY-SA 4.0); each fact’s source is kept with it.',
+      'Written for Geotopia and checked against Wikipedia (CC BY-SA 4.0); each fact’s source is kept with it.',
       'wikipedia.org',
     ),
     (
@@ -69,7 +69,7 @@ class AboutScreen extends StatelessWidget {
       body: TabPage(
         atlas: const Offset(40, -10),
         title: 'About',
-        subtitle: 'Geoniac $appVersion',
+        subtitle: 'Geotopia $appVersion',
         onBack: () => context.pop(),
         slivers: [
           SliverToBoxAdapter(
@@ -107,8 +107,8 @@ class AboutScreen extends StatelessWidget {
           SliverToBoxAdapter(
             child: ListRow(
               title: 'Open-source licences',
-              subtitle: 'The software Geoniac is built with',
-              onTap: () => showLicensePage(context: context, applicationName: 'Geoniac', applicationVersion: appVersion),
+              subtitle: 'The software Geotopia is built with',
+              onTap: () => showLicensePage(context: context, applicationName: 'Geotopia', applicationVersion: appVersion),
             ),
           ),
           const SliverToBoxAdapter(child: SizedBox(height: Space.xl)),

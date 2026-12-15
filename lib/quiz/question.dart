@@ -16,7 +16,7 @@ class Question {
   /// and the quiz's own mode applies.
   final QuizMode? kind;
 
-  /// In the Daily Geoniac, how hard this question is; shown with it.
+  /// In the Daily Geotopia, how hard this question is; shown with it.
   final Difficulty? level;
 }
 

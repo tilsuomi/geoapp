@@ -75,7 +75,7 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
     });
   }
 
-  /// The Daily Geoniac; its day is in [QuizKey.continent].
+  /// The Daily Geotopia; its day is in [QuizKey.continent].
   bool get _daily => widget.mode == QuizMode.daily;
 
   late final AppScope _scope = context

@@ -56,7 +56,7 @@ class SettingsScreen extends StatelessWidget {
             const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
             SliverToBoxAdapter(
               child: ListRow(
-                title: 'About Geoniac',
+                title: 'About Geotopia',
                 subtitle: 'Sources, credits and licences',
                 onTap: () => context.push('/about'),
               ),

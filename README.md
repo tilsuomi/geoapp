@@ -1,4 +1,4 @@
-# Geoniac
+# Geotopia
 
 A geography learning and quiz app for iOS, macOS and Windows, built with Flutter.
 
@@ -42,7 +42,7 @@ CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node build
 
 `node build_outlines.mjs <mledoze countries.json>` writes `assets/data/outlines.bin` for the shape quizzes: each country and state in an equal-area projection centred on itself (so nothing is stretched as on the world map), from unsimplified Natural Earth 1:10m and Census 1:500,000 outlines, with detail scaled to the shape's size and far-off territories left out.
 
-`CHROME=... node make_icons.cjs ../../docs/brand/geoniac-logo.png` draws every platform's app icon from the logo.
+`CHROME=... node make_icons.cjs ../../docs/brand/geotopia-logo.png` draws every platform's app icon from the logo.
 
 `build_extras.mjs` writes `assets/data/extras.json`, after the two builds above: population (World Bank 2024; Wikidata for Taiwan and Vatican City), area and land neighbours (mledoze), how well known each flag is (English Wikipedia views of its "Flag of …" article in 2025, for easy and hard flag quizzes) and look-alike flags (every flag drawn at 30 by 20 pixels in Chrome and compared, mirrored too, for hard multiple choice). Page views are cached in `node_modules/.flag_views.json` because the API rate-limits.
 
@@ -52,7 +52,7 @@ Hand-curated answer aliases live in `data/aliases.json`. Add only common or offi
 
 ## Credits
 
-- Country data: [mledoze/countries](https://github.com/mledoze/countries), ODbL 1.0. The attribution is in Settings, About Geoniac; derived data stays under ODbL.
+- Country data: [mledoze/countries](https://github.com/mledoze/countries), ODbL 1.0. The attribution is in Settings, About Geotopia; derived data stays under ODbL.
 - US states: names and capitals from [Wikidata](https://www.wikidata.org) (CC0); outlines from US Census Bureau cartographic boundary files, 1:500,000 (public domain); state flags from Wikimedia Commons (public domain).
 - Population: World Bank, SP.POP.TOTL, 2024 (CC BY 4.0); Wikidata for Taiwan and Vatican City. Flag fame: Wikimedia pageviews API (CC0).
 - Flags: [hampusborgos/country-flags](https://github.com/hampusborgos/country-flags), from Wikimedia Commons; the repo states national flags are public domain (use can still be restricted by national law).
@@ -73,6 +73,6 @@ Hand-curated answer aliases live in `data/aliases.json`. Add only common or offi
 2. Run `python3 tool/data_pipeline/check_facts.py` from `tool/data_pipeline`.
 3. Tag and push: `git tag v0.1.0 && git push origin v0.1.0`.
 
-`.github/workflows/release.yml` then tests, builds `Geoniac-macos.zip` and `Geoniac-windows.zip` on GitHub's Mac and Windows machines, attaches them to a GitHub release with `docs/release-notes.md` (including the first-launch steps for unsigned apps), and publishes the web app to https://tilsuomi.github.io/geoapp/. GitHub Pages must be set to deploy from GitHub Actions once (Settings, Pages, Source).
+`.github/workflows/release.yml` then tests, builds `Geotopia-macos.zip` and `Geotopia-windows.zip` on GitHub's Mac and Windows machines, attaches them to a GitHub release with `docs/release-notes.md` (including the first-launch steps for unsigned apps), and publishes the web app to https://tilsuomi.github.io/geoapp/. GitHub Pages must be set to deploy from GitHub Actions once (Settings, Pages, Source).
 
 The web app works offline after one visit: `web/offline.js` is a service worker that `tool/web/stamp_offline.py` fills in after the build with the file list and a version, so each release gets its own cache.

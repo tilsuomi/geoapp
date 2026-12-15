@@ -72,7 +72,7 @@ enum QuizMode {
   ),
   daily(
     tab: QuizTab.games,
-    title: 'Daily Geoniac',
+    title: 'Daily Geotopia',
     subtitle: '15 questions, easy to hard, the same for everyone. One try a day',
     choices: 4,
   ),

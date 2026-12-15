@@ -15,7 +15,7 @@ void main() {
     final worldMap = await tester.runAsync(WorldMap.load);
     await tester.pumpWidget(GeoQuizApp(countries: countries!, worldMap: worldMap!));
     await tester.pumpAndSettle();
-    expect(find.text('Geoniac'), findsOneWidget);
+    expect(find.text('Geotopia'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('nav Flags')));
     await tester.pumpAndSettle();
@@ -160,7 +160,7 @@ void main() {
     await tester.tap(find.text('Dark'));
     await tester.tap(find.text('UN member states only'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('About Geoniac'));
+    await tester.tap(find.text('About Geotopia'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Open Database License'), findsOneWidget);
     await tester.tap(find.bySemanticsLabel('Back'));

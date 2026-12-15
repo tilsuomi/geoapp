@@ -28,9 +28,9 @@ jobs:
       - uses: subosito/flutter-action@v2
         with: { channel: stable, flutter-version: 3.50.1, cache: true }
       - run: flutter build macos --release
-      - run: ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/Geoniac.app Geoniac-macos.zip
+      - run: ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/Geotopia.app Geotopia-macos.zip
       - uses: actions/upload-artifact@v4
-        with: { name: macos, path: Geoniac-macos.zip }
+        with: { name: macos, path: Geotopia-macos.zip }
 
   windows:
     needs: test
@@ -40,9 +40,9 @@ jobs:
       - uses: subosito/flutter-action@v2
         with: { channel: stable, flutter-version: 3.50.1, cache: true }
       - run: flutter build windows --release
-      - run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath Geoniac-windows.zip
+      - run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath Geotopia-windows.zip
       - uses: actions/upload-artifact@v4
-        with: { name: windows, path: Geoniac-windows.zip }
+        with: { name: windows, path: Geotopia-windows.zip }
 
   web:
     needs: test
@@ -69,7 +69,7 @@ jobs:
       - name: Create the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/Geoniac-macos.zip dist/Geoniac-windows.zip --title "Geoniac $GITHUB_REF_NAME" --notes-file docs/release-notes.md
+        run: gh release create "$GITHUB_REF_NAME" dist/Geotopia-macos.zip dist/Geotopia-windows.zip --title "Geotopia $GITHUB_REF_NAME" --notes-file docs/release-notes.md
 
   pages:
     needs: [web, publish]
