@@ -57,9 +57,9 @@ class AboutScreen extends StatelessWidget {
     ),
     (
       'Typefaces',
-      'Pixelify Sans by Stefie Justprince, Silkscreen by Jason Kottke, and Rubik by Hubert and Fischer, '
+      'Bungee by David Jonathan Ross, Chakra Petch by Cadson Demak, and Rubik by Hubert and Fischer, '
           'all under the SIL Open Font License 1.1.',
-      'github.com/eifetx/Pixelify-Sans · github.com/googlefonts/silkscreen · github.com/googlefonts/rubik',
+      'github.com/djrrb/Bungee · github.com/m4rc1e/Chakra-Petch · github.com/googlefonts/rubik',
     ),
   ];
 
@@ -123,8 +123,8 @@ class AboutScreen extends StatelessWidget {
 void registerFontLicence() {
   LicenseRegistry.addLicense(() async* {
     for (final (name, file) in [
-      ('Pixelify Sans', 'PixelifySans'),
-      ('Silkscreen', 'Silkscreen'),
+      ('Bungee', 'Bungee'),
+      ('Chakra Petch', 'ChakraPetch'),
       ('Rubik', 'Rubik'),
     ]) {
       yield LicenseEntryWithLineBreaks([name], await rootBundle.loadString('assets/fonts/$file-OFL.txt'));

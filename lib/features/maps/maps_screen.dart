@@ -73,7 +73,6 @@ class _MapsScreenState extends State<MapsScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SectionLabel('Quiz · ${ids.length} countries'),
-        const BordersPicker(),
         rows(modes, columns: wide ? 1 : 3),
       ],
     );
@@ -87,6 +86,14 @@ class _MapsScreenState extends State<MapsScreen> {
             selected: _continent,
             allLabel: 'World',
             onSelect: (c) => setState(() => _continent = c),
+          ),
+        ),
+        const SliverToBoxAdapter(child: SizedBox(height: Space.l)),
+        // Near the top: it changes the map below and every map quiz.
+        SliverToBoxAdapter(
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 420), child: const BordersPicker()),
           ),
         ),
         const SliverToBoxAdapter(child: SizedBox(height: Space.xl)),

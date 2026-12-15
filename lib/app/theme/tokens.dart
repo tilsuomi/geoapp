@@ -24,9 +24,6 @@ abstract final class Px {
   /// The ledge under raised panels and buttons.
   static const lift = 4.0;
 
-  /// Screen size of one map pixel. Big enough to read as pixel art, small
-  /// enough that every coastline stays true.
-  static const map = 2.0;
 }
 
 class Palette {
@@ -157,21 +154,17 @@ class Palette {
 abstract final class TextStyles {
   static const _tabular = [FontFeature.tabularFigures()];
 
-  /// Pixel display face: titles, scores, buttons. Bundled OFL fonts.
-  static const pixel = 'PixelifySans';
+  /// Arcade display face: titles, scores, buttons. Chunky marquee capitals,
+  /// not pixelated. Bundled OFL fonts.
+  static const display = 'Bungee';
 
-  /// Pixel capitals for labels, like a game's HUD.
-  static const hud = 'Silkscreen';
+  /// Scoreboard face for labels, counters and timers.
+  static const hud = 'ChakraPetch';
 
   /// Everything people read at length.
   static const text = 'Rubik';
 
-  static TextStyle _display(double size, double weight) => TextStyle(
-        fontFamily: pixel,
-        fontSize: size,
-        fontWeight: FontWeight.values[(weight ~/ 100) - 1],
-        fontVariations: [FontVariation('wght', weight)],
-      );
+  static TextStyle _display(double size) => TextStyle(fontFamily: display, fontSize: size, fontWeight: FontWeight.w400);
 
   static TextStyle _text(double size, double height, double weight) => TextStyle(
         fontFamily: text,
@@ -181,21 +174,21 @@ abstract final class TextStyles {
         fontVariations: [FontVariation('wght', weight)],
       );
 
-  static final largeTitle = _display(44, 700).copyWith(height: 48 / 44);
-  static final title = _display(32, 700).copyWith(height: 36 / 32);
-  static final title2 = _display(24, 600).copyWith(height: 28 / 24);
+  static final largeTitle = _display(40).copyWith(height: 46 / 40);
+  static final title = _display(28).copyWith(height: 34 / 28);
+  static final title2 = _display(20).copyWith(height: 26 / 20);
 
-  /// Pixel capitals for group labels and HUD readouts.
-  static const legend = TextStyle(fontFamily: hud, fontSize: 12, height: 16 / 12, letterSpacing: 1.2);
+  /// Tracked scoreboard capitals for group labels and HUD readouts.
+  static const legend = TextStyle(fontFamily: hud, fontSize: 13, height: 16 / 13, fontWeight: FontWeight.w600, letterSpacing: 1.4);
   static final body = _text(17, 23, 400);
   static final bodyStrong = _text(17, 23, 600);
   static final callout = _text(15, 20, 400);
   static final footnote = _text(13, 18, 400);
   static final numeric = _text(17, 22, 600).copyWith(height: null, fontFeatures: _tabular);
-  static final score = _display(80, 700).copyWith(height: 1, fontFeatures: _tabular);
+  static final score = _display(72).copyWith(height: 1, fontFeatures: _tabular);
 
-  /// Big pixel buttons.
-  static final button = _display(20, 700).copyWith(height: 24 / 20, letterSpacing: 0.4);
+  /// Big arcade buttons.
+  static final button = _display(17).copyWith(height: 22 / 17, letterSpacing: 0.6);
 }
 
 ThemeData buildTheme(Brightness brightness) {

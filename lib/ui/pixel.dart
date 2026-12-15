@@ -753,7 +753,7 @@ class PixelSwitch extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: Space.xs),
                   child: Text(
                     value ? 'ON' : 'OFF',
-                    style: TextStyles.legend.copyWith(fontSize: 9, color: value ? p.onAccent : p.secondaryLabel),
+                    style: TextStyles.legend.copyWith(fontSize: 10, color: value ? p.onAccent : p.secondaryLabel),
                   ),
                 ),
               ),

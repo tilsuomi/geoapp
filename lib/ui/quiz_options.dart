@@ -15,11 +15,10 @@ class BordersPicker extends StatelessWidget {
     return ListenableBuilder(
       listenable: settings,
       builder: (context, _) => _Labelled(
-        label: 'Borders',
         detail: settings.borders ? 'Every border is drawn' : 'Land only: find each place by where it lies',
         child: Segmented<bool>(
           value: settings.borders,
-          options: const {true: 'Shown', false: 'Hidden'},
+          options: const {true: 'Borders', false: 'Borderless'},
           onChanged: (v) => settings.borders = v,
         ),
       ),
@@ -50,9 +49,10 @@ class DifficultyPicker extends StatelessWidget {
 }
 
 class _Labelled extends StatelessWidget {
-  const _Labelled({required this.label, required this.detail, required this.child});
+  const _Labelled({this.label, required this.detail, required this.child});
 
-  final String label;
+  /// Heading above the control; none when the options name themselves.
+  final String? label;
   final String detail;
   final Widget child;
 
@@ -64,14 +64,16 @@ class _Labelled extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Semantics(
-            header: true,
-            child: Text(
-              label,
-              style: TextStyles.callout.copyWith(color: p.label, fontWeight: FontWeight.w600),
+          if (label case final label?) ...[
+            Semantics(
+              header: true,
+              child: Text(
+                label,
+                style: TextStyles.callout.copyWith(color: p.label, fontWeight: FontWeight.w600),
+              ),
             ),
-          ),
-          const SizedBox(height: Space.s),
+            const SizedBox(height: Space.s),
+          ],
           child,
           const SizedBox(height: Space.xs + 2),
           Text(detail, style: TextStyles.footnote.copyWith(color: p.secondaryLabel)),

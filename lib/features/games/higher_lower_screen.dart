@@ -277,7 +277,7 @@ class _HigherLowerScreenState extends State<HigherLowerScreen> {
         Text(
           _cmp.prompt(_hidden.name, _known.name),
           textAlign: TextAlign.center,
-          style: TextStyles.title2.copyWith(color: p.label),
+          style: TextStyles.bodyStrong.copyWith(color: p.label, fontSize: 20, height: 1.3),
         ),
         const SizedBox(height: Space.l),
         Row(

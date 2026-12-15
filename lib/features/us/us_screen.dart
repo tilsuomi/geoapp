@@ -69,6 +69,12 @@ class _UsScreenState extends State<UsScreen> {
           ),
           const SliverToBoxAdapter(child: SizedBox(height: Space.l)),
           SliverToBoxAdapter(
+            child: Align(
+            alignment: Alignment.centerLeft,
+            child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 420), child: const BordersPicker()),
+          ),
+          ),
+          SliverToBoxAdapter(
             child: PixelFrame(
               child: AspectRatio(
                 aspectRatio: 16 / 10,
@@ -97,7 +103,6 @@ class _UsScreenState extends State<UsScreen> {
           ),
           const SliverToBoxAdapter(child: SizedBox(height: Space.xl)),
           SliverToBoxAdapter(child: SectionLabel('Map · ${pool.length} states')),
-          const SliverToBoxAdapter(child: BordersPicker()),
           modes(QuizTab.maps),
           const SliverToBoxAdapter(child: SizedBox(height: Space.xl)),
           const SliverToBoxAdapter(child: SectionLabel('Shapes')),

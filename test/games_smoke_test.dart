@@ -77,7 +77,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('nav Maps')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Oceania'));
-    await tester.tap(find.text('Hidden'));
+    await tester.tap(find.text('Borderless'));
     await tester.pumpAndSettle();
     await _open(tester, 'Find the flag');
     final map = tester.widget<MapView>(find.byType(MapView));

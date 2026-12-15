@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -168,9 +167,8 @@ class MapViewState extends State<MapView> {
               borders: widget.borders,
             ),
           );
-          // The map is painted in screen space (pixel art needs a fixed
-          // pixel grid); the viewer only carries gestures and hit tests in
-          // world units.
+          // The map is painted in screen space under the viewer, which only
+          // carries gestures and hit tests in world units.
           Widget canvas = SizedBox.fromSize(size: widget.map.size);
           final nameOf = widget.nameOf;
           void point(Offset local) {
@@ -337,37 +335,21 @@ class _MapPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
-    const px = Px.map;
-    final w = (size.width / px).ceil();
-    final h = (size.height / px).ceil();
-    // The camera moves in whole map pixels, so edges step instead of shimmer.
-    final m = transform.value.clone();
-    m.storage[12] = (m.storage[12] / px).roundToDouble() * px;
-    m.storage[13] = (m.storage[13] / px).roundToDouble() * px;
-    final recorder = ui.PictureRecorder();
-    final low = Canvas(recorder)
-      ..scale(1 / px)
+    final m = transform.value;
+    canvas
+      ..save()
+      ..clipRect(Offset.zero & size)
       ..transform(m.storage);
-    _paintWorld(low, m);
-    final picture = recorder.endRecording();
-    final image = picture.toImageSync(w, h);
-    canvas.drawImageRect(
-      image,
-      Rect.fromLTWH(0, 0, w.toDouble(), h.toDouble()),
-      Rect.fromLTWH(0, 0, w * px, h * px),
-      Paint()..filterQuality = FilterQuality.none,
-    );
-    image.dispose();
-    picture.dispose();
+    _paintWorld(canvas, m);
+    canvas.restore();
   }
 
-  /// The world in map units, every edge hard (no antialiasing): drawn at
-  /// one canvas pixel per map pixel, then scaled up by [paint].
+  /// The world in map units, at full detail: smooth coastlines and hairline
+  /// borders that stay the same width on screen at any zoom.
   void _paintWorld(Canvas canvas, Matrix4 matrix) {
-    const px = Px.map;
     final scale = matrix.getMaxScaleOnAxis();
-    // One map pixel, in world units.
-    final dot = px / scale;
+    // A screen hairline, in world units.
+    final dot = 0.8 / scale;
     final t = fade?.value ?? 1;
     // Zoomed in, the detailed outlines are heavy; draw only what is on screen.
     final inverse = Matrix4.tryInvert(matrix);
@@ -382,10 +364,9 @@ class _MapPainter extends CustomPainter {
         if (s.bounds.overlaps(visible)) s,
     ];
     Path outline(MapShape s) => s.pathAt(scale);
-    final fill = Paint()..isAntiAlias = false;
+    final fill = Paint()..isAntiAlias = true;
     final border = Paint()
-      ..isAntiAlias = false
-      ..style = PaintingStyle.stroke
+            ..style = PaintingStyle.stroke
       ..strokeWidth = dot // one map pixel at any zoom
       // Round joins: sharp coastal corners would otherwise spike past the coast.
       ..strokeJoin = StrokeJoin.round
@@ -405,10 +386,9 @@ class _MapPainter extends CustomPainter {
       canvas.drawPath(
         _grids.putIfAbsent(map.size.height, () => graticule(map.size.height)),
         Paint()
-          ..isAntiAlias = false
-          ..style = PaintingStyle.stroke
+                    ..style = PaintingStyle.stroke
           ..strokeWidth = dot
-          ..color = palette.grid.withValues(alpha: 0.16),
+          ..color = palette.grid.withValues(alpha: 0.2),
       );
     }
 
@@ -417,8 +397,7 @@ class _MapPainter extends CustomPainter {
       // faint seam. A hairline in each country's own land colour underneath
       // closes it, so only colour changes (region, answers) remain visible.
       final seam = Paint()
-        ..isAntiAlias = false
-        ..style = PaintingStyle.stroke
+                ..style = PaintingStyle.stroke
         ..strokeWidth = dot
         ..strokeJoin = StrokeJoin.round;
       for (final s in shown) {
@@ -455,7 +434,6 @@ class _MapPainter extends CustomPainter {
         ..clipPath(
           Path()
             ..addOval(Rect.fromCircle(center: s.label, radius: reach * spread)),
-          doAntiAlias: false,
         )
         ..drawPath(outline(s), fill..color = withHover(s, target))
         ..restore();
@@ -470,8 +448,7 @@ class _MapPainter extends CustomPainter {
       // Dots keep a constant screen size; a filled country tints its dot too.
       final r = MapGeometry.capitalRadiusPx / scale;
       final ring = Paint()
-        ..isAntiAlias = false
-        ..style = PaintingStyle.stroke
+                ..style = PaintingStyle.stroke
         ..strokeWidth = dot
         ..color = palette.surface;
       for (final s in map.shapes) {
@@ -490,8 +467,7 @@ class _MapPainter extends CustomPainter {
     // tappable through the same generous hit radius, just undrawn.
     if (!circles || !borders) return;
     final ring = Paint()
-      ..isAntiAlias = false
-      ..style = PaintingStyle.stroke
+            ..style = PaintingStyle.stroke
       ..strokeWidth = dot
       ..color = palette.mapBorder;
     // Microstates get a pixel diamond to tap, the overworld's map marker.

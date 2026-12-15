@@ -210,7 +210,7 @@ class _TabItem extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             destination.label.toUpperCase(),
-            style: TextStyles.legend.copyWith(fontSize: 9, height: 1, letterSpacing: 0.4, color: color),
+            style: TextStyles.legend.copyWith(fontSize: 10, height: 1, letterSpacing: 0.6, color: color),
           ),
         ],
       ),

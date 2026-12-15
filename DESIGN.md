@@ -1,14 +1,13 @@
 # Design
 
-A pixel overworld, in the spirit of daily games like Krillion: a stepped pixel sky over every page, the real world map drawn as pixel art, chunky framed panels and buttons, and power-up gold for the Daily. It is energetic without being loud: the type people read is a clean sans, and the geography is never distorted. Every value lives in `lib/app/theme/`; the pixel kit (frames, buttons, icons, sky) lives in `lib/ui/pixel.dart`. Widgets never hard-code colours, sizes or durations.
+An arcade overworld, in the spirit of daily games like Krillion: a stepped pixel sky over every page, chunky framed panels and buttons, arcade marquee type, and power-up gold for the Daily. It is energetic without being loud. Type is never pixelated, and the map stays at full detail: the game look lives in the frame around the geography, never in the geography itself. Every value lives in `lib/app/theme/`; the pixel kit (frames, buttons, icons, sky) lives in `lib/ui/pixel.dart`. Widgets never hard-code colours, sizes or durations.
 
 ## Type
-- **Pixelify Sans** (bundled, OFL) is the display face: page titles, quiz prompts, scores and buttons. Titles get a pixel outline and drop in the frame colour (`PixelTitle`), so they read on any band of the sky. Only the Home title gets the chromatic split (coral and cyan).
-- **Silkscreen** (bundled, OFL) is the HUD face: section labels, counters, timers, tab labels and level tags. Section labels are upper case.
-- **Rubik** (bundled, OFL) is everything people read at length: body, option names, list rows and facts.
-- Scale (pt): 44 large title (64 on Home when wide), 32 title, 24 title 2, 20 button, 17 body, 15 callout, 13 footnote, 12 legend.
-- Timers and scores use tabular figures.
-- Copy is sentence case and short, with no exclamation marks and no emoji.
+- No pixel fonts: the arcade feel comes from chunky, condensed faces that stay sharp at any size.
+- **Bungee** (bundled, OFL) is the display face. It's a chunky marquee in capitals, used for page titles, card titles, quiz prompts, scores and buttons. Titles get an outline and drop in the frame colour (`PixelTitle`), and only the Home title gets the chromatic split (coral and cyan). Long sentences are never set in Bungee: the higher-or-lower question is Rubik.
+- **Chakra Petch** (bundled, OFL) is the scoreboard face. It's set tracked for section labels, counters, timers, tab labels and level tags.
+- **Rubik** (bundled, OFL) is everything people read at length.
+- Scale (pt): 40 large title (64 on Home when wide), 28 title, 20 title 2, 17 button, 17 body, 15 callout, 13 footnote, 13 legend.
 
 ## The pixel grid
 - `Px.step` (4): corners are cut in steps (`PixelBorder`), never rounded.
@@ -16,12 +15,12 @@ A pixel overworld, in the spirit of daily games like Krillion: a stepped pixel s
 - `Px.lift` (4): raised things sit on a hard ledge in the frame colour. A pressed `PixelButton` drops onto its ledge, a move of whole pixels.
 - Spacing stays on the 4 pt grid: 4, 8, 12, 16, 24, 32, 48. Leave `Px.lift` extra below raised rows.
 
-## Maps are pixel art, and stay true
-- Every map is drawn at one canvas pixel per `Px.map` (2) logical pixels, with antialiasing off, then scaled up without smoothing (`MapView`, `OutlineImage`). Coastlines and borders step, but they are the real Natural Earth shapes.
-- Panning moves the map in whole map pixels, so edges step instead of shimmering.
-- The sea is bright blue with a faint white graticule. Land is sand with brown pixel borders. Land outside the quiz is a duller sand.
-- Microstates get a pixel diamond to tap, and capitals get a square marker.
-- Flags are never pixelated, because their details are the question. They sit in a square frame.
+## Maps stay high fidelity
+- Maps and shape outlines are drawn at full detail: the real Natural Earth and Census shapes, antialiased, with hairline borders that keep their screen width at any zoom.
+- The sea is bright blue with a faint white graticule. Land is sand with brown hairline borders. Land outside the quiz is a duller sand.
+- Microstates get a small diamond to tap, and capitals get a square marker.
+- Flags sit in a square frame.
+- The Borders | Borderless switch sits near the top of Maps and United States, right under the region chips, because it changes the map below.
 
 ## Colour
 - **Day:** a stepped blue sky (`Palette.sky`, top band first) fading into a pale sky page (#DDEEFF). Panels are white with navy (#062C68, the logo blue) frames. The accent is royal blue.
@@ -48,6 +47,6 @@ Hand-drawn 12 x 12 pixel glyphs (`PixelGlyph`) in one colour. Never Material ico
 
 ## Motion
 - Presses drop onto the ledge, and chips and rows sink slightly (snappy spring).
-- One authored moment: a right map answer spreads from the country's centre to its coast, drawn as a pixel circle growing (`Timing.inkSpread`).
+- One authored moment: a right map answer spreads from the country's centre to its coast (`Timing.inkSpread`).
 - A correct option pops once on the bouncy spring.
 - Reduce Motion: every movement becomes a short fade or an instant change.
