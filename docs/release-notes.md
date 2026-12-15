@@ -1,8 +1,8 @@
-**Geotopia 1.1: a home for the games, and update alerts.**
+**Geotopia 1.0.1: a home for the games, and update alerts.**
 
 ▶ **Play in your browser:** https://tilsuomi.github.io/geoapp/
 
-## What's new in 1.1
+## What's new in 1.0.1
 
 - **Games:** the Daily and both Higher or lower games now have their own page. Open it from Home, or from the sidebar on a computer or iPad.
 - **Update alerts:** the Mac and Windows apps now check for a newer version when they open, and show a Download button on Home when one is out.
@@ -10,7 +10,7 @@
 ## Updating
 
 - **Web app, iPhone, iPad and Android:** nothing to do. It updates itself the next time you open it online; close and reopen it once if you still see the old version.
-- **Mac and Windows:** download the zip below and replace the old app with the new one. Your progress stays. If you have 1.0, this is the last time you need to check by hand: from 1.1 on, the app tells you.
+- **Mac and Windows:** download the zip below and replace the old app with the new one. Your progress stays. If you have 1.0.0, this is the last time you need to check by hand: from 1.0.1 on, the app tells you.
 
 ## Download
 
