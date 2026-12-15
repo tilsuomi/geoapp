@@ -13,6 +13,7 @@ import '../features/settings/settings_screen.dart';
 import '../features/about/about_screen.dart';
 import '../features/not_found_screen.dart';
 import '../features/daily/daily_screen.dart';
+import '../features/games/games_screen.dart';
 import '../features/games/higher_lower_screen.dart';
 import '../quiz/daily.dart';
 import 'app.dart';
@@ -66,6 +67,10 @@ GoRouter buildRouter() => GoRouter(
     GoRoute(
       path: '/daily',
       pageBuilder: (context, state) => _springPage(state, const DailyScreen()),
+    ),
+    GoRoute(
+      path: '/games',
+      pageBuilder: (context, state) => _springPage(state, const GamesScreen()),
     ),
     GoRoute(
       path: '/us',

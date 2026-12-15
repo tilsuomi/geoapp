@@ -8,7 +8,7 @@ import '../../ui/list_row.dart';
 import '../../ui/tab_page.dart';
 
 /// Shown in About, and kept in step with pubspec.yaml by a test.
-const appVersion = '1.0.0';
+const appVersion = '1.1.0';
 
 /// Where everything in the app comes from, and on what terms. The country
 /// data is ODbL, which requires this attribution.
@@ -90,7 +90,8 @@ class AboutScreen extends StatelessWidget {
                 Text(
                   'Geotopia has no accounts, ads, tracking, analytics or cookies, and sends nothing about you anywhere. '
                   'Your results and settings are saved only on this device (in the browser, for the web app). '
-                  'Erase them any time in Settings, Your data.',
+                  'Erase them any time in Settings, Your data. '
+                  'The Mac and Windows apps ask GitHub at launch whether a newer version is out, and send nothing else.',
                   style: TextStyles.callout.copyWith(color: p.secondaryLabel),
                 ),
                 const SizedBox(height: Space.xs),

@@ -17,6 +17,9 @@ import '../../ui/flag_image.dart';
 import '../../quiz/mode_spec.dart';
 import '../flags/flags_screen.dart';
 import '../stats/knowledge_atlas.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../../core/update/update_check.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -43,17 +46,7 @@ class HomeScreen extends StatelessWidget {
       if (scope.us != null)
         row('United States', 'The 50 states: map, flags and capitals', PixelGlyph.star, () => context.push('/us')),
       if (hasExtras)
-        for (final mode in _games)
-          row(
-            mode.title,
-            mode.subtitle,
-            switch (mode) {
-              QuizMode.higherPopulation => PixelGlyph.people,
-              QuizMode.higherArea => PixelGlyph.ruler,
-              _ => PixelGlyph.play,
-            },
-            () => context.push(quizLocation(quizKey(mode, null))),
-          ),
+        row('Games', 'The Daily and Higher or lower', PixelGlyph.play, () => context.push('/games')),
     ];
 
     final continueCard = ValueListenableBuilder(
@@ -114,6 +107,7 @@ class HomeScreen extends StatelessWidget {
             ),
       header: _Hud(countries: countries.length),
       slivers: [
+        const SliverToBoxAdapter(child: _UpdateBanner()),
         SliverToBoxAdapter(
           child: hasExtras
               ? pair(const DailyCard(), continueCard, flexA: 3, flexB: 2)
@@ -392,5 +386,66 @@ class _RegionInset extends StatelessWidget {
   }
 }
 
-/// The Daily has its own card at the top of Home.
-final _games = [for (final m in QuizMode.of(QuizTab.games)) if (m != QuizMode.daily) m];
+
+/// On Mac and Windows, when a newer release is out: where to get it.
+class _UpdateBanner extends StatefulWidget {
+  const _UpdateBanner();
+
+  @override
+  State<_UpdateBanner> createState() => _UpdateBannerState();
+}
+
+class _UpdateBannerState extends State<_UpdateBanner> {
+  bool _dismissed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    return ValueListenableBuilder(
+      valueListenable: newerRelease,
+      builder: (context, version, _) {
+        if (version == null || _dismissed) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.only(bottom: Space.xl),
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(Space.l, Space.m, Space.s, Space.m),
+            decoration: pixelPanel(p),
+            child: Row(
+              children: [
+                PixelIcon(PixelGlyph.down, size: 22, color: p.accent),
+                const SizedBox(width: Space.l),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Geotopia $version is out', style: TextStyles.bodyStrong.copyWith(color: p.label)),
+                      Text(
+                        'Download it and replace this copy. Your progress stays.',
+                        style: TextStyles.callout.copyWith(color: p.secondaryLabel),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: Space.m),
+                PixelButton(
+                  label: 'Download',
+                  height: 40,
+                  onTap: () => launchUrl(Uri.parse(releasesUrl), mode: LaunchMode.externalApplication),
+                ),
+                Pressable(
+                  onTap: () => setState(() => _dismissed = true),
+                  semanticLabel: 'Not now',
+                  child: SizedBox(
+                    width: 44,
+                    height: 44,
+                    child: Center(child: PixelIcon(PixelGlyph.cross, size: 14, color: p.secondaryLabel)),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

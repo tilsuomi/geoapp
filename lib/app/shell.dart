@@ -127,6 +127,13 @@ class AppShell extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: Space.l),
+                      if (AppScope.of(context).extras.byId.isNotEmpty)
+                        _SidebarItem(
+                          key: const ValueKey('nav Games'),
+                          destination: (label: 'Games', icon: PixelGlyph.play),
+                          selected: false,
+                          onTap: () => context.push('/games'),
+                        ),
                       if (AppScope.of(context).us != null)
                         _SidebarItem(
                           key: const ValueKey('nav United States'),

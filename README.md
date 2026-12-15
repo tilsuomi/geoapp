@@ -24,7 +24,7 @@ No account, no ads, no tracking. It works offline, and your progress stays on yo
 - **Flags.** Multiple choice or typed, by continent or by family: Nordic crosses, tricolours, the EU, the G20 and more.
 - **Capitals.** Type the capital, pick the country, find the capital on the map, or name them all.
 - **Shapes.** Name a country from its outline alone, or match outlines to flags.
-- **Higher or lower.** Which country has more people? Which is bigger?
+- **Games.** The Daily, plus Higher or lower: which country has more people? Which is bigger?
 - **United States.** All 50 states: map, flags and capitals.
 - **Your atlas.** Countries turn green as you learn them, and your mistakes come back to review.
 
@@ -41,6 +41,7 @@ No account, no ads, no tracking. It works offline, and your progress stays on yo
 | **Android** | Open the link in Chrome, then **Add to Home screen**. |
 | **Mac** | Download `Geotopia-macos.zip` from [the latest release](https://github.com/tilsuomi/geoapp/releases/latest), unzip, and move Geotopia to Applications. The first time, macOS asks you to allow it in System Settings, Privacy & Security, **Open Anyway**. |
 | **Windows** | Download `Geotopia-windows.zip` from [the latest release](https://github.com/tilsuomi/geoapp/releases/latest), unzip the whole folder and run `Geotopia.exe`. If SmartScreen appears, choose **More info**, then **Run anyway**. |
+| **Updates** | The web app updates itself. The Mac and Windows apps say on Home when a new version is out; download it and replace the old app, and your progress stays. Every version is kept on the [releases page](https://github.com/tilsuomi/geoapp/releases). |
 
 <p align="center">
   <img src="docs/screenshots/phone.png" alt="Geotopia on a phone" width="30%">

@@ -8,6 +8,7 @@ import 'features/about/about_screen.dart';
 import 'core/data/settings.dart';
 import 'core/data/stats_store.dart';
 import 'core/data/world_map.dart';
+import 'core/update/update_check.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -41,6 +42,7 @@ Future<void> _start() async {
         settings: settings,
       ),
     );
+    checkForUpdate(appVersion);
   } on Object catch (e) {
     // Bundled data failed to load: say so plainly instead of a blank window.
     debugPrint('startup failed: $e');

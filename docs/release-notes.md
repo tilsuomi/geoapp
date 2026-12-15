@@ -1,18 +1,16 @@
-**Geotopia 1.0: learn every country.** A free geography game with a new Daily every day. No account, no ads, no tracking.
+**Geotopia 1.1: a home for the games, and update alerts.**
 
 ▶ **Play in your browser:** https://tilsuomi.github.io/geoapp/
 
-## What's in 1.0
+## What's new in 1.1
 
-- **Daily Geotopia:** 15 questions a day (five easy, five medium, five hard), the same for everyone. One try, and keep your streak.
-- **Maps:** find each country on a real map, or name them all from memory. Play the world or one continent, with borders or borderless.
-- **Flags:** multiple choice or typed, by continent or by family: Nordic crosses, tricolours, the EU, the G20 and more. Easy, medium and hard.
-- **Capitals:** type them, pick them, find them on the map, or name them all.
-- **Shapes:** name a country from its outline alone, or match outlines to flags.
-- **Higher or lower:** more people or fewer? Bigger or smaller?
-- **United States:** all 50 states, with map, flags and capitals.
-- **Your atlas:** countries turn green as you learn them, and your mistakes come back to review.
-- A fact of the day, light and night modes, Reduce Motion, keyboard shortcuts, and full offline play.
+- **Games:** the Daily and both Higher or lower games now have their own page. Open it from Home, or from the sidebar on a computer or iPad.
+- **Update alerts:** the Mac and Windows apps now check for a newer version when they open, and show a Download button on Home when one is out.
+
+## Updating
+
+- **Web app, iPhone, iPad and Android:** nothing to do. It updates itself the next time you open it online; close and reopen it once if you still see the old version.
+- **Mac and Windows:** download the zip below and replace the old app with the new one. Your progress stays. If you have 1.0, this is the last time you need to check by hand: from 1.1 on, the app tells you.
 
 ## Download
 
@@ -24,7 +22,7 @@
 
 ## The first time you open the Mac or Windows app
 
-These builds are not signed with a paid developer certificate, so the system warns you once.
+These builds are not signed with a paid developer certificate, so the system warns you once, and again after each update.
 
 - **Mac:** the first open is blocked. Open System Settings, then Privacy & Security, scroll down and click **Open Anyway** next to Geotopia, then confirm.
 - **Windows:** SmartScreen shows "Windows protected your PC". Click **More info**, then **Run anyway**.

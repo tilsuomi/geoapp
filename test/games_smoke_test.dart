@@ -5,6 +5,7 @@ import 'package:geo_quiz/core/data/country.dart';
 import 'package:geo_quiz/core/data/extras.dart';
 import 'package:geo_quiz/core/data/stats_store.dart';
 import 'package:geo_quiz/core/data/world_map.dart';
+import 'package:geo_quiz/core/update/update_check.dart';
 import 'package:geo_quiz/features/flags/flag_quiz_screen.dart' show formatDuration;
 import 'package:geo_quiz/features/maps/map_view.dart';
 import 'package:geo_quiz/quiz/daily.dart';
@@ -37,6 +38,15 @@ void main() {
   ) async {
     final stats = await _app(tester);
     expect(find.text('Another fact'), findsOneWidget);
+    // A newer release shows on Home until dismissed.
+    newerRelease.value = '9.9.9';
+    await tester.pumpAndSettle();
+    expect(find.text('Geotopia 9.9.9 is out'), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel('Not now'));
+    await tester.pumpAndSettle();
+    expect(find.text('Geotopia 9.9.9 is out'), findsNothing);
+    newerRelease.value = null;
+    await _open(tester, 'Games');
     await _open(tester, 'Higher or lower: people');
     // Guess until one is wrong; each right guess shows the next pair.
     for (var i = 0; i < 300 && find.text('Play again').evaluate().isEmpty; i++) {
