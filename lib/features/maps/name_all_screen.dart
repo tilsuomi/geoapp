@@ -14,6 +14,7 @@ import '../../quiz/name_all_session.dart';
 import '../../ui/announce.dart';
 import '../../ui/confirm_dialog.dart';
 import '../../ui/progress_line.dart';
+import '../../ui/pixel.dart';
 import '../../ui/pressable.dart';
 import '../../ui/round_button.dart';
 import '../flags/flag_quiz_screen.dart' show formatDuration;
@@ -207,7 +208,7 @@ class _NameAllScreenState extends State<NameAllScreen>
                         borders: widget.quiz.borders,
                         fills: {
                           for (final id in _session.named)
-                            id: p.correct.withValues(alpha: 0.6),
+                            id: Color.alphaBlend(p.correct.withValues(alpha: 0.6), p.mapLand),
                         },
                         fresh: _fresh,
                         fade: _fade,
@@ -238,7 +239,7 @@ class _NameAllScreenState extends State<NameAllScreen>
                     right: Space.l,
                     bottom: Space.l,
                     child: RoundButton(
-                      icon: Icons.center_focus_weak_rounded,
+                      icon: PixelGlyph.recentre,
                       label: 'Reset view',
                       onTap: () => _mapKey.currentState?.fit(),
                     ),
@@ -289,17 +290,7 @@ class _TopBar extends StatelessWidget {
     final p = Palette.of(context);
     return Container(
       padding: const EdgeInsets.fromLTRB(Space.s, Space.s, Space.s, Space.s),
-      decoration: BoxDecoration(
-        color: p.surface,
-        borderRadius: BorderRadius.circular(Radii.panel),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.10),
-            blurRadius: 24,
-            offset: const Offset(0, 8),
-          ),
-        ],
-      ),
+      decoration: pixelPanel(p),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -311,11 +302,7 @@ class _TopBar extends StatelessWidget {
                 pressedScale: 0.9,
                 child: SizedBox.square(
                   dimension: 44,
-                  child: Icon(
-                    Icons.close_rounded,
-                    size: 22,
-                    color: p.secondaryLabel,
-                  ),
+                  child: Center(child: PixelIcon(PixelGlyph.cross, size: 20, color: p.label)),
                 ),
               ),
               const SizedBox(width: Space.xs),
@@ -425,7 +412,7 @@ class _InputBar extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: p.surface,
-        border: Border(top: BorderSide(color: p.separator, width: 0.5)),
+        border: Border(top: BorderSide(color: p.frame, width: Px.frame)),
       ),
       child: SafeArea(
         top: false,
@@ -463,10 +450,7 @@ class _InputBar extends StatelessWidget {
                   ),
                   const SizedBox(height: Space.xs),
                   DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: p.background,
-                      borderRadius: BorderRadius.circular(Radii.row),
-                    ),
+                    decoration: pixelPanel(p, color: p.background, raised: false),
                     child: TextField(
                       controller: controller,
                       focusNode: focusNode,

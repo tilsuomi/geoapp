@@ -18,7 +18,7 @@ import '../../quiz/mode_spec.dart';
 import '../../quiz/question.dart';
 import '../../quiz/quiz_session.dart';
 import '../../ui/announce.dart';
-import '../../ui/atlas_background.dart';
+import '../../ui/pixel.dart';
 import '../../ui/flag_image.dart';
 import '../../ui/outline_image.dart';
 import '../../ui/progress_line.dart';
@@ -228,9 +228,7 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
       body: Stack(
         children: [
           Positioned.fill(
-            child: AtlasBackground(
-              focus: _atlasFocus[widget.continent] ?? const Offset(15, 30),
-            ),
+            child: SkyBackdrop(seed: (widget.continent ?? 'World').hashCode),
           ),
           SafeArea(
             child: CallbackShortcuts(
@@ -251,7 +249,8 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
                 autofocus: widget.mode.choices > 0,
                 child: Center(
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 640),
+                    // Wide windows get a wider stage and options two by two.
+                    constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width >= 900 ? 920 : 640),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: Space.l),
                       child: Column(
@@ -341,8 +340,7 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
                 ? FlagImage(
                     c,
                     height: size.height,
-                    width: size.width,
-                    radius: 4,
+                    width: size.width
                   )
                 : OutlineImage(
                     shape: _outline(c)!,
@@ -351,12 +349,35 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
                     color: p.label,
                   ),
           )
+        else if (!typed && MediaQuery.sizeOf(context).width >= 900)
+          for (var row = 0; row < q.choices.length; row += 2)
+            Padding(
+              padding: const EdgeInsets.only(bottom: Space.m),
+              child: Row(
+                children: [
+                  for (var i = row; i < row + 2; i++) ...[
+                    if (i > row) const SizedBox(width: Space.m),
+                    Expanded(
+                      child: i < q.choices.length
+                          ? _Option(
+                              country: q.choices[i],
+                              index: i,
+                              state: stateOf(q.choices[i]),
+                              onTap: result == null ? () => _answer(q.choices[i].id) : _next,
+                            )
+                          : const SizedBox.shrink(),
+                    ),
+                  ],
+                ],
+              ),
+            )
         else if (!typed)
-          for (final c in q.choices)
+          for (final (i, c) in q.choices.indexed)
             Padding(
               padding: const EdgeInsets.only(bottom: Space.s),
               child: _Option(
                 country: c,
+                index: i,
                 state: stateOf(c),
                 onTap: result == null ? () => _answer(c.id) : _next,
               ),
@@ -385,7 +406,7 @@ extension on _FlagQuizScreenState {
         QuizMode.capitalTyped => Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            FlagImage(target, height: compact ? 64 : 88, width: 160, radius: 4),
+            FlagImage(target, height: compact ? 64 : 88, width: 160),
             const SizedBox(height: Space.l),
             Text(
               target.name,
@@ -453,9 +474,8 @@ extension on _FlagQuizScreenState {
           children: [
             FlagImage(
               target,
-              height: compact ? 140 : 200,
-              width: 400,
-              radius: 6,
+              height: compact ? 140 : (MediaQuery.sizeOf(context).width >= 900 ? 240 : 200),
+              width: 400
             ),
             const SizedBox(height: Space.l),
             Text(
@@ -489,13 +509,12 @@ class _TopBar extends StatelessWidget {
             onTap: onClose,
             semanticLabel: 'Close quiz',
             pressedScale: 0.9,
-            child: SizedBox.square(
-              dimension: 36,
-              child: Icon(
-                Icons.close_rounded,
-                size: 24,
-                color: p.secondaryLabel,
-              ),
+            child: Container(
+              width: 36,
+              height: 36,
+              alignment: Alignment.center,
+              decoration: pixelPanel(p, steps: 1, raised: false),
+              child: PixelIcon(PixelGlyph.cross, size: 18, color: p.label),
             ),
           ),
           const SizedBox(width: Space.m),
@@ -503,11 +522,7 @@ class _TopBar extends StatelessWidget {
           const SizedBox(width: Space.m),
           Text(
             '${(session.index + 1).clamp(1, total)} / $total',
-            style: TextStyles.numeric.copyWith(
-              color: p.label,
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
-            ),
+            style: TextStyles.legend.copyWith(color: p.label, fontSize: 14),
           ),
           const SizedBox(width: Space.m),
           _Clock(session: session),
@@ -548,22 +563,13 @@ class _ClockState extends State<_Clock> {
   @override
   Widget build(BuildContext context) => Text(
     formatDuration(widget.session.elapsed),
-    style: TextStyles.numeric.copyWith(
+    style: TextStyles.legend.copyWith(
       color: Palette.of(context).secondaryLabel,
-      fontSize: 15,
+      fontSize: 14,
+      fontFeatures: const [FontFeature.tabularFigures()],
     ),
   );
 }
-
-/// Where the atlas behind the quiz is centred, per region: (longitude, latitude).
-const _atlasFocus = {
-  'Africa': Offset(20, 5),
-  'Asia': Offset(95, 35),
-  'Europe': Offset(15, 50),
-  'North America': Offset(-100, 40),
-  'South America': Offset(-60, -15),
-  'Oceania': Offset(145, -25),
-};
 
 String formatDuration(Duration d) =>
     '${d.inMinutes}:${(d.inSeconds % 60).toString().padLeft(2, '0')}';
@@ -586,13 +592,16 @@ class _LevelTag extends StatelessWidget {
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: Space.m, vertical: Space.xs),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(Radii.control),
-      ),
+      decoration: pixelPanel(p, color: color, frame: color, steps: 1, raised: false, width: 0),
       child: Text(
         level.label.toUpperCase(),
-        style: TextStyles.legend.copyWith(color: color),
+        style: TextStyles.legend.copyWith(
+          color: switch (level) {
+            Difficulty.easy => p.onCorrect,
+            Difficulty.medium => p.onAccent,
+            Difficulty.hard => p.onWrong,
+          },
+        ),
       ),
     );
   }
@@ -620,14 +629,16 @@ class _TileGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
-    final picture = Size(compact ? 110 : 150, compact ? 72 : 100);
+    final wide = MediaQuery.sizeOf(context).width >= 900;
+    final picture = compact ? const Size(110, 72) : (wide ? const Size(240, 150) : const Size(150, 100));
     Widget cell(int i) {
       final c = choices[i];
       final state = stateOf(c);
       final edge = switch (state) {
         _OptionState.correct => p.correct,
         _OptionState.wrong => p.wrong,
-        _ => p.separator,
+        _OptionState.dimmed => p.separator,
+        _OptionState.idle => p.frame,
       };
       return Expanded(
         child: Pressable(
@@ -637,16 +648,11 @@ class _TileGrid extends StatelessWidget {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 180),
             padding: const EdgeInsets.all(Space.m),
-            decoration: BoxDecoration(
-              color: p.surface,
-              borderRadius: BorderRadius.circular(Radii.row),
-              border: Border.all(
-                color: edge,
-                width:
-                    state == _OptionState.idle || state == _OptionState.dimmed
-                    ? 0.5
-                    : 2,
-              ),
+            decoration: pixelPanel(
+              p,
+              frame: edge,
+              raised: state == _OptionState.idle,
+              width: state == _OptionState.idle || state == _OptionState.dimmed ? Px.frame : Px.frame + 1,
             ),
             child: Column(
               children: [
@@ -665,15 +671,21 @@ class _TileGrid extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       if (state == _OptionState.correct)
-                        Icon(Icons.check_rounded, size: 16, color: p.correct),
+                        Padding(
+                          padding: const EdgeInsets.only(right: Space.xs),
+                          child: PixelIcon(PixelGlyph.check, size: 16, color: p.correct),
+                        ),
                       if (state == _OptionState.wrong)
-                        Icon(Icons.close_rounded, size: 16, color: p.wrong),
+                        Padding(
+                          padding: const EdgeInsets.only(right: Space.xs),
+                          child: PixelIcon(PixelGlyph.cross, size: 16, color: p.wrong),
+                        ),
                       Flexible(
                         child: Text(
                           revealed ? c.name : '${i + 1}',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyles.footnote.copyWith(
+                          style: (revealed ? TextStyles.footnote : TextStyles.legend).copyWith(
                             color: revealed ? p.label : p.tertiaryLabel,
                             fontWeight: state == _OptionState.correct
                                 ? FontWeight.w600
@@ -711,11 +723,15 @@ class _TileGrid extends StatelessWidget {
 class _Option extends StatelessWidget {
   const _Option({
     required this.country,
+    required this.index,
     required this.state,
     required this.onTap,
   });
 
   final Country country;
+
+  /// Its number key, shown as a key cap.
+  final int index;
   final _OptionState state;
   final VoidCallback onTap;
 
@@ -724,8 +740,8 @@ class _Option extends StatelessWidget {
     final p = Palette.of(context);
     final (bg, fg) = switch (state) {
       _OptionState.idle => (p.surface, p.label),
-      _OptionState.correct => (p.correct, Colors.white),
-      _OptionState.wrong => (p.wrong, Colors.white),
+      _OptionState.correct => (p.correct, p.onCorrect),
+      _OptionState.wrong => (p.wrong, p.onWrong),
       _OptionState.dimmed => (p.surface, p.tertiaryLabel),
     };
     final row = Pressable(
@@ -737,18 +753,28 @@ class _Option extends StatelessWidget {
           horizontal: Space.l,
           vertical: Space.l - 1,
         ),
-        decoration: BoxDecoration(
+        decoration: pixelPanel(
+          p,
           color: bg,
-          borderRadius: BorderRadius.circular(Radii.row),
-          border: Border.all(
-            color: state == _OptionState.idle || state == _OptionState.dimmed
-                ? p.separator
-                : bg,
-            width: 0.5,
-          ),
+          frame: switch (state) {
+            _OptionState.idle => p.frame,
+            _OptionState.dimmed => p.separator,
+            _ => bg,
+          },
+          raised: state == _OptionState.idle,
         ),
         child: Row(
           children: [
+            ExcludeSemantics(
+              child: Container(
+                width: 24,
+                height: 24,
+                margin: const EdgeInsets.only(right: Space.m),
+                alignment: Alignment.center,
+                decoration: pixelPanel(p, color: fg.withValues(alpha: 0.12), frame: fg.withValues(alpha: 0.5), raised: false, steps: 1, width: 2),
+                child: Text('${index + 1}', style: TextStyles.legend.copyWith(color: fg, fontSize: 11)),
+              ),
+            ),
             Expanded(
               child: Text(
                 country.name,
@@ -760,9 +786,9 @@ class _Option extends StatelessWidget {
             ),
             // A mark as well as a colour, so the result never rests on colour alone.
             if (state == _OptionState.correct)
-              Icon(Icons.check_rounded, size: 20, color: fg),
+              PixelIcon(PixelGlyph.check, size: 20, color: fg),
             if (state == _OptionState.wrong)
-              Icon(Icons.close_rounded, size: 20, color: fg),
+              PixelIcon(PixelGlyph.cross, size: 20, color: fg),
           ],
         ),
       ),
@@ -838,7 +864,7 @@ class _TypedAnswerState extends State<_TypedAnswer> {
     ) = widget;
     final r = result;
     final border = r == null
-        ? Colors.transparent
+        ? p.frame
         : (r.correct ? p.correct : p.wrong);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -851,8 +877,8 @@ class _TypedAnswerState extends State<_TypedAnswer> {
             child: Row(
               children: [
                 if (r != null) ...[
-                  Icon(
-                    r.correct ? Icons.check_rounded : Icons.close_rounded,
+                  PixelIcon(
+                    r.correct ? PixelGlyph.check : PixelGlyph.cross,
                     size: 18,
                     color: r.correct ? p.correct : p.wrong,
                   ),
@@ -875,11 +901,7 @@ class _TypedAnswerState extends State<_TypedAnswer> {
         const SizedBox(height: Space.s),
         AnimatedContainer(
           duration: const Duration(milliseconds: 180),
-          decoration: BoxDecoration(
-            color: p.surface,
-            borderRadius: BorderRadius.circular(Radii.row),
-            border: Border.all(color: border, width: 1.5),
-          ),
+          decoration: pixelPanel(p, frame: border, raised: false),
           child: TextField(
             controller: controller,
             focusNode: focusNode,

@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../ui/pixel.dart';
+import '../../ui/list_row.dart' show SectionLabel;
+
 import '../../app/app.dart';
 import '../../app/theme/tokens.dart';
 import '../../core/data/country.dart';
@@ -10,7 +13,6 @@ import '../../quiz/quiz_session.dart';
 import '../../ui/flag_image.dart';
 import '../../ui/leaderboard_list.dart';
 import '../maps/map_view.dart';
-import '../../ui/pressable.dart';
 import '../flags/flag_quiz_screen.dart' show formatDuration;
 
 /// End of a quiz: the score, big, then what was missed. Showing it records
@@ -131,8 +133,8 @@ class _ResultsViewState extends State<ResultsView> {
                 crossAxisAlignment: CrossAxisAlignment.baseline,
                 textBaseline: TextBaseline.alphabetic,
                 children: [
-                  Text('$score', style: TextStyles.score.copyWith(color: p.label)),
-                  Text(' / $total', style: TextStyles.title2.copyWith(color: p.tertiaryLabel)),
+                  PixelTitle('$score', style: TextStyles.score.copyWith(color: score == total ? p.gold : Colors.white)),
+                  Text(' / $total', style: TextStyles.title2.copyWith(color: p.secondaryLabel)),
                 ],
               ),
               const SizedBox(height: Space.s),
@@ -146,30 +148,25 @@ class _ResultsViewState extends State<ResultsView> {
               ],
               const SizedBox(height: Space.xxl),
               if (_board.length > 1) ...[
-                Text(
-                  AppScope.of(context).leaderboard.title.toUpperCase(),
-                  style: TextStyles.legend.copyWith(color: p.secondaryLabel),
-                ),
-                const SizedBox(height: Space.s),
+                SectionLabel(AppScope.of(context).leaderboard.title),
                 LeaderboardList(entries: _board, highlight: _record.at),
                 const SizedBox(height: Space.xl),
               ],
               if (missed.isNotEmpty) ...[
                 _MissedMap(quiz: widget.quiz, missed: {for (final c in missed) c.id}),
                 const SizedBox(height: Space.xl),
-                Text('TO REVIEW', style: TextStyles.legend.copyWith(color: p.secondaryLabel)),
-                const SizedBox(height: Space.s),
-                DecoratedBox(
-                  decoration: BoxDecoration(color: p.surface, borderRadius: BorderRadius.circular(Radii.row)),
+                const SectionLabel('To review'),
+                Container(
+                  decoration: pixelPanel(p),
                   child: Column(
                     children: [
                       for (final (i, c) in missed.indexed) ...[
-                        if (i > 0) Divider(height: 0.5, thickness: 0.5, indent: 72, color: p.separator),
+                        if (i > 0) Divider(height: 2, thickness: 2, color: p.separator),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.m),
                           child: Row(
                             children: [
-                              SizedBox(width: 44, child: Center(child: FlagImage(c, height: 28, width: 44, radius: 3))),
+                              SizedBox(width: 44, child: Center(child: FlagImage(c, height: 28, width: 44))),
                               const SizedBox(width: Space.m),
                               Expanded(
                                 child: Text(c.name, style: TextStyles.body.copyWith(color: p.label)),
@@ -198,44 +195,22 @@ class _ResultsViewState extends State<ResultsView> {
         Row(
           children: [
             Expanded(
-              child: _Button(label: onRetry == null ? 'Continue' : 'Done', onTap: onDone, primary: onRetry == null),
+              child: PixelButton(
+                label: onRetry == null ? 'Continue' : 'Done',
+                onTap: onDone,
+                kind: onRetry == null ? PixelButtonKind.primary : PixelButtonKind.secondary,
+              ),
             ),
             if (onRetry case final retry?) ...[
               const SizedBox(width: Space.m),
               Expanded(
-                child: _Button(label: 'Try again', onTap: retry, primary: true),
+                child: PixelButton(label: 'Try again', onTap: retry),
               ),
             ],
           ],
         ),
         const SizedBox(height: Space.xl),
       ],
-    );
-  }
-}
-
-class _Button extends StatelessWidget {
-  const _Button({required this.label, required this.onTap, required this.primary});
-
-  final String label;
-  final VoidCallback onTap;
-  final bool primary;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = Palette.of(context);
-    return Pressable(
-      onTap: onTap,
-      semanticLabel: label,
-      child: Container(
-        height: 50,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: primary ? p.accent : p.surface,
-          borderRadius: BorderRadius.circular(Radii.row),
-        ),
-        child: Text(label, style: TextStyles.bodyStrong.copyWith(color: primary ? p.onAccent : p.label)),
-      ),
     );
   }
 }
@@ -253,8 +228,7 @@ class _MissedMap extends StatelessWidget {
     final region = quiz.continent;
     final p = Palette.of(context);
     final ids = atlas.idsIn(region);
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(Radii.panel),
+    return PixelFrame(
       child: SizedBox(
         height: 200,
         child: IgnorePointer(
@@ -262,7 +236,7 @@ class _MissedMap extends StatelessWidget {
             map: atlas.map,
             focus: region == null ? atlas.map.worldFrame : atlas.map.frame(ids),
             active: ids,
-            fills: {for (final id in missed) id: p.wrong.withValues(alpha: 0.8)},
+            fills: {for (final id in missed) id: Color.alphaBlend(p.wrong.withValues(alpha: 0.8), p.mapLand)},
             interactive: false,
           ),
         ),

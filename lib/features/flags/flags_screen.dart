@@ -67,17 +67,17 @@ class _FlagsScreenState extends State<FlagsScreen> {
           ),
         ),
         const SliverToBoxAdapter(child: DifficultyPicker()),
-        SliverList.separated(
-          itemCount: modes.length,
-          separatorBuilder: (_, _) => const SizedBox(height: Space.s),
-          itemBuilder: (context, i) {
-            final mode = modes[i];
-            return ListRow(
-              title: mode.title,
-              subtitle: mode.subtitle,
-              onTap: () => context.push(quizLocation(scope.quiz(mode, _continent))),
-            );
-          },
+        SliverToBoxAdapter(
+          child: TileGrid(
+            children: [
+              for (final mode in modes)
+                ListRow(
+                  title: mode.title,
+                  subtitle: mode.subtitle,
+                  onTap: () => context.push(quizLocation(scope.quiz(mode, _continent))),
+                ),
+            ],
+          ),
         ),
         const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
         const SliverToBoxAdapter(child: SectionLabel('Study')),
@@ -91,8 +91,8 @@ class _FlagsScreenState extends State<FlagsScreen> {
           ),
         SliverGrid.builder(
           gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-            maxCrossAxisExtent: 128,
-            mainAxisExtent: 104,
+            maxCrossAxisExtent: 136,
+            mainAxisExtent: 108,
             crossAxisSpacing: Space.m,
             mainAxisSpacing: Space.m,
           ),

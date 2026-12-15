@@ -40,13 +40,16 @@ class _CapitalsScreenState extends State<CapitalsScreen> {
         ),
         const SliverToBoxAdapter(child: SizedBox(height: Space.xl)),
         SliverToBoxAdapter(child: SectionLabel('Quiz · ${pool.length} capitals')),
-        SliverList.separated(
-          itemCount: modes.length,
-          separatorBuilder: (_, _) => const SizedBox(height: Space.s),
-          itemBuilder: (context, i) => ListRow(
-            title: modes[i].title,
-            subtitle: modes[i].subtitle,
-            onTap: () => context.push(quizLocation(AppScope.of(context).quiz(modes[i], _continent))),
+        SliverToBoxAdapter(
+          child: TileGrid(
+            children: [
+              for (final m in modes)
+                ListRow(
+                  title: m.title,
+                  subtitle: m.subtitle,
+                  onTap: () => context.push(quizLocation(AppScope.of(context).quiz(m, _continent))),
+                ),
+            ],
           ),
         ),
         const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
@@ -59,24 +62,37 @@ class _CapitalsScreenState extends State<CapitalsScreen> {
           SliverToBoxAdapter(
             child: Text('No country matches “$_query”.', style: TextStyles.body.copyWith(color: p.secondaryLabel)),
           ),
-        SliverList.builder(
+        // Columns on wide windows, so the study list fills the page.
+        SliverGrid.builder(
+          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+            maxCrossAxisExtent: 400,
+            mainAxisExtent: 48,
+            crossAxisSpacing: Space.xl,
+          ),
           itemCount: study.length,
           itemBuilder: (context, i) => Container(
-            padding: const EdgeInsets.symmetric(vertical: Space.m),
+            alignment: Alignment.center,
             decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: p.separator, width: 0.5)),
+              border: Border(bottom: BorderSide(color: p.separator, width: 2)),
             ),
             child: Row(
               children: [
                 Expanded(
-                  child: Text(study[i].name, style: TextStyles.body.copyWith(color: p.label)),
+                  child: Text(
+                    study[i].name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyles.callout.copyWith(color: p.label, fontWeight: FontWeight.w600),
+                  ),
                 ),
-                const SizedBox(width: Space.l),
+                const SizedBox(width: Space.m),
                 Flexible(
                   child: Text(
                     study[i].capitals.join(', '),
                     textAlign: TextAlign.end,
-                    style: TextStyles.body.copyWith(color: p.secondaryLabel),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyles.callout.copyWith(color: p.secondaryLabel),
                   ),
                 ),
               ],

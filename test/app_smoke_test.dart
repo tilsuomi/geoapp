@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geo_quiz/features/about/about_screen.dart';
-import 'package:material_ui/material_ui.dart' show Axis, Icons, Scrollable, Size, TextField, TextInputAction, ValueKey;
+import 'package:material_ui/material_ui.dart' show Axis, Scrollable, Size, TextField, TextInputAction, ValueKey;
 import 'package:geo_quiz/app/app.dart';
 import 'package:geo_quiz/core/data/country.dart';
 import 'package:geo_quiz/core/data/world_map.dart';
@@ -15,7 +15,7 @@ void main() {
     final worldMap = await tester.runAsync(WorldMap.load);
     await tester.pumpWidget(GeoQuizApp(countries: countries!, worldMap: worldMap!));
     await tester.pumpAndSettle();
-    expect(find.text('Geotopia'), findsOneWidget);
+    expect(find.text('Geotopia'), findsWidgets);
 
     await tester.tap(find.byKey(const ValueKey('nav Flags')));
     await tester.pumpAndSettle();
@@ -113,7 +113,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('nav Flags')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.expand_more_rounded));
+    await tester.tap(find.text('Groups'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Nordic cross').last);
     await tester.pumpAndSettle();
@@ -144,12 +144,13 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('nav Flags')));
     await tester.pumpAndSettle();
     // The last chips used to sit past the page edge, drawn but not tappable.
-    await tester.tap(find.byIcon(Icons.expand_more_rounded));
+    await tester.tap(find.text('Groups'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Landlocked').last);
     await tester.pumpAndSettle();
     expect(find.textContaining('QUIZ · 45 FLAGS'), findsOneWidget);
-    await tester.tap(find.byIcon(Icons.expand_more_rounded));
+    // The menu chip now reads as the group picked.
+    await tester.tap(find.text('Landlocked').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Pan-Arab colours').last);
     await tester.pumpAndSettle();

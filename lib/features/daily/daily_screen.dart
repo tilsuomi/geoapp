@@ -9,6 +9,7 @@ import '../../core/text/format.dart';
 import '../../quiz/daily.dart';
 import '../../quiz/mode_spec.dart';
 import '../../ui/leaderboard_list.dart';
+import '../../ui/pixel.dart';
 import '../../ui/pressable.dart';
 import '../../ui/list_row.dart';
 import '../../ui/tab_page.dart';
@@ -87,7 +88,7 @@ class DailyScreen extends StatelessWidget {
                     return Container(
                       padding: const EdgeInsets.symmetric(vertical: Space.m),
                       decoration: BoxDecoration(
-                        border: Border(bottom: BorderSide(color: p.separator, width: 0.5)),
+                        border: Border(bottom: BorderSide(color: p.separator, width: 2)),
                       ),
                       child: Row(
                         children: [
@@ -147,9 +148,6 @@ class DailyCard extends StatelessWidget {
         final result = scope.stats.daily(today);
         final unfinished = result == null && scope.stats.dailyStarted == today;
         final open = result == null && !unfinished;
-        // Filled blue only on the Daily page; on Home it sits under the
-        // Start here or Continue card, which keeps the one loud block.
-        final loud = open && expanded;
         final streak = scope.stats.dailyStreak(today);
         final (title, detail) = switch (result) {
           final r? => ('${r.score} / ${r.total} in ${formatDuration(r.elapsed)}', 'Back tomorrow for a new one'),
@@ -161,88 +159,110 @@ class DailyCard extends StatelessWidget {
                 : 'Easy to hard. One try a day',
           ),
         };
-        return Pressable(
-          // From Home, the card opens the Daily page, which explains the one
-          // try before starting it; a stray tap on Home never spends it.
-          onTap: !expanded
-              ? () => context.push('/daily')
-              : open
-              ? () => context.push(quizLocation(quizKey(QuizMode.daily, today)))
-              : null,
-          semanticLabel: open && expanded ? 'Play today’s Daily Geotopia' : 'Daily Geotopia: $title',
-          child: Container(
-            padding: const EdgeInsets.all(Space.xl),
-            decoration: BoxDecoration(
-              color: loud ? p.accent : p.surface,
-              borderRadius: BorderRadius.circular(Radii.panel),
-              border: loud ? null : Border.all(color: p.separator, width: 0.5),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+        final go = !expanded
+            ? () => context.push('/daily')
+            : open
+            ? () => context.push(quizLocation(quizKey(QuizMode.daily, today)))
+            : null;
+        const navy = Color(0xFF062C68);
+        final dim = Colors.white.withValues(alpha: 0.82);
+        // The level sign: always navy with a gold frame, the one place gold
+        // frames anything, in both light and dark.
+        return Semantics(
+          container: true,
+          child: Pressable(
+            // From Home, the sign opens the Daily page, which explains the one
+            // try before starting it; a stray tap on Home never spends it.
+            onTap: go,
+            semanticLabel: open && expanded ? 'Play today’s Daily Geotopia' : 'Daily Geotopia: $title',
+            child: Container(
+              padding: const EdgeInsets.all(Space.xl),
+              decoration: pixelPanel(p, color: navy, frame: p.gold, width: Px.frame + 1),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
                     children: [
-                      Text(
-                        expanded ? 'Today' : 'Daily Geotopia · ${formatDay(today, year: false)}',
-                        style: TextStyles.footnote.copyWith(
-                          color: loud ? p.onAccent.withValues(alpha: 0.75) : p.secondaryLabel,
-                          fontWeight: FontWeight.w600,
+                      Expanded(
+                        child: Text(
+                          'Today · ${formatDay(today, year: false)}'.toUpperCase(),
+                          style: TextStyles.legend.copyWith(color: p.gold),
                         ),
                       ),
-                      const SizedBox(height: Space.xs),
-                      Text(title, style: TextStyles.title2.copyWith(color: loud ? p.onAccent : p.label)),
-                      const SizedBox(height: 2),
-                      Text(
-                        detail,
-                        style: TextStyles.callout.copyWith(
-                          color: loud ? p.onAccent.withValues(alpha: 0.75) : p.secondaryLabel,
+                      if (streak > 0) ...[
+                        PixelIcon(PixelGlyph.fire, size: 16, color: p.gold),
+                        const SizedBox(width: Space.xs),
+                        Text(
+                          '$streak DAY${streak == 1 ? '' : 'S'}',
+                          style: TextStyles.legend.copyWith(color: p.gold),
                         ),
-                      ),
+                      ],
                     ],
                   ),
-                ),
-                if (streak > 0) ...[
-                  const SizedBox(width: Space.l),
-                  Column(
-                    children: [
-                      Icon(
-                        Icons.local_fire_department_rounded,
-                        size: 22,
-                        color: loud ? p.onAccent : p.accent,
-                      ),
-                      Text(
-                        '$streak',
-                        style: TextStyles.numeric.copyWith(
-                          color: loud ? p.onAccent : p.label,
-                          fontSize: 17,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
+                  const SizedBox(height: Space.m),
+                  PixelTitle(
+                    expanded || result != null || unfinished ? title : 'Daily Geotopia',
+                    style: TextStyles.title.copyWith(color: Colors.white),
                   ),
-                ],
-                if (open || !expanded) ...[
-                  const SizedBox(width: Space.m),
-                  if (open && !expanded)
-                    Container(
-                      width: 40,
-                      height: 40,
-                      decoration: BoxDecoration(color: p.accent, shape: BoxShape.circle),
-                      child: Icon(Icons.play_arrow_rounded, size: 24, color: p.onAccent),
-                    )
-                  else
-                    Icon(
-                      open ? Icons.play_arrow_rounded : Icons.chevron_right_rounded,
-                      size: 28,
-                      color: loud ? p.onAccent : p.tertiaryLabel,
+                  const SizedBox(height: Space.s),
+                  Text(
+                    expanded || result != null || unfinished ? detail : '$title. $detail.',
+                    style: TextStyles.callout.copyWith(color: dim),
+                  ),
+                  const SizedBox(height: Space.l),
+                  const _Route(),
+                  if (go != null) ...[
+                    const SizedBox(height: Space.l),
+                    PixelButton(
+                      label: !expanded && !open ? 'See the board' : 'Play today',
+                      icon: !expanded && !open ? null : PixelGlyph.play,
+                      kind: open ? PixelButtonKind.gold : PixelButtonKind.secondary,
+                      onTap: go,
+                      semanticLabel: open && expanded ? 'Play today’s Daily Geotopia' : null,
                     ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         );
       },
+    );
+  }
+}
+
+/// The fifteen stops, easy to hard, as pixel squares in each level's colour.
+class _Route extends StatelessWidget {
+  const _Route();
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    return Semantics(
+      label: '5 easy, 5 medium, 5 hard',
+      excludeSemantics: true,
+      child: LayoutBuilder(
+        builder: (context, c) {
+          // Squares up to 20 px, shrinking to fit a narrow card.
+          const gaps = 12 * Space.xs + 2 * Space.m;
+          final size = ((c.maxWidth - gaps) / 15).clamp(8.0, 20.0).floorToDouble();
+          return Row(
+            children: [
+              for (var i = 0; i < 15; i++) ...[
+                if (i > 0) SizedBox(width: i % 5 == 0 ? Space.m : Space.xs),
+                Container(
+                  width: size,
+                  height: size,
+                  decoration: BoxDecoration(
+                    color: switch (i ~/ 5) { 0 => p.correct, 1 => p.accent, _ => p.wrong },
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.85), width: 2),
+                  ),
+                ),
+              ],
+            ],
+          );
+        },
+      ),
     );
   }
 }
@@ -294,7 +314,7 @@ class _Figure extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(value, style: TextStyles.title.copyWith(color: p.label)),
-          Text(label, style: TextStyles.footnote.copyWith(color: p.secondaryLabel)),
+          Text(label.toUpperCase(), style: TextStyles.legend.copyWith(color: p.secondaryLabel)),
         ],
       ),
     );

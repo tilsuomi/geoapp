@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app.dart';
+import '../../ui/pixel.dart';
 import '../../app/theme/tokens.dart';
 import '../../core/data/leaderboard.dart';
 import '../../core/data/stats_store.dart';
@@ -76,12 +77,13 @@ class StatsScreen extends StatelessWidget {
                     onTap: () => context.push('/daily'),
                   ),
                 ),
-                const SliverToBoxAdapter(child: SizedBox(height: Space.s)),
+                const SliverToBoxAdapter(child: SizedBox(height: Space.m + Px.lift)),
               ],
-              SliverList.separated(
-                itemCount: played.length,
-                separatorBuilder: (_, _) => const SizedBox(height: Space.s),
-                itemBuilder: (context, i) {
+              SliverToBoxAdapter(
+                child: TileGrid(
+                  children: [
+                for (var i = 0; i < played.length; i++)
+                  Builder(builder: (context) {
                   final (key, plays) = (
                     played.keys.elementAt(i),
                     played.values.elementAt(i),
@@ -99,7 +101,9 @@ class StatsScreen extends StatelessWidget {
                     ].join(' · '),
                     onTap: () => _showBoard(context, key),
                   );
-                },
+                }),
+                  ],
+                ),
               ),
             ],
             if (missed.isNotEmpty) ...[
@@ -107,17 +111,22 @@ class StatsScreen extends StatelessWidget {
               const SliverToBoxAdapter(
                 child: SectionLabel('Missed most often'),
               ),
-              SliverList.builder(
+              SliverGrid.builder(
+                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                  maxCrossAxisExtent: 400,
+                  mainAxisExtent: 56,
+                  crossAxisSpacing: Space.xl,
+                ),
                 itemCount: missed.length,
                 itemBuilder: (context, i) {
                   final (id, count) = missed[i];
                   final c = scope.place(id);
                   if (c == null) return const SizedBox.shrink();
                   return Container(
-                    padding: const EdgeInsets.symmetric(vertical: Space.m),
+                    alignment: Alignment.center,
                     decoration: BoxDecoration(
                       border: Border(
-                        bottom: BorderSide(color: p.separator, width: 0.5),
+                        bottom: BorderSide(color: p.separator, width: 2),
                       ),
                     ),
                     child: Row(
@@ -128,8 +137,7 @@ class StatsScreen extends StatelessWidget {
                             child: FlagImage(
                               c,
                               height: 28,
-                              width: 44,
-                              radius: 3,
+                              width: 44
                             ),
                           ),
                         ),
@@ -200,6 +208,7 @@ Future<void> _showBoard(BuildContext context, QuizKey key) async {
     context: context,
     isScrollControlled: true,
     backgroundColor: Palette.of(context).background,
+    shape: PixelBorder(side: BorderSide(color: Palette.of(context).frame, width: Px.frame)),
     builder: (sheet) =>
         _BoardSheet(quiz: key, title: board.title, entries: entries),
   );
@@ -264,24 +273,13 @@ class _BoardSheet extends StatelessWidget {
                 style: TextStyles.footnote.copyWith(color: p.tertiaryLabel),
               ),
               const SizedBox(height: Space.l),
-              Pressable(
+              PixelButton(
+                label: 'Play',
+                icon: PixelGlyph.play,
                 onTap: () {
                   Navigator.of(context).pop();
                   context.push(quizLocation(quiz));
                 },
-                semanticLabel: 'Play',
-                child: Container(
-                  height: 50,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: p.accent,
-                    borderRadius: BorderRadius.circular(Radii.row),
-                  ),
-                  child: Text(
-                    'Play',
-                    style: TextStyles.bodyStrong.copyWith(color: p.onAccent),
-                  ),
-                ),
               ),
             ],
           ),

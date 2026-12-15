@@ -18,6 +18,7 @@ import '../../ui/announce.dart';
 import '../../ui/confirm_dialog.dart';
 import '../../ui/flag_image.dart';
 import '../../ui/progress_line.dart';
+import '../../ui/pixel.dart';
 import '../../ui/pressable.dart';
 import '../../ui/round_button.dart';
 import '../flags/flag_quiz_screen.dart' show formatDuration;
@@ -112,7 +113,7 @@ class _MapQuizScreenState extends State<MapQuizScreen>
         context,
         widget.flags ? 'Correct, ${_session.current.target.name}' : 'Correct',
       );
-      setState(() => _paint({target: p.correct.withValues(alpha: 0.6)}));
+      setState(() => _paint({target: Color.alphaBlend(p.correct.withValues(alpha: 0.6), p.mapLand)}));
       // Long enough to read the country's name when the prompt was a flag.
       _advance = Timer(Duration(milliseconds: widget.flags ? 900 : 250), _next);
     } else {
@@ -121,7 +122,7 @@ class _MapQuizScreenState extends State<MapQuizScreen>
       announce(context, 'Wrong, that’s ${_nameOf(picked)}');
       setState(() {
         _wrongTap = shape.id;
-        _paint({target: p.wrong.withValues(alpha: 0.75)});
+        _paint({target: Color.alphaBlend(p.wrong.withValues(alpha: 0.75), p.mapLand)});
       });
       _advance = Timer(Timing.revealWrong, _next);
     }
@@ -196,7 +197,7 @@ class _MapQuizScreenState extends State<MapQuizScreen>
                     key: _mapKey,
                     map: map,
                     focus: focus,
-                    fills: {..._fills, ?wrong: p.wrong.withValues(alpha: 0.35)},
+                    fills: {..._fills, ?wrong: Color.alphaBlend(p.wrong.withValues(alpha: 0.35), p.mapLand)},
                     fresh: _fresh,
                     fade: _fade,
                     onTap: _onTap,
@@ -234,7 +235,7 @@ class _MapQuizScreenState extends State<MapQuizScreen>
                 right: Space.l,
                 bottom: MediaQuery.paddingOf(context).bottom + Space.l,
                 child: RoundButton(
-                  icon: Icons.center_focus_weak_rounded,
+                  icon: PixelGlyph.recentre,
                   label: 'Reset view',
                   onTap: () => _mapKey.currentState?.fit(),
                 ),
@@ -306,17 +307,7 @@ class _PromptBarState extends State<_PromptBar> {
         : (result.correct ? p.correct : p.wrong);
     return Container(
       padding: const EdgeInsets.fromLTRB(Space.s, Space.s, Space.l, Space.s),
-      decoration: BoxDecoration(
-        color: p.surface,
-        borderRadius: BorderRadius.circular(Radii.panel),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.10),
-            blurRadius: 24,
-            offset: const Offset(0, 8),
-          ),
-        ],
-      ),
+      decoration: pixelPanel(p),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -328,11 +319,7 @@ class _PromptBarState extends State<_PromptBar> {
                 pressedScale: 0.9,
                 child: SizedBox.square(
                   dimension: 44,
-                  child: Icon(
-                    Icons.close_rounded,
-                    size: 22,
-                    color: p.secondaryLabel,
-                  ),
+                  child: Center(child: PixelIcon(PixelGlyph.cross, size: 20, color: p.label)),
                 ),
               ),
               const SizedBox(width: Space.xs),
@@ -345,10 +332,7 @@ class _PromptBarState extends State<_PromptBar> {
                       label,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyles.footnote.copyWith(
-                        color: labelColor,
-                        fontWeight: FontWeight.w600,
-                      ),
+                      style: TextStyles.legend.copyWith(color: labelColor),
                     ),
                     AnimatedSwitcher(
                       duration: Timing.fade,
@@ -365,8 +349,7 @@ class _PromptBarState extends State<_PromptBar> {
                                 child: FlagImage(
                                   s.current.target,
                                   height: 56,
-                                  width: 110,
-                                  radius: 3,
+                                  width: 110
                                 ),
                               ),
                             )
@@ -390,16 +373,13 @@ class _PromptBarState extends State<_PromptBar> {
                 children: [
                   Text(
                     '${s.index + 1} / ${s.questions.length}',
-                    style: TextStyles.numeric.copyWith(
-                      color: p.label,
-                      fontSize: 15,
-                    ),
+                    style: TextStyles.legend.copyWith(color: p.label, fontSize: 14),
                   ),
                   Text(
                     formatDuration(s.elapsed),
-                    style: TextStyles.numeric.copyWith(
+                    style: TextStyles.legend.copyWith(
                       color: p.secondaryLabel,
-                      fontSize: 13,
+                      fontFeatures: const [FontFeature.tabularFigures()],
                     ),
                   ),
                 ],
@@ -410,7 +390,7 @@ class _PromptBarState extends State<_PromptBar> {
             padding: const EdgeInsets.fromLTRB(Space.s, Space.xs, 0, Space.xs),
             child: ProgressLine(
               value: (s.index + (result == null ? 0 : 1)) / s.questions.length,
-              height: 3,
+              height: 12,
             ),
           ),
         ],

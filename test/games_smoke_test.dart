@@ -52,7 +52,7 @@ void main() {
 
   testWidgets('the Daily: 15 questions once, then today’s result and no second try', (tester) async {
     final stats = await _app(tester);
-    await _open(tester, 'Today’s 15 questions');
+    await _open(tester, 'Play today');
     expect(find.text('Daily Geotopia'), findsWidgets);
     await tester.tap(find.text('Today’s 15 questions'));
     await tester.pumpAndSettle();

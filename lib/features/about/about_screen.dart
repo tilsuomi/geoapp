@@ -56,9 +56,10 @@ class AboutScreen extends StatelessWidget {
       'wikipedia.org',
     ),
     (
-      'Typeface',
-      'Newsreader, by Production Type, under the SIL Open Font License 1.1.',
-      'github.com/productiontype/Newsreader',
+      'Typefaces',
+      'Pixelify Sans by Stefie Justprince, Silkscreen by Jason Kottke, and Rubik by Hubert and Fischer, '
+          'all under the SIL Open Font License 1.1.',
+      'github.com/eifetx/Pixelify-Sans · github.com/googlefonts/silkscreen · github.com/googlefonts/rubik',
     ),
   ];
 
@@ -88,7 +89,7 @@ class AboutScreen extends StatelessWidget {
               return Container(
                 padding: const EdgeInsets.symmetric(vertical: Space.m),
                 decoration: BoxDecoration(
-                  border: Border(bottom: BorderSide(color: p.separator, width: 0.5)),
+                  border: Border(bottom: BorderSide(color: p.separator, width: 2)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -118,9 +119,15 @@ class AboutScreen extends StatelessWidget {
   }
 }
 
-/// Adds the bundled font's licence to the open-source licences page.
+/// Adds the bundled fonts' licences to the open-source licences page.
 void registerFontLicence() {
   LicenseRegistry.addLicense(() async* {
-    yield LicenseEntryWithLineBreaks(['Newsreader'], await rootBundle.loadString('assets/fonts/Newsreader-OFL.txt'));
+    for (final (name, file) in [
+      ('Pixelify Sans', 'PixelifySans'),
+      ('Silkscreen', 'Silkscreen'),
+      ('Rubik', 'Rubik'),
+    ]) {
+      yield LicenseEntryWithLineBreaks([name], await rootBundle.loadString('assets/fonts/$file-OFL.txt'));
+    }
   });
 }

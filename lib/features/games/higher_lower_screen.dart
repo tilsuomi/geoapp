@@ -17,6 +17,7 @@ import '../../ui/announce.dart';
 import '../../ui/confirm_dialog.dart';
 import '../../ui/flag_image.dart';
 import '../../ui/leaderboard_list.dart';
+import '../../ui/pixel.dart';
 import '../../ui/pressable.dart';
 import '../flags/flag_quiz_screen.dart' show formatDuration;
 
@@ -162,7 +163,7 @@ class _HigherLowerScreenState extends State<HigherLowerScreen> {
   Widget build(BuildContext context) {
     final p = Palette.of(context);
     return Scaffold(
-      body: SafeArea(
+      body: SkyBackdrop(seed: 3, child: SafeArea(
         child: CallbackShortcuts(
           bindings: {
             const SingleActivator(LogicalKeyboardKey.escape): _leave,
@@ -189,7 +190,7 @@ class _HigherLowerScreenState extends State<HigherLowerScreen> {
             ),
           ),
         ),
-      ),
+      )),
     );
   }
 
@@ -201,18 +202,24 @@ class _HigherLowerScreenState extends State<HigherLowerScreen> {
           onTap: _leave,
           semanticLabel: 'Close game',
           pressedScale: 0.9,
-          child: SizedBox.square(dimension: 44, child: Icon(Icons.close_rounded, size: 24, color: p.secondaryLabel)),
+          child: Container(
+            width: 36,
+            height: 36,
+            alignment: Alignment.center,
+            decoration: pixelPanel(p, steps: 1, raised: false),
+            child: PixelIcon(PixelGlyph.cross, size: 18, color: p.label),
+          ),
         ),
         const SizedBox(width: Space.s),
         Expanded(
-          child: Text(widget.mode.title, style: TextStyles.callout.copyWith(color: p.secondaryLabel)),
+          child: Text(widget.mode.title, style: TextStyles.legend.copyWith(color: p.label)),
         ),
         Semantics(
           label: 'Streak $_streak',
           excludeSemantics: true,
           child: Row(
             children: [
-              Icon(Icons.local_fire_department_rounded, size: 20, color: _streak > 0 ? p.accent : p.tertiaryLabel),
+              PixelIcon(PixelGlyph.fire, size: 20, color: _streak > 0 ? p.gold : p.tertiaryLabel),
               const SizedBox(width: Space.xs),
               Text(
                 '$_streak',
@@ -278,7 +285,7 @@ class _HigherLowerScreenState extends State<HigherLowerScreen> {
             Expanded(
               child: _Choice(
                 label: _cmp.more,
-                icon: Icons.arrow_upward_rounded,
+                icon: PixelGlyph.up,
                 state: !answered ? null : (_guess! ? right : null),
                 dimmed: answered && !_guess!,
                 onTap: () => _answer(true),
@@ -288,7 +295,7 @@ class _HigherLowerScreenState extends State<HigherLowerScreen> {
             Expanded(
               child: _Choice(
                 label: _cmp.fewer,
-                icon: Icons.arrow_downward_rounded,
+                icon: PixelGlyph.downArrow,
                 state: !answered ? null : (!_guess! ? right : null),
                 dimmed: answered && _guess!,
                 onTap: () => _answer(false),
@@ -318,7 +325,7 @@ class _HigherLowerScreenState extends State<HigherLowerScreen> {
           crossAxisAlignment: CrossAxisAlignment.baseline,
           textBaseline: TextBaseline.alphabetic,
           children: [
-            Text('$_streak', style: TextStyles.score.copyWith(color: p.label)),
+            PixelTitle('$_streak', style: TextStyles.score.copyWith(color: Colors.white)),
             Text(' in a row', style: TextStyles.title2.copyWith(color: p.tertiaryLabel)),
           ],
         ),
@@ -346,11 +353,11 @@ class _HigherLowerScreenState extends State<HigherLowerScreen> {
         Row(
           children: [
             Expanded(
-              child: _Button(label: 'Done', onTap: () => context.pop(), primary: false),
+              child: PixelButton(label: 'Done', onTap: () => context.pop(), kind: PixelButtonKind.secondary),
             ),
             const SizedBox(width: Space.m),
             Expanded(
-              child: _Button(label: 'Play again', onTap: () => setState(_restart), primary: true),
+              child: PixelButton(label: 'Play again', onTap: () => setState(_restart)),
             ),
           ],
         ),
@@ -376,14 +383,10 @@ class _Card extends StatelessWidget {
     final v = value;
     return Container(
       padding: const EdgeInsets.all(Space.l),
-      decoration: BoxDecoration(
-        color: p.surface,
-        borderRadius: BorderRadius.circular(Radii.panel),
-        border: Border.all(color: p.separator, width: 0.5),
-      ),
+      decoration: pixelPanel(p),
       child: Row(
         children: [
-          FlagImage(country, height: 56, width: 84, radius: 4),
+          FlagImage(country, height: 56, width: 84),
           const SizedBox(width: Space.l),
           Expanded(
             child: Column(
@@ -424,7 +427,7 @@ class _Choice extends StatelessWidget {
   });
 
   final String label;
-  final IconData icon;
+  final PixelGlyph icon;
 
   /// The option not picked, once answered.
   final bool dimmed;
@@ -437,8 +440,8 @@ class _Choice extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = Palette.of(context);
     final (bg, fg) = switch (state) {
-      true => (p.correct, Colors.white),
-      false => (p.wrong, Colors.white),
+      true => (p.correct, p.onCorrect),
+      false => (p.wrong, p.onWrong),
       null when dimmed => (p.surface, p.tertiaryLabel),
       null => (p.accent, p.onAccent),
     };
@@ -448,41 +451,15 @@ class _Choice extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
         height: 56,
-        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(Radii.row)),
+        decoration: pixelPanel(p, color: bg, frame: dimmed ? p.separator : p.frame, raised: state == null && !dimmed),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, size: 20, color: fg),
+            PixelIcon(icon, size: 20, color: fg),
             const SizedBox(width: Space.s),
-            Text(label, style: TextStyles.bodyStrong.copyWith(color: fg)),
+            Text(label, style: TextStyles.button.copyWith(color: fg)),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _Button extends StatelessWidget {
-  const _Button({required this.label, required this.onTap, required this.primary});
-
-  final String label;
-  final VoidCallback onTap;
-  final bool primary;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = Palette.of(context);
-    return Pressable(
-      onTap: onTap,
-      semanticLabel: label,
-      child: Container(
-        height: 50,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: primary ? p.accent : p.surface,
-          borderRadius: BorderRadius.circular(Radii.row),
-        ),
-        child: Text(label, style: TextStyles.bodyStrong.copyWith(color: primary ? p.onAccent : p.label)),
       ),
     );
   }

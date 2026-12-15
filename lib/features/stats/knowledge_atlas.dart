@@ -4,6 +4,7 @@ import '../../app/app.dart';
 import '../../app/theme/tokens.dart';
 import '../../core/data/country.dart';
 import '../../quiz/mode_spec.dart';
+import '../../ui/pixel.dart';
 import '../../ui/segmented.dart';
 import '../maps/map_view.dart';
 
@@ -53,8 +54,7 @@ class _KnowledgeAtlasState extends State<KnowledgeAtlas> {
               onChanged: (t) => setState(() => _tab = t),
             ),
             const SizedBox(height: Space.m),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(Radii.panel),
+            PixelFrame(
               child: AspectRatio(
                 aspectRatio: map.worldFrame.width / map.worldFrame.height,
                 child: MapView(
@@ -65,8 +65,8 @@ class _KnowledgeAtlasState extends State<KnowledgeAtlas> {
                   fills: {
                     for (final e in known.entries)
                       e.key: e.value
-                          ? p.correct.withValues(alpha: 0.55)
-                          : p.wrong.withValues(alpha: 0.45),
+                          ? Color.alphaBlend(p.correct.withValues(alpha: 0.85), p.mapLand)
+                          : Color.alphaBlend(p.wrong.withValues(alpha: 0.8), p.mapLand),
                   },
                   nameOf: (id) {
                     final name = scope.countries
@@ -77,17 +77,17 @@ class _KnowledgeAtlasState extends State<KnowledgeAtlas> {
                 ),
               ),
             ),
-            const SizedBox(height: Space.m),
+            const SizedBox(height: Space.m + Px.lift),
             Wrap(
               spacing: Space.l,
               runSpacing: Space.xs,
               children: [
                 _Key(
-                  color: p.correct.withValues(alpha: 0.55),
+                  color: Color.alphaBlend(p.correct.withValues(alpha: 0.85), p.mapLand),
                   label: '$right known',
                 ),
                 _Key(
-                  color: p.wrong.withValues(alpha: 0.45),
+                  color: Color.alphaBlend(p.wrong.withValues(alpha: 0.8), p.mapLand),
                   label: '$wrong to review',
                 ),
                 _Key(
@@ -136,8 +136,7 @@ class _Key extends StatelessWidget {
           height: 12,
           decoration: BoxDecoration(
             color: color,
-            borderRadius: BorderRadius.circular(3),
-            border: Border.all(color: p.mapBorder, width: 0.5),
+            border: Border.all(color: p.frame, width: 2),
           ),
         ),
         const SizedBox(width: Space.xs + 2),
@@ -179,10 +178,9 @@ class _ContinentRow extends StatelessWidget {
               ),
             ),
             Expanded(
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(2),
+              child: ClipRect(
                 child: SizedBox(
-                  height: 4,
+                  height: 8,
                   child: Stack(
                     fit: StackFit.expand,
                     children: [

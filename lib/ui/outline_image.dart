@@ -1,7 +1,9 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../app/theme/tokens.dart';
 import '../core/data/world_map.dart';
 
 /// One country's or state's outline, alone, scaled to fill the box. Islands
@@ -48,23 +50,40 @@ class _OutlinePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (size.isEmpty) return;
+    // Drawn as pixel art on the same grid as the maps: hard edges at one
+    // canvas pixel per map pixel, then scaled up without smoothing.
+    const px = Px.map;
+    final w = (size.width / px).ceil();
+    final h = (size.height / px).ceil();
     final f = OutlineImage.frameOf(shape, crop: crop);
     final s = math.min(size.width / f.width, size.height / f.height);
-    canvas
-      ..clipRect(Offset.zero & size)
+    final recorder = ui.PictureRecorder();
+    Canvas(recorder)
+      ..scale(1 / px)
       ..translate(size.width / 2, size.height / 2)
       ..scale(s)
       ..translate(-f.center.dx, -f.center.dy)
-      ..drawPath(shape.detail, Paint()..color = color)
-      // A hairline outline keeps islands a few pixels wide visible.
+      ..drawPath(shape.detail, Paint()..color = color..isAntiAlias = false)
+      // A one-pixel outline keeps islands a few pixels wide visible.
       ..drawPath(
         shape.detail,
         Paint()
+          ..isAntiAlias = false
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.5 / s
-          ..strokeJoin = StrokeJoin.round
+          ..strokeWidth = px / s
           ..color = color,
       );
+    final picture = recorder.endRecording();
+    final image = picture.toImageSync(w, h);
+    canvas.drawImageRect(
+      image,
+      Rect.fromLTWH(0, 0, w.toDouble(), h.toDouble()),
+      Rect.fromLTWH(0, 0, w * px, h * px),
+      Paint()..filterQuality = FilterQuality.none,
+    );
+    image.dispose();
+    picture.dispose();
   }
 
   @override

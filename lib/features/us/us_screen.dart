@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app.dart';
+import '../../ui/pixel.dart';
 import '../../app/theme/tokens.dart';
 import '../../core/data/atlas.dart';
 import '../../quiz/mode_spec.dart';
@@ -40,17 +41,17 @@ class _UsScreenState extends State<UsScreen> {
         if (SearchField.matches(_query, [s.name, ...s.capitalAliases])) s,
     ];
 
-    Widget modes(QuizTab tab) => SliverList.separated(
-      itemCount: QuizMode.of(tab).length,
-      separatorBuilder: (_, _) => const SizedBox(height: Space.s),
-      itemBuilder: (context, i) {
-        final mode = QuizMode.of(tab)[i];
-        return ListRow(
-          title: mode.title,
-          subtitle: mode.subtitleFor(AtlasId.us),
-          onTap: () => context.push(quizLocation(scope.quiz(mode, _region, AtlasId.us))),
-        );
-      },
+    Widget modes(QuizTab tab) => SliverToBoxAdapter(
+      child: TileGrid(
+        children: [
+          for (final mode in QuizMode.of(tab))
+            ListRow(
+              title: mode.title,
+              subtitle: mode.subtitleFor(AtlasId.us),
+              onTap: () => context.push(quizLocation(scope.quiz(mode, _region, AtlasId.us))),
+            ),
+        ],
+      ),
     );
 
     return Scaffold(
@@ -68,8 +69,7 @@ class _UsScreenState extends State<UsScreen> {
           ),
           const SliverToBoxAdapter(child: SizedBox(height: Space.l)),
           SliverToBoxAdapter(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(Radii.panel),
+            child: PixelFrame(
               child: AspectRatio(
                 aspectRatio: 16 / 10,
                 child: ListenableBuilder(
@@ -132,7 +132,7 @@ class _UsScreenState extends State<UsScreen> {
               return Container(
                 padding: const EdgeInsets.symmetric(vertical: Space.s + 2),
                 decoration: BoxDecoration(
-                  border: Border(bottom: BorderSide(color: p.separator, width: 0.5)),
+                  border: Border(bottom: BorderSide(color: p.separator, width: 2)),
                 ),
                 child: Row(
                   children: [
@@ -140,7 +140,7 @@ class _UsScreenState extends State<UsScreen> {
                       width: 56,
                       child: Align(
                         alignment: Alignment.centerLeft,
-                        child: FlagImage(s, height: 32, width: 56, radius: 3),
+                        child: FlagImage(s, height: 32, width: 56),
                       ),
                     ),
                     const SizedBox(width: Space.m),

@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app.dart';
+import '../../ui/pixel.dart';
 import '../../app/theme/tokens.dart';
 import '../../ui/list_row.dart';
 import '../../ui/segmented.dart';
@@ -96,11 +97,7 @@ class _SwitchRow extends StatelessWidget {
             Space.m,
             Space.m,
           ),
-          decoration: BoxDecoration(
-            color: p.surface,
-            borderRadius: BorderRadius.circular(Radii.row),
-            border: Border.all(color: p.separator, width: 0.5),
-          ),
+          decoration: pixelPanel(p),
           child: Row(
             children: [
               Expanded(
@@ -122,11 +119,7 @@ class _SwitchRow extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: Space.m),
-              Switch.adaptive(
-                value: value,
-                onChanged: onChanged,
-                activeTrackColor: p.accent,
-              ),
+              PixelSwitch(value: value, onChanged: onChanged),
             ],
           ),
         ),

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app/theme/tokens.dart';
 import '../core/data/country.dart';
+import 'pixel.dart';
 import 'pressable.dart';
 
 /// "All" plus one chip per continent (or per [options]). [selected] null
@@ -66,14 +67,14 @@ class RegionChips extends StatelessWidget {
       context: chip,
       position: RelativeRect.fromRect(rect.shift(const Offset(0, Space.xs)), Offset.zero & overlay.size),
       color: p.surface,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.control), side: BorderSide(color: p.separator, width: 0.5)),
+      shape: PixelBorder(side: BorderSide(color: p.frame, width: Px.frame)),
       items: [
         for (final e in more.entries)
           PopupMenuItem(
             value: e.key,
             child: Row(
               children: [
-                SizedBox(width: 24, child: e.key == selected ? Icon(Icons.check_rounded, size: 18, color: p.accent) : null),
+                SizedBox(width: 24, child: e.key == selected ? PixelIcon(PixelGlyph.check, size: 16, color: p.accent) : null),
                 Expanded(child: Text(e.key, style: TextStyles.body.copyWith(color: p.label))),
                 const SizedBox(width: Space.l),
                 Text('${e.value}', style: TextStyles.numeric.copyWith(color: p.tertiaryLabel, fontSize: 13)),
@@ -107,10 +108,13 @@ class _Chip extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 160),
         padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.s),
-        decoration: BoxDecoration(
+        decoration: pixelPanel(
+          p,
           color: selected ? p.accent : p.surface,
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: selected ? p.accent : p.separator, width: 0.5),
+          frame: selected ? p.frame : p.frame.withValues(alpha: 0.55),
+          raised: !selected,
+          steps: 1,
+          width: 2,
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -124,7 +128,7 @@ class _Chip extends StatelessWidget {
             ),
             if (menu) ...[
               const SizedBox(width: 2),
-              Icon(Icons.expand_more_rounded, size: 18, color: selected ? p.onAccent : p.secondaryLabel),
+              PixelIcon(PixelGlyph.down, size: 14, color: selected ? p.onAccent : p.secondaryLabel),
             ],
           ],
         ),

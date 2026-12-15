@@ -57,7 +57,7 @@ Hand-curated answer aliases live in `data/aliases.json`. Add only common or offi
 - Population: World Bank, SP.POP.TOTL, 2024 (CC BY 4.0); Wikidata for Taiwan and Vatican City. Flag fame: Wikimedia pageviews API (CC0).
 - Flags: [hampusborgos/country-flags](https://github.com/hampusborgos/country-flags), from Wikimedia Commons; the repo states national flags are public domain (use can still be restricted by national law).
 - Facts of the day: written for the app, each checked against Wikipedia (CC BY-SA 4.0).
-- Typeface: Newsreader (SIL Open Font License 1.1).
+- Typefaces: Pixelify Sans, Silkscreen and Rubik (SIL Open Font License 1.1).
 
 ## Layout
 

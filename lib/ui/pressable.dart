@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app/theme/motion.dart';
+import '../app/theme/tokens.dart';
+import 'pixel.dart';
 
 /// Tap target that sinks slightly on press and springs back. Transform only,
 /// so it never triggers layout. Keyboard-activatable with a visible focus ring.
@@ -66,10 +68,11 @@ class _PressableState extends State<Pressable> with SingleTickerProviderStateMix
             child: DecoratedBox(
               position: DecorationPosition.foreground,
               // Hover tints in place; the target never moves under the pointer.
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(14),
-                color: _hovered ? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.04) : null,
-                border: _focused ? Border.all(color: Theme.of(context).colorScheme.primary, width: 2) : null,
+              decoration: ShapeDecoration(
+                color: _hovered ? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.05) : null,
+                shape: PixelBorder(
+                  side: _focused ? BorderSide(color: Palette.of(context).accent, width: 3) : BorderSide.none,
+                ),
               ),
               child: widget.child,
             ),

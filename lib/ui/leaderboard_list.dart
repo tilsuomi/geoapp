@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app/theme/tokens.dart';
 import '../core/data/leaderboard.dart';
+import 'pixel.dart';
 import '../core/facts.dart' show ordinal;
 import '../features/flags/flag_quiz_screen.dart' show formatDuration;
 
@@ -19,12 +20,12 @@ class LeaderboardList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
-    return DecoratedBox(
-      decoration: BoxDecoration(color: p.surface, borderRadius: BorderRadius.circular(Radii.row)),
+    return Container(
+      decoration: pixelPanel(p),
       child: Column(
         children: [
           for (final (i, e) in entries.indexed) ...[
-            if (i > 0) Divider(height: 0.5, thickness: 0.5, indent: Space.l, color: p.separator),
+            if (i > 0) Divider(height: 2, thickness: 2, color: p.separator),
             Semantics(
               label:
                   '${ordinal(i + 1)}: ${_score(e)} in ${formatDuration(e.elapsed)}'
@@ -32,17 +33,14 @@ class LeaderboardList extends StatelessWidget {
               excludeSemantics: true,
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.m),
-                decoration: BoxDecoration(
-                  color: e.at == highlight ? p.accent.withValues(alpha: 0.10) : null,
-                  borderRadius: BorderRadius.circular(Radii.row),
-                ),
+                color: e.at == highlight ? p.gold.withValues(alpha: 0.35) : null,
                 child: Row(
                   children: [
                     SizedBox(
                       width: 28,
                       child: Text(
                         '${i + 1}',
-                        style: TextStyles.numeric.copyWith(color: p.secondaryLabel, fontSize: 15),
+                        style: TextStyles.legend.copyWith(color: i == 0 ? p.label : p.secondaryLabel, fontSize: 14),
                       ),
                     ),
                     Expanded(

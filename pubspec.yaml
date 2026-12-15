@@ -23,11 +23,23 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   fonts:
-    - family: Newsreader
+    - family: PixelifySans
       fonts:
-        - asset: assets/fonts/Newsreader.ttf
+        - asset: assets/fonts/PixelifySans.ttf
+    - family: Silkscreen
+      fonts:
+        - asset: assets/fonts/Silkscreen-Regular.ttf
+        - asset: assets/fonts/Silkscreen-Bold.ttf
+          weight: 700
+    - family: Rubik
+      fonts:
+        - asset: assets/fonts/Rubik.ttf
   assets:
     - assets/data/
+    - assets/brand/
+    - assets/fonts/PixelifySans-OFL.txt
+    - assets/fonts/Silkscreen-OFL.txt
+    - assets/fonts/Rubik-OFL.txt
     - path: assets/flags/
       transformers:
         - package: vector_graphics_compiler

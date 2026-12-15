@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app/theme/tokens.dart';
 import '../core/text/normalize.dart';
+import 'pixel.dart';
 
 /// Filter field for study lists. Matching ignores case, accents and
 /// punctuation, the same way quiz answers do.
@@ -21,11 +22,7 @@ class SearchField extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = Palette.of(context);
     return DecoratedBox(
-      decoration: BoxDecoration(
-        color: p.surface,
-        borderRadius: BorderRadius.circular(Radii.control),
-        border: Border.all(color: p.separator, width: 0.5),
-      ),
+      decoration: pixelPanel(p, raised: false),
       child: TextField(
         onChanged: onChanged,
         autocorrect: false,
@@ -33,7 +30,10 @@ class SearchField extends StatelessWidget {
         decoration: InputDecoration(
           hintText: hint,
           hintStyle: TextStyles.body.copyWith(color: p.tertiaryLabel),
-          prefixIcon: Icon(Icons.search_rounded, size: 20, color: p.secondaryLabel),
+          prefixIcon: Center(widthFactor: 1, child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Space.m),
+            child: PixelIcon(PixelGlyph.search, size: 18, color: p.secondaryLabel),
+          )),
           border: InputBorder.none,
           contentPadding: const EdgeInsets.symmetric(vertical: Space.m),
         ),

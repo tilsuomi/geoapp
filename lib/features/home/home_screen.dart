@@ -6,7 +6,9 @@ import '../../app/theme/motion.dart';
 import '../../app/theme/tokens.dart';
 import '../maps/map_view.dart';
 import '../../ui/list_row.dart';
+import '../../ui/pixel.dart';
 import '../../ui/pressable.dart';
+import '../../quiz/daily.dart';
 import '../../ui/tab_page.dart';
 import '../../core/data/atlas.dart';
 import '../../core/facts.dart';
@@ -23,159 +25,186 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final scope = AppScope.of(context);
     final countries = scope.countries;
+    final p = Palette.of(context);
+    final wide = MediaQuery.sizeOf(context).width >= 980;
+    final hasExtras = scope.extras.byId.isNotEmpty;
+
+    Widget row(String title, String subtitle, PixelGlyph icon, VoidCallback onTap) => ListRow(
+      title: title,
+      subtitle: subtitle,
+      leading: SizedBox(width: 32, child: PixelIcon(icon, size: 24, color: p.accent)),
+      onTap: onTap,
+    );
+
+    final practice = [
+      row('Maps', 'Find every country, continent by continent', PixelGlyph.pin, () => context.go('/maps')),
+      row('Flags', 'Multiple choice or typed, by continent', PixelGlyph.flag, () => context.go('/flags')),
+      row('Capitals', 'Type, pick or find every capital', PixelGlyph.city, () => context.go('/capitals')),
+      if (scope.us != null)
+        row('United States', 'The 50 states: map, flags and capitals', PixelGlyph.star, () => context.push('/us')),
+      if (hasExtras)
+        for (final mode in _games)
+          row(
+            mode.title,
+            mode.subtitle,
+            switch (mode) {
+              QuizMode.higherPopulation => PixelGlyph.people,
+              QuizMode.higherArea => PixelGlyph.ruler,
+              _ => PixelGlyph.play,
+            },
+            () => context.push(quizLocation(quizKey(mode, null))),
+          ),
+    ];
+
+    final continueCard = ValueListenableBuilder(
+      valueListenable: scope.lastPlayed,
+      // First launch: one clear place to begin instead of a menu.
+      builder: (context, last, _) => last == null
+          ? _ContinueCard(
+              label: 'Start here',
+              title: 'Flags of Europe',
+              detail: '20 flags, four options each',
+              continent: 'Europe',
+              onTap: () => context.push(quizLocation(quizKey(QuizMode.flagChoice, 'Europe'))),
+            )
+          : _ContinueCard(
+              label: 'Continue',
+              title: last.heading,
+              detail: last.detail.isEmpty ? 'Beat your best streak' : last.detail,
+              continent: last.continent,
+              atlas: last.atlas,
+              onTap: () => context.push(quizLocation(last)),
+            ),
+    );
+
+    // Wide: the Daily and the way back in side by side, then the atlas
+    // beside the fact, then every quiz in columns. Narrow: one column.
+    // Maps measure themselves with LayoutBuilder, so no IntrinsicHeight here.
+    Widget pair(Widget a, Widget b, {int flexA = 1, int flexB = 1}) => wide
+        ? Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(flex: flexA, child: a),
+              const SizedBox(width: Space.xl),
+              Expanded(flex: flexB, child: b),
+            ],
+          )
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [a, const SizedBox(height: Space.xl), b],
+          );
 
     return TabPage(
       atlas: const Offset(15, 45),
       title: 'Geotopia',
-      trailing: Pressable(
-        onTap: () => context.push('/settings'),
-        semanticLabel: 'Settings',
-        pressedScale: 0.9,
-        child: SizedBox.square(
-          dimension: 44,
-          child: Icon(
-            Icons.settings_outlined,
-            size: 24,
-            color: Palette.of(context).secondaryLabel,
-          ),
-        ),
-      ),
-      subtitle: '${countries.length} countries to learn',
+      loud: true,
+      trailing: wide
+          ? null
+          : Pressable(
+              onTap: () => context.push('/settings'),
+              semanticLabel: 'Settings',
+              pressedScale: 0.9,
+              child: Container(
+                width: 44,
+                height: 44,
+                alignment: Alignment.center,
+                decoration: pixelPanel(p, steps: 1),
+                child: PixelIcon(PixelGlyph.gear, size: 22, color: p.label),
+              ),
+            ),
+      header: _Hud(countries: countries.length),
       slivers: [
         SliverToBoxAdapter(
-          child: ValueListenableBuilder(
-            valueListenable: scope.lastPlayed,
-            builder: (context, last, _) => Padding(
-              padding: const EdgeInsets.only(bottom: Space.xl),
-              // First launch: one clear place to begin instead of a menu.
-              child: last == null
-                  ? _ContinueCard(
-                      label: 'Start here',
-                      title: 'Flags of Europe',
-                      detail: '20 flags, four options each',
-                      continent: 'Europe',
-                      onTap: () => context.push(
-                        quizLocation(quizKey(QuizMode.flagChoice, 'Europe')),
-                      ),
-                    )
-                  : _ContinueCard(
-                      label: 'Continue',
-                      title: last.heading,
-                      detail: last.detail.isEmpty
-                          ? 'Beat your best streak'
-                          : last.detail,
-                      continent: last.continent,
-                      atlas: last.atlas,
-                      onTap: () => context.push(quizLocation(last)),
-                    ),
+          child: hasExtras
+              ? pair(const DailyCard(), continueCard, flexA: 3, flexB: 2)
+              : continueCard,
+        ),
+        const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
+        SliverToBoxAdapter(
+          child: pair(
+            const Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [SectionLabel('Your atlas'), KnowledgeAtlas()],
             ),
+            hasExtras
+                ? const Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [SectionLabel('Fact of the day'), _FactCard()],
+                  )
+                : const SizedBox.shrink(),
+            flexA: 3,
+            flexB: 2,
           ),
         ),
-        if (scope.extras.byId.isNotEmpty) ...[
-          const SliverToBoxAdapter(child: DailyCard()),
-          const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
-          const SliverToBoxAdapter(child: SectionLabel('Fact of the day')),
-          const SliverToBoxAdapter(child: _FactCard()),
-          const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
-        ],
-        const SliverToBoxAdapter(child: SectionLabel('Your atlas')),
-        const SliverToBoxAdapter(child: KnowledgeAtlas()),
         const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
         const SliverToBoxAdapter(child: SectionLabel('Practice')),
-        SliverToBoxAdapter(
-          child: ListRow(
-            title: 'Maps',
-            subtitle: 'Find every country, continent by continent',
-            leading: SizedBox(
-              width: 36,
-              child: Icon(
-                Icons.map_rounded,
-                size: 24,
-                color: Palette.of(context).accent,
-              ),
-            ),
-            onTap: () => context.go('/maps'),
-          ),
-        ),
-        const SliverToBoxAdapter(child: SizedBox(height: Space.s)),
-        SliverToBoxAdapter(
-          child: ListRow(
-            title: 'Flags',
-            subtitle: 'Multiple choice or typed, by continent',
-            leading: SizedBox(
-              width: 36,
-              child: Icon(
-                Icons.flag_rounded,
-                size: 24,
-                color: Palette.of(context).accent,
-              ),
-            ),
-            onTap: () => context.go('/flags'),
-          ),
-        ),
-        const SliverToBoxAdapter(child: SizedBox(height: Space.s)),
-        SliverToBoxAdapter(
-          child: ListRow(
-            title: 'Capitals',
-            subtitle: 'Type, pick or find every capital',
-            leading: SizedBox(
-              width: 36,
-              child: Icon(
-                Icons.location_city_rounded,
-                size: 24,
-                color: Palette.of(context).accent,
-              ),
-            ),
-            onTap: () => context.go('/capitals'),
-          ),
-        ),
-        if (scope.us != null) ...[
-          const SliverToBoxAdapter(child: SizedBox(height: Space.s)),
-          SliverToBoxAdapter(
-            child: ListRow(
-              title: 'United States',
-              subtitle: 'The 50 states: map, flags and capitals',
-              leading: SizedBox(
-                width: 36,
-                child: Icon(
-                  Icons.star_rounded,
-                  size: 24,
-                  color: Palette.of(context).accent,
-                ),
-              ),
-              onTap: () => context.push('/us'),
-            ),
-          ),
-        ],
-        if (scope.extras.byId.isNotEmpty) ...[
-          const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
-          const SliverToBoxAdapter(child: SectionLabel('Games')),
-          SliverList.separated(
-            itemCount: _games.length,
-            separatorBuilder: (_, _) => const SizedBox(height: Space.s),
-            itemBuilder: (context, i) {
-              final mode = _games[i];
-              return ListRow(
-                title: mode.title,
-                subtitle: mode.subtitle,
-                leading: SizedBox(
-                  width: 36,
-                  child: Icon(
-                    switch (mode) {
-                      QuizMode.higherPopulation => Icons.groups_rounded,
-                      QuizMode.higherArea => Icons.straighten_rounded,
-                      _ => Icons.shuffle_rounded,
-                    },
-                    size: 24,
-                    color: Palette.of(context).accent,
-                  ),
-                ),
-                onTap: () => context.push(quizLocation(quizKey(mode, null))),
-              );
-            },
-          ),
-        ],
+        SliverToBoxAdapter(child: TileGrid(children: practice)),
       ],
+    );
+  }
+}
+
+/// The readouts under the title, like a game's HUD.
+class _Hud extends StatelessWidget {
+  const _Hud({required this.countries});
+
+  final int countries;
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = AppScope.of(context);
+    return ListenableBuilder(
+      listenable: scope.stats,
+      builder: (context, _) {
+        final streak = scope.stats.dailyStreak(Daily.today);
+        final played = scope.stats.dailyHistory.length;
+        return Wrap(
+          spacing: Space.s,
+          runSpacing: Space.s,
+          children: [
+            _Readout(label: 'Streak', value: '$streak', icon: PixelGlyph.fire, lit: streak > 0),
+            _Readout(label: 'Dailies', value: '$played'),
+            _Readout(label: 'Countries', value: '$countries'),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _Readout extends StatelessWidget {
+  const _Readout({required this.label, required this.value, this.icon, this.lit = false});
+
+  final String label;
+  final String value;
+  final PixelGlyph? icon;
+
+  /// Gold: a streak is alive.
+  final bool lit;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    const navy = Color(0xFF062C68);
+    return Semantics(
+      label: '$label $value',
+      excludeSemantics: true,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: Space.m, vertical: Space.s),
+        decoration: pixelPanel(p, color: navy, frame: Colors.white, steps: 1, width: 2, raised: false),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (icon case final icon?) ...[
+              PixelIcon(icon, size: 14, color: lit ? p.gold : Colors.white70),
+              const SizedBox(width: Space.s),
+            ],
+            Text(label.toUpperCase(), style: TextStyles.legend.copyWith(color: Colors.white, fontSize: 12)),
+            const SizedBox(width: Space.s),
+            Text(value, style: TextStyles.legend.copyWith(color: p.gold, fontSize: 12, fontWeight: FontWeight.w700)),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -211,11 +240,7 @@ class _FactCardState extends State<_FactCard> {
     final fact = factFor(facts, DateTime.now(), _offset);
     return Container(
       padding: const EdgeInsets.fromLTRB(Space.l, Space.l, Space.s, Space.s),
-      decoration: BoxDecoration(
-        color: p.surface,
-        borderRadius: BorderRadius.circular(Radii.panel),
-        border: Border.all(color: p.separator, width: 0.5),
-      ),
+      decoration: pixelPanel(p),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -231,7 +256,7 @@ class _FactCardState extends State<_FactCard> {
                       if (scope.place(id) case final c?)
                         Padding(
                           padding: const EdgeInsets.only(bottom: Space.s),
-                          child: FlagImage(c, height: 32, width: 48, radius: 3),
+                          child: FlagImage(c, height: 32, width: 48),
                         ),
                   ],
                 ),
@@ -250,18 +275,13 @@ class _FactCardState extends State<_FactCard> {
           ),
           Align(
             alignment: Alignment.centerRight,
-            child: Pressable(
-              onTap: () => setState(() => _offset++),
-              semanticLabel: 'Another fact',
-              child: Padding(
-                padding: const EdgeInsets.all(Space.s),
-                child: Text(
-                  'Another fact',
-                  style: TextStyles.callout.copyWith(
-                    color: p.accent,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
+            child: Padding(
+              padding: const EdgeInsets.only(top: Space.s, right: Space.s, bottom: Space.s),
+              child: PixelButton(
+                label: 'Another fact',
+                kind: PixelButtonKind.secondary,
+                height: 40,
+                onTap: () => setState(() => _offset++),
               ),
             ),
           ),
@@ -295,12 +315,14 @@ class _ContinueCard extends StatelessWidget {
       onTap: onTap,
       semanticLabel: '$label: $title',
       child: Container(
-        padding: const EdgeInsets.all(Space.xl),
-        decoration: BoxDecoration(
-          color: p.accent,
-          borderRadius: BorderRadius.circular(Radii.panel),
-        ),
-        child: Row(
+        padding: const EdgeInsets.all(Space.l),
+        decoration: pixelPanel(p),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _RegionInset(continent: continent, atlas: atlas),
+            const SizedBox(height: Space.l),
+            Row(
           children: [
             Expanded(
               child: Column(
@@ -308,28 +330,31 @@ class _ContinueCard extends StatelessWidget {
                 children: [
                   Text(
                     label,
-                    style: TextStyles.footnote.copyWith(
-                      color: p.onAccent.withValues(alpha: 0.75),
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: TextStyles.legend.copyWith(color: p.accent),
                   ),
                   const SizedBox(height: Space.xs),
                   Text(
                     title,
-                    style: TextStyles.title2.copyWith(color: p.onAccent),
+                    style: TextStyles.title2.copyWith(color: p.label),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     detail,
-                    style: TextStyles.callout.copyWith(
-                      color: p.onAccent.withValues(alpha: 0.75),
-                    ),
+                    style: TextStyles.callout.copyWith(color: p.secondaryLabel),
                   ),
                 ],
               ),
             ),
             const SizedBox(width: Space.l),
-            _RegionInset(continent: continent, atlas: atlas),
+            Container(
+              width: 44,
+              height: 44,
+              alignment: Alignment.center,
+              decoration: pixelPanel(p, color: p.accent, steps: 1),
+              child: PixelIcon(PixelGlyph.play, size: 20, color: p.onAccent),
+            ),
+          ],
+        ),
           ],
         ),
       ),
@@ -349,17 +374,16 @@ class _RegionInset extends StatelessWidget {
     final atlas = AppScope.of(context).atlas(this.atlas);
     final map = atlas.map;
     final ids = atlas.idsIn(continent);
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(Radii.control),
+    return PixelFrame(
+      raised: false,
       child: SizedBox(
-        width: 136,
-        height: 88,
+        height: 132,
         child: IgnorePointer(
           child: MapView(
             map: map,
             focus: continent == null ? map.worldFrame : map.frame(ids),
             active: ids,
-            fills: {for (final id in ids) id: Colors.white},
+            fills: {for (final id in ids) id: Palette.of(context).gold},
             interactive: false,
           ),
         ),

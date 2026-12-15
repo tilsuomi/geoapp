@@ -5,6 +5,7 @@ import '../../app/app.dart';
 import '../../app/theme/tokens.dart';
 import '../../quiz/mode_spec.dart';
 import '../../ui/list_row.dart';
+import '../../ui/pixel.dart';
 import '../../ui/quiz_options.dart';
 import '../../ui/region_chips.dart';
 import '../../ui/tab_page.dart';
@@ -28,14 +29,53 @@ class _MapsScreenState extends State<MapsScreen> {
     final names = {for (final c in scope.countries) c.id: c.name};
     final modes = QuizMode.of(QuizTab.maps);
     final shapes = QuizMode.of(QuizTab.outlines);
-    Widget rows(List<QuizMode> modes) => SliverList.separated(
-      itemCount: modes.length,
-      separatorBuilder: (_, _) => const SizedBox(height: Space.s),
-      itemBuilder: (context, i) => ListRow(
-        title: modes[i].title,
-        subtitle: modes[i].subtitle,
-        onTap: () => context.push(quizLocation(scope.quiz(modes[i], _continent))),
-      ),
+    final wide = MediaQuery.sizeOf(context).width >= 980;
+    Widget rows(List<QuizMode> modes, {int columns = 3}) => TileGrid(
+      maxColumns: columns,
+      children: [
+        for (final m in modes)
+          ListRow(
+            title: m.title,
+            subtitle: m.subtitle,
+            onTap: () => context.push(quizLocation(scope.quiz(m, _continent))),
+          ),
+      ],
+    );
+    final map = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        PixelFrame(
+          child: AspectRatio(
+            aspectRatio: 16 / 10,
+            child: ListenableBuilder(
+              listenable: scope.settings,
+              builder: (context, _) => MapView(
+                borders: scope.settings.borders,
+                map: scope.worldMap,
+                focus: _continent == null ? scope.worldMap.worldFrame : scope.worldMap.frame(ids),
+                active: ids,
+                interactive: false,
+                nameOf: (id) => names[id] ?? id,
+              ),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Space.xs, Space.m, 0, 0),
+          child: Text(switch (Theme.of(context).platform) {
+            TargetPlatform.iOS || TargetPlatform.android => 'Tap a country to see its name.',
+            _ => 'Point at a country to see its name.',
+          }, style: TextStyles.footnote.copyWith(color: Palette.of(context).secondaryLabel)),
+        ),
+      ],
+    );
+    final quiz = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionLabel('Quiz · ${ids.length} countries'),
+        const BordersPicker(),
+        rows(modes, columns: wide ? 1 : 3),
+      ],
     );
 
     return TabPage(
@@ -49,42 +89,25 @@ class _MapsScreenState extends State<MapsScreen> {
             onSelect: (c) => setState(() => _continent = c),
           ),
         ),
-        const SliverToBoxAdapter(child: SizedBox(height: Space.l)),
+        const SliverToBoxAdapter(child: SizedBox(height: Space.xl)),
         SliverToBoxAdapter(
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(Radii.panel),
-            child: AspectRatio(
-              aspectRatio: 16 / 10,
-              child: ListenableBuilder(
-                listenable: scope.settings,
-                builder: (context, _) => MapView(
-                  borders: scope.settings.borders,
-                  map: scope.worldMap,
-                  focus: _continent == null ? scope.worldMap.worldFrame : scope.worldMap.frame(ids),
-                  active: ids,
-                  interactive: false,
-                  nameOf: (id) => names[id] ?? id,
+          child: wide
+              ? Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(flex: 3, child: map),
+                    const SizedBox(width: Space.xl),
+                    Expanded(flex: 2, child: quiz),
+                  ],
+                )
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [map, const SizedBox(height: Space.xl), quiz],
                 ),
-              ),
-            ),
-          ),
         ),
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(Space.xs, Space.s, 0, 0),
-            child: Text(switch (Theme.of(context).platform) {
-              TargetPlatform.iOS || TargetPlatform.android => 'Tap a country to see its name.',
-              _ => 'Point at a country to see its name.',
-            }, style: TextStyles.footnote.copyWith(color: Palette.of(context).secondaryLabel)),
-          ),
-        ),
-        const SliverToBoxAdapter(child: SizedBox(height: Space.xl)),
-        SliverToBoxAdapter(child: SectionLabel('Quiz · ${ids.length} countries')),
-        const SliverToBoxAdapter(child: BordersPicker()),
-        rows(modes),
-        const SliverToBoxAdapter(child: SizedBox(height: Space.xl)),
+        const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
         const SliverToBoxAdapter(child: SectionLabel('Shapes')),
-        rows(shapes),
+        SliverToBoxAdapter(child: rows(shapes)),
       ],
     );
   }

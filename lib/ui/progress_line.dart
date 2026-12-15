@@ -2,10 +2,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app/theme/motion.dart';
 import '../app/theme/tokens.dart';
+import 'pixel.dart';
 
-/// Thin quiz progress bar, shared by every quiz header. Grows on a spring.
+/// Quiz progress as a framed pixel bar, shared by every quiz header. The
+/// fill grows on a spring and snaps to whole pixels.
 class ProgressLine extends StatelessWidget {
-  const ProgressLine({super.key, required this.value, this.height = 4});
+  const ProgressLine({super.key, required this.value, this.height = 14});
 
   /// 0 to 1.
   final double value;
@@ -14,25 +16,22 @@ class ProgressLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(height / 2),
-      child: SizedBox(
-        height: height,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            ColoredBox(color: p.separator),
-            TweenAnimationBuilder<double>(
-              tween: Tween(end: value.clamp(0, 1)),
-              duration: const Duration(milliseconds: 420),
-              curve: SpringCurve(AppSprings.smooth, const Duration(milliseconds: 420)),
-              builder: (context, v, _) => Transform.scale(
-                scaleX: v,
-                alignment: Alignment.centerLeft,
-                child: ColoredBox(color: p.accent),
-              ),
+    return Container(
+      height: height,
+      padding: const EdgeInsets.all(Px.frame),
+      decoration: pixelPanel(p, color: p.surfacePressed, raised: false, steps: 1, width: 2),
+      child: LayoutBuilder(
+        builder: (context, c) => TweenAnimationBuilder<double>(
+          tween: Tween(end: value.clamp(0, 1)),
+          duration: const Duration(milliseconds: 420),
+          curve: SpringCurve(AppSprings.smooth, const Duration(milliseconds: 420)),
+          builder: (context, v, _) => Align(
+            alignment: Alignment.centerLeft,
+            child: SizedBox(
+              width: (c.maxWidth * v.clamp(0, 1) / 4).floorToDouble() * 4,
+              child: ColoredBox(color: p.accent),
             ),
-          ],
+          ),
         ),
       ),
     );

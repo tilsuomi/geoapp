@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app/theme/tokens.dart';
+import 'pixel.dart';
 import 'pressable.dart';
 
 /// Sliding-pill picker between a few options.
@@ -21,12 +22,9 @@ class Segmented<T> extends StatelessWidget {
     final keys = options.keys.toList();
     final index = keys.indexOf(value);
     return Container(
-      height: 40,
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(
-        color: p.surfacePressed,
-        borderRadius: BorderRadius.circular(Radii.control),
-      ),
+      height: 44,
+      padding: const EdgeInsets.all(Px.frame + 2),
+      decoration: pixelPanel(p, color: p.surfacePressed, raised: false),
       child: LayoutBuilder(
         builder: (context, c) {
           final w = c.maxWidth / keys.length;
@@ -40,17 +38,7 @@ class Segmented<T> extends StatelessWidget {
                 top: 0,
                 bottom: 0,
                 child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: p.surface,
-                    borderRadius: BorderRadius.circular(Radii.control - 3),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.08),
-                        blurRadius: 4,
-                        offset: const Offset(0, 1),
-                      ),
-                    ],
-                  ),
+                  decoration: ShapeDecoration(color: p.accent, shape: const PixelBorder(steps: 1)),
                 ),
               ),
               Row(
@@ -65,7 +53,7 @@ class Segmented<T> extends StatelessWidget {
                           child: Text(
                             options[k]!,
                             style: TextStyles.callout.copyWith(
-                              color: p.label,
+                              color: k == value ? p.onAccent : p.label,
                               fontWeight: k == value
                                   ? FontWeight.w600
                                   : FontWeight.w400,

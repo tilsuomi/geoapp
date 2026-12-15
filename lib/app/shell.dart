@@ -2,27 +2,20 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../ui/pixel.dart';
 import '../ui/pressable.dart';
 import 'app.dart';
 import 'theme/motion.dart';
 import 'theme/tokens.dart';
 
-typedef _Destination = ({String label, IconData icon, IconData selectedIcon});
+typedef _Destination = ({String label, PixelGlyph icon});
 
 const _destinations = <_Destination>[
-  (label: 'Home', icon: Icons.home_outlined, selectedIcon: Icons.home_rounded),
-  (label: 'Maps', icon: Icons.map_outlined, selectedIcon: Icons.map_rounded),
-  (label: 'Flags', icon: Icons.flag_outlined, selectedIcon: Icons.flag_rounded),
-  (
-    label: 'Capitals',
-    icon: Icons.location_city_outlined,
-    selectedIcon: Icons.location_city_rounded,
-  ),
-  (
-    label: 'Stats',
-    icon: Icons.bar_chart_outlined,
-    selectedIcon: Icons.bar_chart_rounded,
-  ),
+  (label: 'Home', icon: PixelGlyph.home),
+  (label: 'Maps', icon: PixelGlyph.pin),
+  (label: 'Flags', icon: PixelGlyph.flag),
+  (label: 'Capitals', icon: PixelGlyph.city),
+  (label: 'Stats', icon: PixelGlyph.stats),
 ];
 
 /// Bottom tab bar on narrow windows (phones), sidebar on wide ones (Mac, Windows, iPad).
@@ -71,7 +64,7 @@ class AppShell extends StatelessWidget {
   Widget _layout(BuildContext context) {
     final p = Palette.of(context);
     final wide = MediaQuery.sizeOf(context).width >= sidebarBreakpoint;
-    final hairline = BorderSide(color: p.separator, width: 0.5);
+    final rule = BorderSide(color: p.frame, width: Px.frame);
 
     if (wide) {
       return Scaffold(
@@ -81,20 +74,22 @@ class AppShell extends StatelessWidget {
               width: 232,
               decoration: BoxDecoration(
                 color: p.surface,
-                border: Border(right: hairline),
+                border: Border(right: rule),
               ),
               child: SafeArea(
                 right: false,
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(
                     Space.m,
-                    Space.xxl,
+                    Space.xl,
                     Space.m,
                     Space.m,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      const _Brand(),
+                      const SizedBox(height: Space.xl),
                       SizedBox(
                         height: _destinations.length * _SidebarItem.height,
                         child: Stack(
@@ -113,12 +108,7 @@ class AppShell extends StatelessWidget {
                               right: 0,
                               height: _SidebarItem.height,
                               child: DecoratedBox(
-                                decoration: BoxDecoration(
-                                  color: p.surfacePressed,
-                                  borderRadius: BorderRadius.circular(
-                                    Radii.control,
-                                  ),
-                                ),
+                                decoration: pixelPanel(p, color: p.accent, raised: false, steps: 1, width: 0),
                               ),
                             ),
                             Column(
@@ -140,18 +130,14 @@ class AppShell extends StatelessWidget {
                       if (AppScope.of(context).us != null)
                         _SidebarItem(
                           key: const ValueKey('nav United States'),
-                          destination: (label: 'United States', icon: Icons.star_outline_rounded, selectedIcon: Icons.star_rounded),
+                          destination: (label: 'United States', icon: PixelGlyph.star),
                           selected: false,
                           onTap: () => context.push('/us'),
                         ),
                       const Spacer(),
                       _SidebarItem(
                         key: const ValueKey('nav Settings'),
-                        destination: (
-                          label: 'Settings',
-                          icon: Icons.settings_outlined,
-                          selectedIcon: Icons.settings_rounded,
-                        ),
+                        destination: (label: 'Settings', icon: PixelGlyph.gear),
                         selected: false,
                         onTap: () => context.push('/settings'),
                       ),
@@ -171,12 +157,12 @@ class AppShell extends StatelessWidget {
       bottomNavigationBar: DecoratedBox(
         decoration: BoxDecoration(
           color: p.surface,
-          border: Border(top: hairline),
+          border: Border(top: rule),
         ),
         child: SafeArea(
           top: false,
           child: SizedBox(
-            height: 52,
+            height: 56,
             child: Row(
               children: [
                 for (final (i, d) in _destinations.indexed)
@@ -212,7 +198,7 @@ class _TabItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
-    final color = selected ? p.accent : p.tertiaryLabel;
+    final color = selected ? p.accent : p.secondaryLabel;
     return Pressable(
       onTap: onTap,
       semanticLabel: destination.label,
@@ -220,19 +206,11 @@ class _TabItem extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            selected ? destination.selectedIcon : destination.icon,
-            size: 24,
-            color: color,
-          ),
-          const SizedBox(height: 2),
+          PixelIcon(destination.icon, size: 22, color: color),
+          const SizedBox(height: 4),
           Text(
-            destination.label,
-            style: TextStyles.footnote.copyWith(
-              fontSize: 10,
-              fontWeight: FontWeight.w600,
-              color: color,
-            ),
+            destination.label.toUpperCase(),
+            style: TextStyles.legend.copyWith(fontSize: 9, height: 1, letterSpacing: 0.4, color: color),
           ),
         ],
       ),
@@ -252,7 +230,7 @@ class _SidebarItem extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  static const height = 40.0;
+  static const height = 44.0;
 
   @override
   Widget build(BuildContext context) {
@@ -267,25 +245,48 @@ class _SidebarItem extends StatelessWidget {
         color: Colors.transparent,
         child: Row(
           children: [
-            Icon(
-              selected ? destination.selectedIcon : destination.icon,
-              size: 20,
-              color: selected ? p.accent : p.secondaryLabel,
-            ),
+            PixelIcon(destination.icon, size: 20, color: selected ? p.onAccent : p.label),
             const SizedBox(width: Space.m),
             Expanded(
               child: Text(
-                destination.label,
+                destination.label.toUpperCase(),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyles.callout.copyWith(
-                  color: p.label,
-                  fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+                style: TextStyles.legend.copyWith(
+                  fontSize: 13,
+                  color: selected ? p.onAccent : p.label,
                 ),
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// The logo and wordmark at the top of the sidebar.
+class _Brand extends StatelessWidget {
+  const _Brand();
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    return Semantics(
+      label: 'Geotopia',
+      excludeSemantics: true,
+      child: Row(
+        children: [
+          const SizedBox(width: Space.xs),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: Image.asset('assets/brand/mark.png', width: 36, height: 36, filterQuality: FilterQuality.medium),
+          ),
+          const SizedBox(width: Space.m),
+          Flexible(
+            child: Text('Geotopia', maxLines: 1, overflow: TextOverflow.fade, softWrap: false, style: TextStyles.title2.copyWith(color: p.label)),
+          ),
+        ],
       ),
     );
   }
