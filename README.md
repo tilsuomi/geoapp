@@ -127,7 +127,7 @@ Hand-curated answer aliases live in `data/aliases.json`. Add only common or offi
 
 1. Bump `version` in `pubspec.yaml` and `appVersion` in `lib/features/about/about_screen.dart` (a test checks they match).
 2. Run `python3 tool/data_pipeline/check_facts.py` from `tool/data_pipeline`.
-3. Tag and push: `git tag v0.1.0 && git push origin v0.1.0`.
+3. Tag and push: `git tag v1.0.0 && git push origin v1.0.0`.
 
 `.github/workflows/release.yml` then tests, builds `Geotopia-macos.zip` and `Geotopia-windows.zip` on GitHub's Mac and Windows machines, attaches them to a GitHub release with `docs/release-notes.md` (including the first-launch steps for unsigned apps), and publishes the web app to https://tilsuomi.github.io/geoapp/. GitHub Pages must be set to deploy from GitHub Actions once (Settings, Pages, Source).
 
