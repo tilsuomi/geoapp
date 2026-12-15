@@ -37,6 +37,7 @@ Hand-drawn 12 x 12 pixel glyphs (`PixelGlyph`) in one colour. Never Material ico
 
 ## Layout
 - Pages put the title in a pixel sky band (`TabPage`), then content up to 1160 pt wide, so wide Mac windows stay full.
+- Pages people read or set (About, Settings, the Daily, Lost at sea) cap at 760 pt, so lines stay readable and controls stay control-sized.
 - Lists of quizzes are `TileGrid`s: up to three columns on wide windows, one on phones. Study lists run in columns too.
 - **Home (wide):**
   - the Daily sign beside the Continue card;
@@ -44,6 +45,8 @@ Hand-drawn 12 x 12 pixel glyphs (`PixelGlyph`) in one colour. Never Material ico
   - every quiz in three columns.
 - Maps (wide) puts the study map beside the quiz list.
 - Quizzes on wide windows widen to 920 pt, with bigger pictures and options two by two. Each option shows its number key.
+- Typed answers sit right under the prompt with a real keyboard. On iPhone, iPad and Android they sit low, next to the on-screen keyboard.
+- An unknown address or quiz link lands on Lost at sea, with one button home. It never shows an error or a blank screen.
 
 ## Motion
 - Presses drop onto the ledge, and chips and rows sink slightly (snappy spring).

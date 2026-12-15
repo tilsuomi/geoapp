@@ -38,6 +38,7 @@ class DailyScreen extends StatelessWidget {
           body: TabPage(
             atlas: const Offset(0, 20),
             title: 'Daily Geotopia',
+            maxWidth: 760,
             subtitle: formatDay(today),
             onBack: () => context.pop(),
             slivers: [

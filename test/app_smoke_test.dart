@@ -8,6 +8,7 @@ import 'package:geo_quiz/core/data/country.dart';
 import 'package:geo_quiz/core/data/world_map.dart';
 import 'package:geo_quiz/features/maps/map_view.dart';
 import 'package:geo_quiz/ui/pressable.dart';
+import 'package:go_router/go_router.dart';
 
 void main() {
   testWidgets('home, flags tab and a multiple-choice answer render without errors', (tester) async {
@@ -285,5 +286,21 @@ void main() {
   test('the version in About matches pubspec.yaml', () {
     final line = File('pubspec.yaml').readAsLinesSync().firstWhere((l) => l.startsWith('version:'));
     expect(line.split(' ')[1].split('+').first, appVersion);
+  });
+
+  testWidgets('unknown pages and quiz links show Lost at sea, with a way home', (tester) async {
+    final countries = await tester.runAsync(Country.loadAll);
+    final worldMap = await tester.runAsync(WorldMap.load);
+    await tester.pumpWidget(GeoQuizApp(countries: countries!, worldMap: worldMap!));
+    await tester.pumpAndSettle();
+    for (final link in ['/quiz/nonsense', '/no-such-page']) {
+      GoRouter.of(tester.element(find.text('Geotopia').first)).go(link);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.text('Lost at sea'), findsOneWidget);
+      await tester.tap(find.text('Back to Geotopia'));
+      await tester.pumpAndSettle();
+      expect(find.text('Lost at sea'), findsNothing);
+    }
   });
 }

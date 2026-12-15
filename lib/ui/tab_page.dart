@@ -17,7 +17,12 @@ class TabPage extends StatelessWidget {
     this.onBack,
     this.loud = false,
     this.header,
+    this.maxWidth = maxContentWidth,
   });
+
+  /// Content width cap: [maxContentWidth] for browsing pages, narrower for
+  /// pages people read or set (About, Settings, the Daily).
+  final double maxWidth;
 
   /// Beside the title, e.g. a settings button.
   final Widget? trailing;
@@ -41,9 +46,9 @@ class TabPage extends StatelessWidget {
   static const maxContentWidth = 1160.0;
 
   /// Horizontal padding for a page [width] wide: (left, right).
-  static (double, double) sides(double width) {
+  static (double, double) sides(double width, [double max = maxContentWidth]) {
     final side = width >= 600 ? Space.xxl : Space.l;
-    final extra = (width - side * 2 - maxContentWidth).clamp(0.0, double.infinity);
+    final extra = (width - side * 2 - max).clamp(0.0, double.infinity);
     return (side, side + extra);
   }
 
@@ -53,7 +58,7 @@ class TabPage extends StatelessWidget {
     final dark = Theme.of(context).brightness == Brightness.dark;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final (left, right) = sides(constraints.maxWidth);
+        final (left, right) = sides(constraints.maxWidth, maxWidth);
         final top = MediaQuery.paddingOf(context).top;
         final narrow = constraints.maxWidth < 600;
         return CustomScrollView(

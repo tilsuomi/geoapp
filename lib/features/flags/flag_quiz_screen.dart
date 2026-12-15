@@ -308,8 +308,14 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
     final compact = MediaQuery.sizeOf(context).height < 700;
     final kind = _kindOf(q);
     // Prompt and answers sit together so the eye does not travel between
-    // them; typed answers stay low, next to the on-screen keyboard.
+    // them. On phones and tablets a typed answer stays low, next to the
+    // on-screen keyboard; with a real keyboard it sits under the prompt.
     final typed = q.choices.isEmpty;
+    final lowInput = typed &&
+        switch (Theme.of(context).platform) {
+          TargetPlatform.iOS || TargetPlatform.android => true,
+          _ => false,
+        };
     _OptionState stateOf(Country c) => result == null
         ? _OptionState.idle
         : c.id == q.target.id
@@ -328,7 +334,7 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
           ),
         Center(child: _prompt(p, q.target, kind, compact)),
         SizedBox(height: compact ? Space.l : Space.xxl),
-        if (typed) const Spacer(flex: 3),
+        if (lowInput) const Spacer(flex: 3),
         if (kind == QuizMode.outlineFlag || kind == QuizMode.outlinePick)
           _TileGrid(
             choices: q.choices,
@@ -393,7 +399,7 @@ class _FlagQuizScreenState extends State<FlagQuizScreen> {
             onChanged: _onTyped,
             onEnter: _onEnter,
           ),
-        if (!typed) const Spacer(flex: 3),
+        if (!lowInput) const Spacer(flex: 3),
         const SizedBox(height: Space.xl),
       ],
     );

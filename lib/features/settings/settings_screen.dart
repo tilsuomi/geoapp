@@ -20,6 +20,7 @@ class SettingsScreen extends StatelessWidget {
         listenable: settings,
         builder: (context, _) => TabPage(
           title: 'Settings',
+          maxWidth: 760,
           atlas: const Offset(-20, 60),
           onBack: () => context.pop(),
           slivers: [

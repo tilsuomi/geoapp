@@ -11,6 +11,7 @@ import '../features/maps/maps_screen.dart';
 import '../features/maps/name_all_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/about/about_screen.dart';
+import '../features/not_found_screen.dart';
 import '../features/daily/daily_screen.dart';
 import '../features/games/higher_lower_screen.dart';
 import '../quiz/daily.dart';
@@ -23,6 +24,7 @@ import 'shell.dart';
 import 'theme/motion.dart';
 
 GoRouter buildRouter() => GoRouter(
+  errorBuilder: (context, state) => const NotFoundScreen(),
   routes: [
     StatefulShellRoute(
       builder: (context, state, shell) => AppShell(shell: shell),
@@ -79,8 +81,11 @@ GoRouter buildRouter() => GoRouter(
       path: '/quiz/:mode',
       pageBuilder: (context, state) {
         final q = state.uri.queryParameters;
+        final mode = QuizMode.values.asNameMap()[state.pathParameters['mode']];
+        // A mistyped or outdated quiz link.
+        if (mode == null) return _springPage(state, const NotFoundScreen());
         final quiz = quizKey(
-          QuizMode.values.byName(state.pathParameters['mode']!),
+          mode,
           q['continent'],
           atlas: AtlasId.values.asNameMap()[q['atlas']] ?? AtlasId.world,
           difficulty:

@@ -70,6 +70,7 @@ class AboutScreen extends StatelessWidget {
       body: TabPage(
         atlas: const Offset(40, -10),
         title: 'About',
+          maxWidth: 760,
         subtitle: 'Geotopia $appVersion',
         onBack: () => context.pop(),
         slivers: [
