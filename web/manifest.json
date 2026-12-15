@@ -3,10 +3,10 @@
     "short_name": "Geotopia",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#FCF7ED",
-    "theme_color": "#FCF7ED",
-    "description": "Learn every country: maps, flags, capitals and shapes, with a daily quiz.",
-    "orientation": "portrait-primary",
+    "background_color": "#DDEEFF",
+    "theme_color": "#2A6FDB",
+    "description": "Learn every country: maps, flags, capitals and shapes, with a new Daily every day.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {
@@ -31,5 +31,9 @@
             "type": "image/png",
             "purpose": "maskable"
         }
+    ],
+    "categories": [
+        "education",
+        "games"
     ]
 }

@@ -81,6 +81,26 @@ class AboutScreen extends StatelessWidget {
             ),
           ),
           const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
+          const SliverToBoxAdapter(child: SectionLabel('Privacy')),
+          SliverToBoxAdapter(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Geotopia has no accounts, ads, tracking, analytics or cookies, and sends nothing about you anywhere. '
+                  'Your results and settings are saved only on this device (in the browser, for the web app). '
+                  'Erase them any time in Settings, Your data.',
+                  style: TextStyles.callout.copyWith(color: p.secondaryLabel),
+                ),
+                const SizedBox(height: Space.xs),
+                SelectableText(
+                  'tilsuomi.github.io/geoapp/privacy.html',
+                  style: TextStyles.footnote.copyWith(color: p.accent),
+                ),
+              ],
+            ),
+          ),
+          const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
           const SliverToBoxAdapter(child: SectionLabel('Sources')),
           SliverList.builder(
             itemCount: _credits.length,

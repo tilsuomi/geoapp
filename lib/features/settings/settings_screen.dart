@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/app.dart';
 import '../../ui/pixel.dart';
 import '../../app/theme/tokens.dart';
+import '../../ui/confirm_dialog.dart';
 import '../../ui/list_row.dart';
 import '../../ui/segmented.dart';
 import '../../ui/tab_page.dart';
@@ -55,10 +56,30 @@ class SettingsScreen extends StatelessWidget {
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
+            const SliverToBoxAdapter(child: SectionLabel('Your data')),
+            SliverToBoxAdapter(
+              child: ListRow(
+                title: 'Erase all progress',
+                subtitle: 'Results, best scores, streaks and the Daily, on this device',
+                onTap: () async {
+                  final stats = AppScope.of(context).stats;
+                  final ok = await confirm(
+                    context,
+                    title: 'Erase all progress?',
+                    message:
+                        'Every quiz result, best score and Daily streak on this device is deleted. '
+                        'Settings stay. This cannot be undone.',
+                    action: 'Erase',
+                  );
+                  if (ok) stats.reset();
+                },
+              ),
+            ),
+            const SliverToBoxAdapter(child: SizedBox(height: Space.s)),
             SliverToBoxAdapter(
               child: ListRow(
                 title: 'About Geotopia',
-                subtitle: 'Sources, credits and licences',
+                subtitle: 'Privacy, sources, credits and licences',
                 onTap: () => context.push('/about'),
               ),
             ),
