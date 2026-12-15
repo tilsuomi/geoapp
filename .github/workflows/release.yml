@@ -6,6 +6,13 @@ name: Release
 on:
   push:
     tags: ['v*']
+  # Re-run a release from main (for example, when GitHub had no Mac machine).
+  # Pages only accepts deploys from main.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, e.g. v1.0.0
+        required: true
 
 permissions:
   contents: read
@@ -57,8 +64,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with: { path: build/web }
 
+  # GitHub's Mac machines are sometimes unavailable for a long time. The
+  # release and the website go out without the Mac zip then; build it on a
+  # Mac and add it with `gh release upload <tag> Geotopia-macos.zip`.
   publish:
     needs: [macos, windows, web]
+    if: ${{ always() && needs.windows.result == 'success' && needs.web.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -69,10 +80,14 @@ jobs:
       - name: Create the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/Geotopia-macos.zip dist/Geotopia-windows.zip --title "Geotopia $GITHUB_REF_NAME" --notes-file docs/release-notes.md
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 ||
+            gh release create "$TAG" --verify-tag --title "Geotopia ${TAG#v}" --notes-file docs/release-notes.md
+          gh release upload "$TAG" dist/*.zip --clobber
 
   pages:
-    needs: [web, publish]
+    needs: [web]
     runs-on: ubuntu-latest
     permissions:
       pages: write
