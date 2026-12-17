@@ -8,7 +8,7 @@ import '../../ui/list_row.dart';
 import '../../ui/tab_page.dart';
 
 /// Shown in About, and kept in step with pubspec.yaml by a test.
-const appVersion = '1.0.1';
+const appVersion = '1.0.2';
 
 /// Where everything in the app comes from, and on what terms. The country
 /// data is ODbL, which requires this attribution.

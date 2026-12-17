@@ -1,16 +1,15 @@
-**Geotopia 1.0.1: a home for the games, and update alerts.**
+**Geotopia 1.0.2: smooth maps in the browser.**
 
 ▶ **Play in your browser:** https://tilsuomi.github.io/geoapp/
 
-## What's new in 1.0.1
+## What's new in 1.0.2
 
-- **Games:** the Daily and both Higher or lower games now have their own page. Open it from Home, or from the sidebar on a computer or iPad.
-- **Update alerts:** the Mac and Windows apps now check for a newer version when they open, and show a Download button on Home when one is out.
+- **Smooth maps on iPad and in browsers:** panning and zooming a map no longer stutter. While you move the map it slides as a picture, then sharpens the moment you stop. Scrolling Home is smoother too.
 
 ## Updating
 
 - **Web app, iPhone, iPad and Android:** nothing to do. It updates itself the next time you open it online; close and reopen it once if you still see the old version.
-- **Mac and Windows:** download the zip below and replace the old app with the new one. Your progress stays. If you have 1.0.0, this is the last time you need to check by hand: from 1.0.1 on, the app tells you.
+- **Mac and Windows:** download the zip below and replace the old app with the new one. Your progress stays. From 1.0.1 on, the app tells you when an update is out; 1.0.0 does not, so update it by hand once.
 
 ## Download
 

@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -12,8 +14,10 @@ import '../../core/data/world_map.dart';
 import '../../ui/pixel.dart';
 
 /// Pan- and zoomable world map. Outlines are built once as Paths in world
-/// units; pan and zoom only change the transform matrix, so a gesture frame
-/// re-records about 250 paths and never re-projects or rebuilds geometry.
+/// units and recorded once ([_MapCache]); a pan or zoom frame only moves an
+/// image of that recording, and the map is redrawn sharp once the gesture
+/// rests. Drawing 250 detailed paths every frame was too slow on iPad
+/// browsers.
 class MapView extends StatefulWidget {
   const MapView({
     super.key,
@@ -69,6 +73,7 @@ class MapView extends StatefulWidget {
 class MapViewState extends State<MapView> {
   final _transform = TransformationController();
   final _hovered = ValueNotifier<String?>(null);
+  final _cache = _MapCache();
 
   /// Name label for study mode, at a viewport position.
   final _label = ValueNotifier<(String, Offset)?>(null);
@@ -132,6 +137,7 @@ class MapViewState extends State<MapView> {
   void dispose() {
     _transform.dispose();
     _hovered.dispose();
+    _cache.dispose();
     _label.dispose();
     super.dispose();
   }
@@ -165,6 +171,8 @@ class MapViewState extends State<MapView> {
               hovered: _hovered,
               viewport: viewport,
               borders: widget.borders,
+              cache: _cache,
+              pixelRatio: MediaQuery.devicePixelRatioOf(context),
             ),
           );
           // The map is painted in screen space under the viewer, which only
@@ -308,7 +316,9 @@ class _MapPainter extends CustomPainter {
     required this.transform,
     required this.hovered,
     required this.borders,
-  }) : super(repaint: Listenable.merge([transform, hovered, ?fade]));
+    required this.cache,
+    required this.pixelRatio,
+  }) : super(repaint: Listenable.merge([transform, hovered, cache.refresh, ?fade]));
 
   final WorldMap map;
   final Palette palette;
@@ -329,6 +339,8 @@ class _MapPainter extends CustomPainter {
   /// Screen size of the map, to skip countries out of view.
   final Size viewport;
   final bool borders;
+  final _MapCache cache;
+  final double pixelRatio;
 
   static final _grids = <double, Path>{};
 
@@ -336,29 +348,49 @@ class _MapPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
     final m = transform.value;
+    // Everything but the transform: when only that changed, the image moves.
+    final key = (
+      fills, fresh, palette, map, active, capitals, borders, size, hovered.value,
+      fade?.value, circles, crossfade, pixelRatio,
+    );
+    final c = cache;
+    if (c.picture == null || c.key != key || c.stale) {
+      c.record(size, m, pixelRatio, key, (canvas, area) => _paintWorld(canvas, m, area));
+    } else if (c.matrix != m) {
+      c.settleLater();
+    }
     canvas
       ..save()
-      ..clipRect(Offset.zero & size)
-      ..transform(m.storage);
-    _paintWorld(canvas, m);
+      ..clipRect(Offset.zero & size);
+    if (c.matrix == m && !c.small) {
+      // At rest: the vector map itself, sharp at any size.
+      canvas.drawPicture(c.picture!);
+    } else {
+      final image = c.image();
+      canvas
+        ..transform((m * Matrix4.inverted(c.matrix!)).storage)
+        ..drawImageRect(
+          image,
+          Offset.zero & Size(image.width.toDouble(), image.height.toDouble()),
+          c.area,
+          Paint()..filterQuality = FilterQuality.medium,
+        );
+    }
     canvas.restore();
   }
 
   /// The world in map units, at full detail: smooth coastlines and hairline
   /// borders that stay the same width on screen at any zoom.
-  void _paintWorld(Canvas canvas, Matrix4 matrix) {
+  void _paintWorld(Canvas canvas, Matrix4 matrix, Rect area) {
     final scale = matrix.getMaxScaleOnAxis();
     // A screen hairline, in world units.
     final dot = 0.8 / scale;
     final t = fade?.value ?? 1;
     // Zoomed in, the detailed outlines are heavy; draw only what is on screen.
     final inverse = Matrix4.tryInvert(matrix);
-    final visible = inverse == null || viewport.isEmpty
+    final visible = inverse == null || area.isEmpty
         ? Offset.zero & map.size
-        : MatrixUtils.transformRect(
-            inverse,
-            Offset.zero & viewport,
-          ).inflate(8 / scale);
+        : MatrixUtils.transformRect(inverse, area).inflate(8 / scale);
     final shown = [
       for (final s in map.shapes)
         if (s.bounds.overlaps(visible)) s,
@@ -496,4 +528,87 @@ class _MapPainter extends CustomPainter {
       old.capitals != capitals ||
       old.borders != borders ||
       old.viewport != viewport;
+}
+
+/// The map recorded once, at the transform it was drawn for. At rest the
+/// recording is drawn as is. While panning or zooming, an image made from
+/// it is moved and scaled instead, since redrawing the vector map every
+/// frame is too slow in iPad browsers; a moment after the last move,
+/// [refresh] asks for a fresh recording.
+class _MapCache {
+  ui.Picture? picture;
+  ui.Image? _image;
+  Matrix4? matrix;
+  Object? key;
+
+  /// The recording's area on screen: the viewport plus a margin, so a pan
+  /// shows map instead of an empty edge until the redraw.
+  Rect area = Rect.zero;
+
+  /// Small enough to keep as a full-resolution image at rest too, which
+  /// scrolls faster than redrawing the recording (the maps on Home).
+  bool small = false;
+  double _ratio = 1;
+  bool stale = false;
+  Timer? _timer;
+  Timer? _prepare;
+  final refresh = ValueNotifier(0);
+
+  static const _margin = 0.15;
+
+  /// Pixels in the image. On the web, making an image copies its pixels
+  /// through the CPU, which costs about 0.1 s per million on an iPad;
+  /// past this budget the image is made at lower resolution.
+  static const _budget = 2e6;
+
+  void record(Size size, Matrix4 m, double pixelRatio, Object key, void Function(Canvas, Rect) paint) {
+    _timer?.cancel();
+    final area = (Offset.zero & size).inflate(size.longestSide * _margin);
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder)..transform(m.storage);
+    paint(canvas, area);
+    picture?.dispose();
+    picture = recorder.endRecording();
+    _image?.dispose();
+    _image = null;
+    final fit = math.sqrt(_budget / (area.width * area.height));
+    _ratio = math.min(pixelRatio, fit);
+    small = fit >= pixelRatio;
+    matrix = m.clone();
+    this.key = key;
+    this.area = area;
+    stale = false;
+    // Make the image while nothing moves, so the next pan starts smoothly.
+    _prepare?.cancel();
+    _prepare = Timer(const Duration(milliseconds: 250), image);
+  }
+
+  ui.Image image() {
+    if (_image case final image?) return image;
+    final recorder = ui.PictureRecorder();
+    Canvas(recorder)
+      ..scale(_ratio)
+      ..translate(-area.left, -area.top)
+      ..drawPicture(picture!);
+    final shot = recorder.endRecording();
+    final image = shot.toImageSync((area.width * _ratio).ceil(), (area.height * _ratio).ceil());
+    shot.dispose();
+    return _image = image;
+  }
+
+  void settleLater() {
+    _timer?.cancel();
+    _timer = Timer(const Duration(milliseconds: 180), () {
+      stale = true;
+      refresh.value++;
+    });
+  }
+
+  void dispose() {
+    _timer?.cancel();
+    _prepare?.cancel();
+    _image?.dispose();
+    picture?.dispose();
+    refresh.dispose();
+  }
 }
