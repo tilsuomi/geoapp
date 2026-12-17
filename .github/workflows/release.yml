@@ -1,13 +1,12 @@
 name: Release
 
-# Push a version tag (git tag v0.1.0 && git push origin v0.1.0) to build the
-# Mac and Windows downloads, attach them to a GitHub release, and publish
-# the web app to GitHub Pages.
+# Tag main and push the tag, then run this from main with that tag:
+#   gh workflow run release.yml --ref main -f tag=v1.0.3
+# It builds the Windows download, attaches it to a GitHub release, and
+# publishes the web app to GitHub Pages, which only accepts deploys from
+# main. GitHub's Mac machines were never available, so the Mac zip is built
+# on a Mac and added with `gh release upload <tag> Geotopia-macos.zip`.
 on:
-  push:
-    tags: ['v*']
-  # Re-run a release from main (for example, when GitHub had no Mac machine).
-  # Pages only accepts deploys from main.
   workflow_dispatch:
     inputs:
       tag:
@@ -26,18 +25,6 @@ jobs:
         with: { channel: stable, flutter-version: 3.50.1, cache: true }
       - run: flutter analyze
       - run: flutter test
-
-  macos:
-    needs: test
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: subosito/flutter-action@v2
-        with: { channel: stable, flutter-version: 3.50.1, cache: true }
-      - run: flutter build macos --release
-      - run: ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/Geotopia.app Geotopia-macos.zip
-      - uses: actions/upload-artifact@v4
-        with: { name: macos, path: Geotopia-macos.zip }
 
   windows:
     needs: test
@@ -64,12 +51,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with: { path: build/web }
 
-  # GitHub's Mac machines are sometimes unavailable for a long time. The
-  # release and the website go out without the Mac zip then; build it on a
-  # Mac and add it with `gh release upload <tag> Geotopia-macos.zip`.
   publish:
-    needs: [macos, windows, web]
-    if: ${{ always() && needs.windows.result == 'success' && needs.web.result == 'success' }}
+    needs: [windows, web]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -80,7 +63,7 @@ jobs:
       - name: Create the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag || github.ref_name }}
+          TAG: ${{ inputs.tag }}
         run: |
           gh release view "$TAG" >/dev/null 2>&1 ||
             gh release create "$TAG" --verify-tag --title "Geotopia ${TAG#v}" --notes-file docs/release-notes.md

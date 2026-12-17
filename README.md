@@ -128,8 +128,10 @@ Hand-curated answer aliases live in `data/aliases.json`. Add only common or offi
 
 1. Bump `version` in `pubspec.yaml` and `appVersion` in `lib/features/about/about_screen.dart` (a test checks they match).
 2. Run `python3 tool/data_pipeline/check_facts.py` from `tool/data_pipeline`.
-3. Tag and push: `git tag v1.0.0 && git push origin v1.0.0`.
+3. Rewrite `docs/release-notes.md` for the new version. Small updates bump the last number (1.0.3, 1.0.4).
+4. Commit and push to main, then tag and release: `git tag v1.0.3 && git push origin v1.0.3 && gh workflow run release.yml --ref main -f tag=v1.0.3`.
+5. Build the Mac zip and add it: `flutter build macos --release`, then `ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/Geotopia.app Geotopia-macos.zip` and `gh release upload v1.0.3 Geotopia-macos.zip`.
 
-`.github/workflows/release.yml` then tests, builds `Geotopia-macos.zip` and `Geotopia-windows.zip` on GitHub's Mac and Windows machines, attaches them to a GitHub release with `docs/release-notes.md` (including the first-launch steps for unsigned apps), and publishes the web app to https://tilsuomi.github.io/geoapp/. GitHub Pages must be set to deploy from GitHub Actions once (Settings, Pages, Source).
+`.github/workflows/release.yml` tests, builds `Geotopia-windows.zip`, attaches it to a GitHub release titled "Geotopia 1.0.3" with `docs/release-notes.md` (including the first-launch steps for unsigned apps), and publishes the web app to https://tilsuomi.github.io/geoapp/. GitHub's Mac machines never became available, so the Mac zip is built locally. Every release is kept. GitHub Pages must be set to deploy from GitHub Actions once (Settings, Pages, Source).
 
 The web app works offline after one visit: `web/offline.js` is a service worker that `tool/web/stamp_offline.py` fills in after the build with the file list and a version, so each release gets its own cache.
