@@ -471,8 +471,14 @@ class _MapPainter extends CustomPainter {
         ..restore();
     }
     if (borders) {
+      // Borders of land outside the quiz are faint, so the region in play reads as one piece.
+      final faint = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = dot
+        ..strokeJoin = StrokeJoin.round
+        ..color = palette.mapBorder.withValues(alpha: 0.35);
       for (final s in shown) {
-        canvas.drawPath(outline(s), border);
+        canvas.drawPath(outline(s), live(s) ? border : faint);
       }
     }
 
@@ -498,10 +504,12 @@ class _MapPainter extends CustomPainter {
     // Without borders the circles would mark where microstates are; they stay
     // tappable through the same generous hit radius, just undrawn.
     if (!circles || !borders) return;
+    // A bold ring: microstates must be easy to spot and to tell apart.
     final ring = Paint()
-            ..style = PaintingStyle.stroke
-      ..strokeWidth = dot
-      ..color = palette.mapBorder;
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2 / scale
+      ..strokeJoin = StrokeJoin.round
+      ..color = palette.label;
     // Microstates get a pixel diamond to tap, the overworld's map marker.
     final r = MapGeometry.circleRadiusPx / scale;
     for (final s in map.shapes) {

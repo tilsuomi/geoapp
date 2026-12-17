@@ -84,7 +84,8 @@ class Palette {
   final Color mapWater;
   final Color mapLand;
 
-  /// Land that is not part of the quiz (Greenland, Western Sahara...).
+  /// Land outside the quiz: other continents, Greenland, Western Sahara.
+  /// Grey against the warm land in play, so the continent stands out.
   final Color mapMuted;
   final Color mapBorder;
 
@@ -114,7 +115,7 @@ class Palette {
     cloud: Color(0xFFFFFFFF),
     mapWater: Color(0xFF2B6CD8),
     mapLand: Color(0xFFF4DD95),
-    mapMuted: Color(0xFFC9BC94),
+    mapMuted: Color(0xFFB7BCB4),
     mapBorder: Color(0xFFA9792F),
     grid: Color(0xFFFFFFFF),
   );
@@ -141,7 +142,7 @@ class Palette {
     cloud: Color(0xFFFFF3C4),
     mapWater: Color(0xFF10307A),
     mapLand: Color(0xFF6C80AE),
-    mapMuted: Color(0xFF3E5285),
+    mapMuted: Color(0xFF34446E),
     mapBorder: Color(0xFFB7C8EE),
     grid: Color(0xFFFFFFFF),
   );

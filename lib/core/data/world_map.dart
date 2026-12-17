@@ -42,7 +42,7 @@ class MapShape {
 
 abstract final class MapGeometry {
   static const smallCountryPx = 14.0;
-  static const circleRadiusPx = 6.0;
+  static const circleRadiusPx = 8.0;
   static const circleHitRadiusPx = 14.0;
   static const capitalRadiusPx = 4.0;
 }

@@ -1,10 +1,12 @@
-**Geotopia 1.0.2: smooth maps in the browser.**
+**Geotopia 1.0.3: clearer maps.**
 
 ▶ **Play in your browser:** https://tilsuomi.github.io/geoapp/
 
-## What's new in 1.0.2
+## What's new in 1.0.3
 
-- **Smooth maps on iPad and in browsers:** panning and zooming a map no longer stutter. While you move the map it slides as a picture, then sharpens the moment you stop. Scrolling Home is smoother too.
+- **The continent stands out:** in a map quiz, countries outside the continent you're playing are now grey, with faint borders, so it's clear at a glance which ones count.
+- **Tiny countries are easier to spot:** microstates such as Andorra, Liechtenstein, San Marino and Malta get a bigger, bolder marker.
+- Maps keep their full-detail coastlines and borders.
 
 ## Updating
 
